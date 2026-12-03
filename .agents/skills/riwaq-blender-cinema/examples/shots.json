@@ -1,0 +1,9 @@
+{
+  "fps": 30,
+  "width": 320,
+  "height": 180,
+  "shots": [
+    {"id":"SH010", "start":0, "duration":16, "lens_mm":42, "camera_start":[4.5,-7,3], "camera_end":[3.8,-6.4,2.8], "target":[0,0,0.9]},
+    {"id":"SH020", "start":16, "duration":16, "lens_mm":55, "camera_start":[2.8,-5,2], "camera_end":[2.4,-4.8,1.8], "target":[0,0,1.25]}
+  ]
+}
