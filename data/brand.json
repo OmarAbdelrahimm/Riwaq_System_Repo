@@ -55,6 +55,12 @@
         "hex": "#B9AE94",
         "role": "dividers_dots",
         "max_ratio": 0.02
+      },
+      "seal_red": {
+        "hex": "#B23A2E",
+        "role": "single_accent_turning_points_danger_key_years",
+        "max_ratio": 0.03,
+        "notes": "لكنة حمراء وحيدة (ختم/سنة مفصلية/خطر). نص parchment فوقها 5.0:1. لا تُستخدم كنص على ink_deep (2.9:1). أُضيفت بقرار المالك 2026-11-25."
       }
     },
     "fonts": {
@@ -432,7 +438,7 @@
     }
   },
   "versions": {
-    "theme": "1.4.0",
+    "theme": "1.5.0",
     "stingers": "pending",
     "voice_pack": "1.1.0",
     "fonts": "1.0.0",
