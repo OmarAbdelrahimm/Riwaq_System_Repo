@@ -9,9 +9,8 @@ import { prog, jit } from "./util";
  *  - vignette
  *  - optional dust specks + vertical scratches (archive sections only)
  *  - optional sepia/parchment wash
- * Defaults come from brand.json theme.look (grain 0.12, vignette 0.18).
- * The documentary brief asks for ~0.30 grain: pass grain={0.3} ONLY if the
- * Style Bible of the episode was approved with that value (brand override).
+ * Defaults come from brand.json theme.look (brand 2.0: grain 0.30 overlay,
+ * vignette 0.22). Archive sections: dust + scratches + sepia ≈ 0.15–0.35.
  */
 export const FilmLook: React.FC<{
   grain?: number;
@@ -24,8 +23,8 @@ export const FilmLook: React.FC<{
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const { brand, color } = useTheme();
-  const g = grain ?? brand.theme.look.grain ?? 0.12;
-  const v = vignette ?? brand.theme.look.vignette ?? 0.18;
+  const g = grain ?? brand.theme.look.grain ?? 0.3;
+  const v = vignette ?? brand.theme.look.vignette ?? 0.22;
   const step = Math.floor(frame / 2);
   const fid = `grain-${seed}-${step}`;
   return (

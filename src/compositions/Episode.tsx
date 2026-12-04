@@ -17,7 +17,7 @@ import { VisualLayer } from "../components/VisualLayer";
 import { SceneTitle } from "../components/SceneTitle";
 import { KeywordPop } from "../components/KeywordPop";
 import { TimelineBar } from "../components/TimelineBar";
-import { Transition } from "../components/Transition";
+import { Transition, TRANSITION_LEN_S } from "../components/Transition";
 import { ProgressBar } from "../components/ProgressBar";
 import { ConceptFrame, ConceptMorph } from "../components/ConceptMorph";
 import { MapSchematic } from "../components/MapSchematic";
@@ -152,7 +152,9 @@ const Timeline: React.FC<{ meta: EpisodeMeta }> = ({ meta }) => {
         <ProgressBar chapters={meta.progress.chapters} total_s={meta.edit?.duration_s ?? total / fps} fictionRanges={meta.fiction ?? []} />
       ) : null}
       {(meta.transitions ?? []).map((tr, i) => {
-        const len = Math.max(2, Math.round(0.2 * fps));
+        const lenS = tr.dur_s ?? TRANSITION_LEN_S[tr.type] ?? 0.2;
+        if (lenS <= 0) return null; // hard_cut / match_cut draw nothing
+        const len = Math.max(2, Math.round(lenS * fps));
         return (
           <Sequence key={`tr${i}`} from={Math.max(0, secToFrames(tr.t, fps) - Math.round(len / 2))} durationInFrames={len} name={`transition ${tr.type}`}>
             <Transition type={tr.type} durFrames={len} />

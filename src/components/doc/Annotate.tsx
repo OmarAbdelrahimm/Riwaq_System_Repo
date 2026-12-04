@@ -62,7 +62,8 @@ export const LeaderLabel: React.FC<{
 }> = ({ from, to, label, sub, at = 0, lineDur = 0.7, ring, colorKey = "parchment", labelBg = "ink_deep" }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
-  const { color, headlineFont, bodyFont } = useTheme();
+  const { color, headlineFont, bodyFont, handFont, monoFont } = useTheme();
+  const pick = (f: string) => (f === "headline" ? headlineFont : f === "hand" ? handFont : f === "mono" ? monoFont : bodyFont);
   const pl = prog(frame, fps, at, at + lineDur, DRAW_EASE);
   const pt = prog(frame, fps, at + lineDur * 0.8, at + lineDur * 0.8 + 0.38);
   const pr = prog(frame, fps, at, at + 0.6, DRAW_EASE);
@@ -128,11 +129,12 @@ export const HighlightText: React.FC<{
   colorKey?: string; // text colour
   barKey?: string; // highlight colour
   barOpacity?: number;
-  font?: "headline" | "body";
+  font?: "headline" | "body" | "hand" | "mono";
 }> = ({ text, at = 0, sweepDur = 0.4, size = 64, colorKey = "parchment", barKey = "seal_red", barOpacity = 0.85, font = "headline" }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const { color, headlineFont, bodyFont } = useTheme();
+  const { color, headlineFont, bodyFont, handFont, monoFont } = useTheme();
+  const pick = (f: string) => (f === "headline" ? headlineFont : f === "hand" ? handFont : f === "mono" ? monoFont : bodyFont);
   const p = prog(frame, fps, at, at + sweepDur, DRAW_EASE);
   return (
     <span style={{ position: "relative", display: "inline-block", direction: "rtl", padding: "0 .18em" }}>
@@ -151,7 +153,7 @@ export const HighlightText: React.FC<{
       <span
         style={{
           position: "relative",
-          fontFamily: font === "headline" ? headlineFont : bodyFont,
+          fontFamily: pick(font),
           fontWeight: 700,
           fontSize: size,
           color: color(colorKey),
@@ -174,14 +176,15 @@ export const TypewriterText: React.FC<{
   cps?: number;
   size?: number;
   colorKey?: string;
-  font?: "headline" | "body";
+  font?: "headline" | "body" | "hand" | "mono";
   dir?: "rtl" | "ltr";
   cursor?: boolean;
   letterSpacing?: number;
 }> = ({ text, at = 0, cps = 18, size = 40, colorKey = "ink_deep", font = "body", dir = "rtl", cursor = true, letterSpacing = 0 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const { color, headlineFont, bodyFont } = useTheme();
+  const { color, headlineFont, bodyFont, handFont, monoFont } = useTheme();
+  const pick = (f: string) => (f === "headline" ? headlineFont : f === "hand" ? handFont : f === "mono" ? monoFont : bodyFont);
   const chars = Array.from(text);
   const n = Math.max(0, Math.min(chars.length, Math.floor((frame / fps - at) * cps)));
   const done = n >= chars.length;
@@ -190,7 +193,7 @@ export const TypewriterText: React.FC<{
     <span
       style={{
         direction: dir,
-        fontFamily: font === "headline" ? headlineFont : bodyFont,
+        fontFamily: pick(font),
         fontSize: size,
         color: color(colorKey),
         letterSpacing,
@@ -279,4 +282,79 @@ export const CountUpYear: React.FC<{
       {suffix}
     </span>
   );
+};
+
+/**
+ * HandNote — brand 2.0 handwritten margin note (Aref Ruqaa = the classic Arabic
+ * hand) that "writes" itself right→left, with an optional hand-drawn arrow that
+ * draws toward the detail being discussed. Keep it ≤ 4 words.
+ */
+export const HandNote: React.FC<{
+  text: string;
+  x: number; // right edge of the note (RTL anchor), px
+  y: number; // baseline-ish, px
+  at?: number;
+  writeDur?: number;
+  size?: number;
+  rotate?: number;
+  colorKey?: string;
+  arrowTo?: { x: number; y: number };
+  seed?: string;
+}> = ({ text, x, y, at = 0, writeDur = 0.7, size = 58, rotate = -4, colorKey = "seal_red", arrowTo, seed = "hn" }) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const { color, handFont } = useTheme();
+  const p = prog(frame, fps, at, at + writeDur, DRAW_EASE);
+  const pa = prog(frame, fps, at + writeDur * 0.7, at + writeDur * 0.7 + 0.45, DRAW_EASE);
+  let arrow: React.ReactNode = null;
+  if (arrowTo) {
+    // start just left of the note (RTL text ends on the left)
+    const sx = x - size * 0.4 * text.length * 0.55;
+    const sy = y - size * 0.25;
+    const mx = (sx + arrowTo.x) / 2 + jitN(seed, 1) * 40;
+    const my = Math.min(sy, arrowTo.y) - 60 + jitN(seed, 2) * 20;
+    const d = `M ${sx} ${sy} Q ${mx} ${my} ${arrowTo.x} ${arrowTo.y}`;
+    const L = Math.hypot(arrowTo.x - sx, arrowTo.y - sy) * 1.3 + 80;
+    const ang = Math.atan2(arrowTo.y - my, arrowTo.x - mx);
+    const h = 22;
+    const head = `M ${arrowTo.x - h * Math.cos(ang - 0.5)} ${arrowTo.y - h * Math.sin(ang - 0.5)} L ${arrowTo.x} ${arrowTo.y} L ${arrowTo.x - h * Math.cos(ang + 0.5)} ${arrowTo.y - h * Math.sin(ang + 0.5)}`;
+    arrow = (
+      <svg width={width} height={height} style={{ position: "absolute", inset: 0 }}>
+        <g fill="none" stroke={color(colorKey)} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" opacity={pa > 0 ? 0.92 : 0}>
+          <path d={d} strokeDasharray={L} strokeDashoffset={L * (1 - pa)} />
+          <path d={head} opacity={pa > 0.92 ? 1 : 0} />
+        </g>
+      </svg>
+    );
+  }
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      {arrow}
+      <div
+        style={{
+          position: "absolute",
+          right: width - x,
+          top: y - size,
+          fontFamily: handFont,
+          fontSize: size,
+          color: color(colorKey),
+          direction: "rtl",
+          whiteSpace: "nowrap",
+          transform: `rotate(${rotate}deg)`,
+          transformOrigin: "right center",
+          // write-on: reveal right→left
+          clipPath: `inset(-20% 0 -20% ${(1 - p) * 100}%)`,
+          textShadow: "0 1px 0 rgba(0,0,0,.25)",
+        }}
+      >
+        {text}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const jitN = (seed: string, k: number) => {
+  let h = 0;
+  for (const c of seed + k) h = (h * 31 + c.charCodeAt(0)) | 0;
+  return ((h >>> 0) % 1000) / 500 - 1;
 };

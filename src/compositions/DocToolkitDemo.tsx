@@ -43,7 +43,7 @@ export const DocToolkitDemo: React.FC<{ brand: Brand }> = ({ brand }) => {
       <AbsoluteFill style={{ backgroundColor: "#1C1B19" }}>
         {/* 0–4 s  forensic Ken Burns → settle on the detail + hand circle */}
         <Sequence from={0} durationInFrames={s(4)}>
-          <ForensicKenBurns image={IMG + "pd01_bagdad1258_siege.jpg"} dur={4} focus={{ x: 0.62, y: 0.38 }} zoom={2.1} tEnd={3.2} filter="sepia(.25) contrast(1.05)" />
+          <ForensicKenBurns image={IMG + "pd01_bagdad1258_siege.jpg"} dur={4} focus={{ x: 0.62, y: 0.38 }} crop={1.8} zoom={1.1} tEnd={3.2} filter="sepia(.25) contrast(1.05)" />
           <HandCircle cx={width / 2} cy={height / 2} rx={210} at={3.1} seed="demo1" />
         </Sequence>
 

@@ -1,11 +1,13 @@
 /**
- * Riwaq documentary toolkit (v1, 2026-11-25).
+ * Riwaq documentary toolkit (v2 — brand 2.0, 2026-12-04).
  * Playbook: docs/skills/riwaq-documentary/SKILL.md
  * Demo composition: "DocToolkitDemo" in src/Root.tsx
  */
 export { FilmLook, CloudPass, TornWipe } from "./Look";
 export { ParallaxStill, ForensicKenBurns, CameraBoard } from "./Camera";
 export type { ParallaxLayer } from "./Camera";
-export { HandCircle, LeaderLabel, HighlightText, TypewriterText, StampHit, CountUpYear } from "./Annotate";
+export { HandCircle, LeaderLabel, HighlightText, TypewriterText, StampHit, CountUpYear, HandNote } from "./Annotate";
+export { WhipPan, PageFlip, PosterizeTime } from "./Transitions";
+export { ArcadeProgress } from "./Arcade";
 export { TornPaperInsert, RedTimeline, MapRegion } from "./Archive";
 export { DOC_EASE, DRAW_EASE, prog, src, handLoopPath, tornClip } from "./util";

@@ -60,7 +60,13 @@
         "hex": "#B23A2E",
         "role": "single_accent_turning_points_danger_key_years",
         "max_ratio": 0.03,
-        "notes": "لكنة حمراء وحيدة (ختم/سنة مفصلية/خطر). نص parchment فوقها 5.0:1. لا تُستخدم كنص على ink_deep (2.9:1). أُضيفت بقرار المالك 2026-11-25."
+        "notes": "اللكنة الحمراء الوحيدة: ختم، سنة مفصلية، خطر، دوائر/أسهم يدوية، خط الزمن. ≤3% من الكادر. نص parchment فوقها 5.0:1. لا تُستخدم كنص على ink_deep (2.9:1)."
+      },
+      "sepia_archive": {
+        "hex": "#8C6A43",
+        "role": "archive_layers_duotone_wash",
+        "max_ratio": 0.3,
+        "notes": "طبقة أرشيف سيبيا (duotone/multiply) للمخطوطات والصور القديمة — ليست لونًا للنص. أُضيفت في هوية 2.0."
       }
     },
     "fonts": {
@@ -97,7 +103,34 @@
         "Cairo",
         "Inter",
         "system-ui as design choice"
-      ]
+      ],
+      "hand": {
+        "family": "Aref Ruqaa",
+        "weights": [
+          400,
+          700
+        ],
+        "use": [
+          "handwritten_notes",
+          "margin_annotations"
+        ],
+        "notes": "خط الرقعة = اليد العربية الكلاسيكية. ≤4 كلمات للملاحظة. OFL (alif-type/aref-ruqaa).",
+        "files": "public/fonts/aref-ruqaa-*.woff2"
+      },
+      "mono": {
+        "family": "IBM Plex Mono",
+        "weights": [
+          400,
+          500
+        ],
+        "use": [
+          "typewriter_dates",
+          "archive_refs",
+          "coordinates"
+        ],
+        "notes": "أرقام لاتينية فقط (تواريخ/مراجع أرشيف) بتأثير آلة كاتبة؛ النص العربي المكتوب بالآلة يستخدم Plex Arabic. OFL.",
+        "files": "public/fonts/ibm-plex-mono-*.woff2"
+      }
     },
     "type_scale_1080x1920": {
       "hook_title": {
@@ -185,11 +218,23 @@
         "blend": "soft-light",
         "opacity": 0.1
       },
-      "grain": 0.12,
-      "vignette": 0.18,
+      "grain": 0.3,
+      "grain_blend": "overlay",
+      "grain_refresh": "every_2_frames",
+      "vignette": 0.22,
       "bloom": 0.1,
+      "archive_layer": {
+        "color": "sepia_archive",
+        "blend": "multiply",
+        "opacity": [
+          0.15,
+          0.35
+        ],
+        "dust": true,
+        "scratches": "archive_sections_only"
+      },
       "palette_lock": true,
-      "notes": "تحرير سينمائي هادئ: مساحة سالبة واسعة + إطار ذهبي رفيع + نسيج ورق خفيف"
+      "notes": "هوية 2.0: أسود + ذهبي، طبقات أرشيف سيبيا/ورق، أحمر كلكنة وحيدة، حبيبات فيلم ~30% overlay + vignette. العناوين Serif (Amiri)، التواريخ بالآلة الكاتبة، الملاحظات بخط اليد (الرقعة)."
     },
     "motion": {
       "ease": "cubic-bezier(.2,.8,.2,1)",
@@ -198,31 +243,81 @@
       "rise_px": 12,
       "ken_burns": {
         "from": 1.0,
-        "to": 1.06
+        "to": 1.06,
+        "forensic_max": 1.1,
+        "rule": "الحركة تنتهي على التفصيلة التي يذكرها التعليق، مع easing"
       },
       "cut_rhythm_s": {
         "default": [
-          3.5,
-          6.0
+          3.0,
+          5.0
         ],
         "hook": [
           1.5,
           2.5
+        ],
+        "reveal_hold": [
+          4.0,
+          5.0
         ]
       },
       "hold_after_motion_s": 1.0,
       "max_speaker_zoom": 1.1,
       "transitions": [
         "hard_cut",
+        "match_cut",
+        "map_wipe",
+        "cloud_pass",
+        "torn_wipe",
+        "page_flip",
+        "stamp_cut",
+        "whip_pan",
         "fade_black_200ms"
       ],
       "forbidden": [
         "flash",
-        "whip",
         "spin",
         "bounce",
-        "zoom_punch"
-      ]
+        "default_dip_to_black",
+        "unmotivated_transition",
+        "zoom_punch_without_hit"
+      ],
+      "parallax": {
+        "fg_scale": [
+          1.0,
+          1.06
+        ],
+        "bg_scale": [
+          1.0,
+          1.02
+        ],
+        "dur_s": 4,
+        "camera": "move camera only; layers spaced in Z"
+      },
+      "pacing": {
+        "max_static_s": 5,
+        "visual_change_every_s": [
+          3,
+          5
+        ],
+        "chapter_card_max_s": 2,
+        "rehook_every_s": [
+          60,
+          90
+        ],
+        "max_technique_share": 0.25,
+        "timeline_required_if_span_years_gt": 10,
+        "graphics_on_twos_fps": 12
+      },
+      "transition_rules": {
+        "principle": "كل انتقال يجب أن يكون محفَّزًا بالنص أو المادة؛ وإلا فالقطع المباشر hard_cut",
+        "whip_pan": "قفزة زمان/مكان داخل نفس السرد + whoosh واحد يبدأ قبل القطع بـ10–20ms (400–500ms، −18…−12 dB)",
+        "page_flip": "الانتقال إلى وثيقة/مصدر/فصل تالٍ + مؤثر قلب صفحة",
+        "map_wipe|cloud_pass": "الطيران بين موقعين على الخريطة",
+        "torn_wipe": "دخول/خروج قصاصة أرشيف",
+        "stamp_cut": "حكم/قرار/تاريخ حاسم: ختم + impact",
+        "fade_black_200ms": "نهاية فصل فقط — ممنوع كانتقال افتراضي (no default dip-to-black)"
+      }
     },
     "safe_zones": {
       "9x16_1080x1920": {
@@ -265,12 +360,15 @@
     },
     "negative_rules": [
       "لا لون خارج اللوحة الرسمية",
-      "لا تدرجات أو ظلال ثقيلة أو تأثيرات 3D على الشعار/النصوص",
+      "لا تدرجات أو ظلال ثقيلة أو تأثيرات 3D على الشعار",
       "لا وميض أو تغيّر إضاءة حاد",
       "لا كابشن يغطي الوجه أو كارت المصدر",
-      "لا موسيقى صاخبة أو مؤثرات جاهزة",
+      "لا موسيقى مغنّاة تحت التعليق الصوتي، ولا مؤثرات كرتونية/كوميدية — مؤثر واحد لكل حدث",
+      "لا شعار ولا عنوان ولا تحية قبل أقوى صورة وأقوى معلومة في الثواني الأولى",
+      "لا لقطة ثابتة أكثر من 5 ثوانٍ",
+      "لا صورة AI تُقدَّم كأرشيف — وسم «إعادة تصوّر» إلزامي",
       "لا صوت طبقة المسودة في أي تسليم",
-      "لا نص إنجليزي خارج شاشة النهاية"
+      "لا نص إنجليزي خارج شاشة النهاية (عدا تواريخ/مراجع الآلة الكاتبة بأرقام لاتينية)"
     ],
     "captions": {
       "styles": [
@@ -291,6 +389,12 @@
         "max_lines": 2,
         "max_chars_ar": 28
       }
+    },
+    "signature": {
+      "chapter_card": "ArcadeProgress",
+      "rule": "بطاقة الفصل = صفّ أقواس (رِواق)؛ قوس الفصل الحالي يُرسم بالذهبي والسابقة مضاءة — خريطة تقدّم للفيديو الطويل؛ ≤ 2s مع دفع بطيء",
+      "component": "src/components/doc/Arcade.tsx",
+      "evidence_desk": "مخطوطة + ملاحظات يد + تاريخ آلة كاتبة + ختم أحمر = هوية «مكتب الأدلة» المميِّزة لرِواق"
     }
   },
   "sound": {
@@ -299,7 +403,13 @@
         "lufs": -14,
         "true_peak_db": -1.0,
         "vo_lufs": -16,
-        "duck_db": -12
+        "duck_db": [
+          -12,
+          -6
+        ],
+        "true_peak_target_db": -1.5,
+        "lufs_tolerance": 0.5,
+        "sample_rate": 48000
       },
       "vertical_social": {
         "lufs": -14,
@@ -316,23 +426,21 @@
     },
     "music_moods": [
       "dark-tension",
-      "warm-story"
+      "narrative-investigation",
+      "reflective-warm",
+      "battle-tension"
     ],
     "mood_change_points": [
-      "chapter_cards_only"
+      "chapter_start",
+      "major_reveal"
     ],
     "sfx_pack": {
-      "id": "riwaq_soft_v1",
-      "source": "08_Audio_Pack/sfx/",
-      "items": {
-        "whoosh": "SFX_whoosh.wav",
-        "riser": "SFX_riser_3s.wav",
-        "impact": "SFX_impact_soft.wav",
-        "page_turn": "SFX_page_turn.wav",
-        "ui_tick": "SFX_ui_tick.wav",
-        "shimmer": "SFX_shimmer_2s.wav"
-      },
-      "usage_rule": "مؤثرات ناعمة فقط — ممنوع أي مؤثر جاهز صاخب"
+      "id": "riwaq_doc_sfx_v2",
+      "generator": "scripts/sfx_forge.py (original procedural, deterministic seeds — rights: original_work_no_third_party)",
+      "drive_folder": "01-BRAND/SKILL_RIWAQ_DOCUMENTARY/SFX_PACK_V2",
+      "catalog": "docs/skills/riwaq-documentary/sfx_pack_v2.csv",
+      "legacy_v1": "08_Audio_Pack/sfx/ (riwaq_soft_v1 — not found on Drive 2026-11-25)",
+      "usage_rule": "مؤثر واحد لكل حدث، ناعم ومحفَّز — ممنوع المؤثرات الكرتونية"
     },
     "sonic_logo": {
       "status": "delivered_v2_premium",
@@ -351,8 +459,8 @@
         "rights": "original_work_no_third_party"
       },
       "usage": {
-        "open": "primary",
-        "chapter_transition": "short",
+        "open": "after_hook (≈0:20–0:45, at the title/brand beat — never frame 0)",
+        "chapter_transition": "short (optional, ≤1 per 3 chapters)",
         "close": "primary"
       },
       "legacy_note": "النسخة v1 محفوظة للأرشيف والاستخدام البديل (بناء بسيط: 3 نغمات + ضربة) — تعمل بجانب v2 بلا تعارض"
@@ -435,10 +543,81 @@
         "archive": "08_Audio_Pack/_rejected_pitchmatch/"
       },
       "rule": "الأذن تتقدم على المقاييس — أي تعديل صوتي يمر باختبار استماع إلزامي"
+    },
+    "music_bed": {
+      "under_vo_lufs": [
+        -31,
+        -24
+      ],
+      "measured_on": "30s windows, VO-active",
+      "eq_dip": "2–4 kHz (−3.5 dB @3 kHz Q1)",
+      "rise_only_in_vo_gaps": true,
+      "pre_reveal_silence_s": [
+        0.5,
+        1.0
+      ],
+      "change": "per_chapter",
+      "outro": "reprise opening theme quieter + clean fade",
+      "instrumental_only_under_vo": true,
+      "bpm": {
+        "reflective": [
+          60,
+          80
+        ],
+        "narrative": [
+          90,
+          110
+        ],
+        "tension": [
+          120,
+          140
+        ]
+      },
+      "license_log": "MUSIC_LICENSE_REGISTER (Drive) + episode credits; attribution in the description when required"
+    },
+    "sfx_rules": {
+      "layers": [
+        "music",
+        "spot_sfx",
+        "ambience"
+      ],
+      "whoosh": {
+        "lead_ms": [
+          10,
+          20
+        ],
+        "dur_ms": [
+          400,
+          500
+        ],
+        "peak_db": [
+          -18,
+          -12
+        ]
+      },
+      "riser_s": [
+        1,
+        3
+      ],
+      "hits": [
+        "impact",
+        "stamp"
+      ],
+      "materials": [
+        "paper",
+        "typewriter",
+        "ink_quill"
+      ],
+      "max_per_event": 1,
+      "ambience_lufs": [
+        -44,
+        -36
+      ],
+      "forbidden": "cartoon/comedic SFX"
     }
   },
   "versions": {
-    "theme": "1.5.0",
+    "theme": "2.0.0",
     "stingers": "pending",
     "voice_pack": "1.1.0",
     "fonts": "1.0.0",
@@ -660,5 +839,13 @@
       "output": "JSON كلمة-بكلمة + SRT"
     },
     "storage_policy": "إعادة استخدام STORAGE_POLICY المرفقة + HDD الخارجي للأرشيف — مساحة العمل تبقى < 80MB"
-  }
+  },
+  "changelog": [
+    {
+      "version": "theme 2.0.0",
+      "date": "2026-12-04",
+      "by": "owner-approved (chat)",
+      "summary": "اعتماد موجّه الإنتاج الوثائقي الجديد فوق القيم القديمة: grain 0.30 overlay، vignette 0.22، طبقة أرشيف سيبيا، خط يد (Aref Ruqaa) وآلة كاتبة (IBM Plex Mono)، انتقالات محفَّزة (whip/page flip/map wipe/stamp)، Ken Burns تحقيقي حتى 1.10، قواعد إيقاع (≤5s ثابت، re-hook 60–90s، ≤25% لكل تقنية)، مواصفات موسيقى/مؤثرات جديدة، الشعار الصوتي بعد الـhook، حزمة مؤثرات v2. + بطاقة الفصل المميِّزة ArcadeProgress، وانتقالات تغطية على مستوى الحلقة (components/Transition.tsx). التفاصيل: docs/BRAND_CHANGELOG.md"
+    }
+  ]
 }

@@ -1,6 +1,10 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { prog, src, DOC_EASE } from "./util";
+import brand from "../../../data/brand.json";
+
+/** brand 2.0: continuous push amplitude cap per shot (owner: "Ken Burns up to 1.10"). */
+export const KB_FORENSIC_MAX: number = (brand as any).theme?.motion?.ken_burns?.forensic_max ?? 1.1;
 
 /**
  * ParallaxStill — 2.5D photo animation (Magnates-style multiplane).
@@ -69,7 +73,12 @@ export const ParallaxStill: React.FC<{
  * ForensicKenBurns — the camera travels from a wide framing to the exact detail
  * the narrator names, and SETTLES on it (ease-out), so the eye lands with the word.
  *   focus: {x,y} in 0..1 image coordinates of the detail
- *   zoom: final scale (1.6–2.6 typical); tStart/tEnd in seconds (default: whole clip)
+ *   zoom: continuous push amplitude, clamped to brand forensic_max (1.10).
+ *   crop: static reframe (≥1) applied for the whole shot — a "cut-in" to a tighter
+ *         framing of a high-res scan, NOT camera motion. To reach a small detail, cut
+ *         wide → crop 1.8 (new shot) and let the ≤1.10 push land on the named detail.
+ *         Source must be ≥ 1920·crop·zoom px wide (asset_qc checks resolution).
+ *   tStart/tEnd in seconds (default: whole clip)
  * Use when the VO says "look at…/here…/this name…". Pair with <HandCircle/>
  * timed to tEnd for a forensic "evidence" moment.
  */
@@ -83,11 +92,15 @@ export const ForensicKenBurns: React.FC<{
   tStart?: number;
   tEnd?: number;
   filter?: string; // e.g. "grayscale(1) contrast(1.1)" for archive
-}> = ({ image, dur, focus, zoom = 2, startZoom = 1.02, start = { x: 0.5, y: 0.5 }, tStart = 0, tEnd, filter }) => {
+  crop?: number;
+}> = ({ image, dur, focus, zoom = KB_FORENSIC_MAX, startZoom = 1.0, start, tStart = 0, tEnd, filter, crop = 1 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const p = prog(frame, fps, tStart, tEnd ?? dur, DOC_EASE);
-  const z = startZoom + (zoom - startZoom) * p;
+  const amp = Math.min(zoom, KB_FORENSIC_MAX * startZoom);
+  const z = crop * (startZoom + (amp - startZoom) * p);
+  // with a crop the shot already starts framed around the detail region
+  start = start ?? (crop > 1 ? { x: focus.x, y: focus.y } : { x: 0.5, y: 0.5 });
   const fx = start.x + (focus.x - start.x) * p;
   const fy = start.y + (focus.y - start.y) * p;
   // translate so (fx,fy) moves toward screen centre, clamped to keep image covering the frame

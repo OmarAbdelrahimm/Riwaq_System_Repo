@@ -1,7 +1,7 @@
 ---
 name: riwaq-documentary
-version: 1.0.0
-updated: 2026-11-25
+version: 2.0.0
+updated: 2026-12-04
 scope: Long-form faceless Arabic history documentary for «رِواق | قصص الأفكار والتحولات الكبرى». The VO is the backbone and the edit is cut to the audio. Length 10–14 min, 1920×1080.
 binding_over_this_file: docs/RUWAQ_EDITORIAL_STANDARD.md, data/brand.json, ASSETS_LICENSE.md
 ---
@@ -9,7 +9,7 @@ binding_over_this_file: docs/RUWAQ_EDITORIAL_STANDARD.md, data/brand.json, ASSET
 # Skill: Riwaq Documentary (VO-first edit)
 
 > **Order of precedence:** editorial standard → `data/brand.json` → this skill.
-> Where this skill conflicts with the brand, §9 lists the conflict. Nothing in §9 applies until the owner approves it.
+> **Brand 2.0 (owner decision 2026-12-04):** the documentary brief wins over every older or conflicting brand rule, and those rules are now written into `data/brand.json` (see §9 and `docs/BRAND_CHANGELOG.md`). The owner has also authorised the agent to keep evolving the identity on expert judgement. Log every change in the brand changelog, and never change it silently.
 >
 > **Language:** this playbook is in English so any agent can run it. Everything on screen and everything sent to the owner is in simplified MSA.
 
@@ -80,7 +80,8 @@ Use these as studied techniques only. Never copy a frame, a logo or a template.
 - topic and era;
 - 3–5 key sources (each claim in `sources.md`);
 - reference analysis: what to adopt and what to avoid;
-- the visual risks for this topic (a scarce archive means AI reconstructions must be labelled).
+- the visual risks for this topic (a scarce archive means AI reconstructions must be labelled);
+- the competitor-watch pass (`competitor_watch.md`): what is working in the niche this month, and what we adopt or avoid.
 
 **Style Bible (1 page):**
 1. **Signature technique for this episode.** It must differ from the last 3 episodes; log it in the episode README. Examples:
@@ -89,7 +90,7 @@ Use these as studied techniques only. Never copy a frame, a logo or a template.
    - "red-ink route maps on vellum";
    - "museum-glass vitrine inserts".
 2. **Palette.** The brand base (ink_deep, gold, parchment, stone) plus **seal_red as the only accent (≤ 3 % of the frame)**. Add 1 episode tint if needed (e.g. lapis for Abbasid, ochre for Egypt), with owner approval.
-3. **Type.** Amiri titles · IBM Plex Sans Arabic body · typewriter for dates/places (`TypewriterText`) · hand notes as strokes (`HandCircle`, arrows), not a handwriting font unless it is licensed.
+3. **Type.** Amiri titles · IBM Plex Sans Arabic body · IBM Plex Mono typewriter for dates (`TypewriterText font="mono"`) · Aref Ruqaa hand notes ≤ 4 words (`HandNote`) plus strokes (`HandCircle`, arrows). All fonts are OFL and self-hosted.
 4. **3 sample scenes.** Render them as stills with `npx remotion still` and attach the PNGs.
 
 ---
@@ -101,15 +102,18 @@ All components live in `src/components/doc/` (import from `./components/doc`). T
 | Technique (brief) | Component(s) | Key props / rule |
 |---|---|---|
 | Parallax 2.5D | `ParallaxStill` | `layers[{src,depth,…}]`, `fgScale=[1,1.06]`, `bgScale=[1,1.02]`, `driftPx`, `dof`. Needs real FG/BG cut-outs (PNG with alpha) |
-| Forensic Ken Burns | `ForensicKenBurns` | `focus{x,y}` = the named detail, `zoom`, `tStart/tEnd` aligned to the word |
+| Forensic Ken Burns | `ForensicKenBurns` | `focus{x,y}` = the named detail; `tStart/tEnd` aligned to the word. **Continuous push ≤ 1.10** (clamped from `brand.motion.ken_burns.forensic_max`). To reach a small detail, cut to a tighter framing with `crop` (e.g. 1.8, which counts as a new shot) and let the ≤ 1.10 push land on it. Source must be ≥ 1920·crop·zoom px wide |
 | One-canvas camera | `CameraBoard` | `stops[{x,y,scale,at}]`, `moveDur` 0.9 s |
 | Flat / antique maps | `MapRegion` | `base` image, `borders` (drawn), `regions` (fills), `routes` (red, animated), `focus`, `desaturate` 0.85 |
 | Timeline (mandatory if span > 10 y) | `RedTimeline` + `CountUpYear` | `rtl=true`, `events[{year,label,at}]`. Year counter: `digits` latin or arabic |
 | Archive insert | `TornPaperInsert`, `StampHit` | `from` side, `tape`, `bw`, `caption`. Stamp = event hit + one SFX |
-| Kinetic type | `TypewriterText`, `HighlightText` | `cps` 18. Highlight sweep 0.4 s, seal_red bar only on dark/parchment, as in the brand |
-| Hand annotation | `HandCircle`, `LeaderLabel` | draw 0.45 s, seed-varied loop; leader line + label box |
-| Look | `FilmLook` | `grain`, `vignette`, `sepia`, `dust`, `scratches`. Read the defaults from brand.json (see §9 on grain) |
-| Motivated transitions | `CloudPass` (map/sky), `TornWipe` (archive) | Use only when the text motivates them; otherwise hard cut. No default dip-to-black |
+| Kinetic type | `TypewriterText`, `HighlightText` | `cps` 18; `font="mono"` = IBM Plex Mono for Latin-digit dates (`dir="ltr"`). Highlight sweep 0.4 s, seal_red bar only on dark/parchment, as in the brand |
+| Hand annotation | `HandCircle`, `LeaderLabel`, **`HandNote`** | draw 0.45 s, seed-varied loop. `HandNote`: Aref Ruqaa margin note, **≤ 4 words**, optional hand-drawn `arrowTo{x,y}`, `colorKey` parchment/gold/seal_red |
+| Look | `FilmLook` | brand 2.0 defaults: grain **0.30 overlay**, vignette 0.22, `sepia` wash (sepia_archive) only on archive sections, `dust`, `scratches` |
+| Motivated transitions (A→B) | `CloudPass` (map/sky), `TornWipe` (archive), **`WhipPan`** (jump in place/time; RTL, 0.4–0.5 s, motion blur), **`PageFlip`** (document → document; 2D scaleX/skew hinge, not CSS 3D) | Use only when the text motivates them (`brand.motion.transition_rules`); otherwise hard cut. No default dip-to-black. Pair each with **one** SFX (whoosh / page_flip) |
+| Episode-level cover transitions | `components/Transition.tsx` (`whip_pan`, `page_flip`, `torn_wipe`, `map_wipe`, `cloud_pass`, `stamp_cut`, `fade_black_200ms`, `hard_cut`, `match_cut`) | `meta.transitions[{t,type,dur_s?}]`; centred on the cut and hiding it. Bench: `TransitionsBench` |
+| Posterized motion (Vox "on twos") | **`PosterizeTime`** | wrap map/graphic layers: `fps={12}` inside a 30 fps timeline |
+| Chapter card (signature) | **`ArcadeProgress`** | رِواق = arcade. A row of pointed arches; the current chapter's arch draws in gold, past ones stay lit. Doubles as a progress map (open loop). ≤ 2 s, slow push built in. RTL: chapter 1 = right-most arch |
 | Cards | the local `SlowPush` pattern (scale 1→1.04) | **Every static card needs a slow push**, or `pacing_qc` flags FROZEN |
 
 Rules:
@@ -120,7 +124,9 @@ Rules:
 - A re-hook every 60–90 s (`rehook=1` rows).
 - Motion is always motivated by the line being spoken.
 
-Missing (todo): a GeoJSON vector-map path and a "posterize 12 fps" wrapper for map graphics (the Vox "on twos" feel).
+Missing (todo): a GeoJSON vector-map path (D3-geo in Remotion).
+
+Bench compositions (not episodes): `DocToolkitDemo` (24 s), `BrandV2Bench` (11 s: hand note + typewriter date → WhipPan → PageFlip → ArcadeProgress), `TransitionsBench` (12 s: every cover transition).
 
 ---
 
@@ -236,18 +242,28 @@ Licence status for every YouTube Audio Library track is `NOT_VERIFIED` until the
 | AVOID | Car Drive By ×2, Truck ×2 (modern) |
 | REJECT | Cartoon Metal Thunk · Straw Squeak ×3 · Wooden Train Whistle · Xylophone Tip Toe |
 
-**Gap (BLOCKED until supplied):**
-- whoosh/air pass;
-- riser;
-- stamp/impact (non-cartoon);
-- paper (rustle, tear, page flip);
-- typewriter;
-- quill/ink;
-- period ambience: market, wind, desert, court, river.
+**Gap → now covered by `scripts/sfx_forge.py` (SFX pack v2, procedural, original work, no licence limits).**
 
-The brand's `sfx_pack 08_Audio_Pack/sfx/` and the WAVs listed in Drive `sfx_manifest.csv` were **not found**. Drive does hold a procedural SFX Python package ("sfx": synth/dsp/mix, a cue-sheet `score(mix, tl)` API that masters to −14 LUFS). It is an option only if the owner asks for generated SFX.
+```bash
+/tmp/venv/bin/python scripts/sfx_forge.py OUT_DIR            # all 35 sounds + sfx_pack_v2.csv (~12 s)
+/tmp/venv/bin/python scripts/sfx_forge.py OUT_DIR --only whoosh_air_01,riser_2s
+/tmp/venv/bin/python scripts/sfx_forge.py --list
+```
 
----
+| Family | Files | Notes |
+|---|---|---|
+| Whoosh | whoosh_air_01–03, whoosh_deep_01–02 (0.64–0.72 s) | start 10–20 ms before the cut, place at −18…−12 dB |
+| Riser / swell | riser_1s/2s/3s, reverse_swell_1s | ends exactly at the file end → align the end to the reveal |
+| Impact | impact_soft_low, impact_soft_bright, impact_distant_boom | after the 0.5–1 s silence before a reveal |
+| Stamp | stamp_hit_01–03 (0.6 s) | with `StampHit` / `stamp_cut` |
+| Paper | paper_rustle_short/long, paper_tear_01–02, page_flip_01–02 | with `TornPaperInsert`, `PageFlip` |
+| Typewriter / quill | typewriter_short/long/line_bell, carriage_return_bell, quill_scratch_01–02 | with `TypewriterText`, `HandNote` |
+| Tension | heartbeat_62bpm, bell_toll_low, drone_tension_low (≈ −21 LUFS) | sparingly; never under dense VO |
+| Ambience loops | amb_projector, amb_wind_desert, amb_wind_mountain, amb_river, amb_night_crickets (≈ −27…−29 LUFS, seamless) | the third layer, −30…−40 dB under the VO |
+
+Output: 48 kHz / 24-bit stereo; spot SFX peak −3 dBFS. Every file starts and ends at zero (DC removed by a 20 Hz high-pass, then re-faded). Loops are filtered circularly so the seam stays seamless. QC: `sfx_forge` writes `sfx_pack_v2.csv` (file, category, duration, peak, use, format, licence). The catalogue is mirrored in `docs/skills/riwaq-documentary/sfx_pack_v2.csv` (WAVs are gitignored: regenerate them, or take them from Drive `SFX_PACK_V2`).
+
+**Still needs recorded sources** (procedural synthesis cannot sound real here): crowds and walla, horses, battle and metal, market, real weather. Use **CC0 or royalty-free sources only** and log each file in `assets.csv` with its URL and licence. The curated list is in `docs/skills/riwaq-documentary/free_sfx_sources.md`. curl is blocked in the sandbox, so the owner downloads the files and uploads them to Drive.
 
 ## 8. Pacing, opening, text
 
@@ -257,15 +273,23 @@ The brand's `sfx_pack 08_Audio_Pack/sfx/` and the WAVs listed in Drive `sfx_mani
 - On-screen text stays short: ≤ 6 words for a title, ≤ 12 for a quote line. Keep it inside the caption safe area (y 880–980) and away from the top-centre watermark.
 - AI images always carry «إعادة تصوّر» on screen and `kind=ai` in the assets CSV. They are never presented as archive.
 
-## 9. Brand conflicts (need owner approval: do not apply silently)
+## 9. Brand 2.0: conflicts resolved (owner decision 2026-12-04)
 
-| Brief says | brand.json says | Proposal |
+| Brief | Old brand v1 | **Brand 2.0 (in `data/brand.json`)** |
 |---|---|---|
-| Film grain ~30 % overlay | `grain .12`, paper .10, vignette .18 | Keep .12 unless approved; offer an A/B still at .12 and .30 |
-| Whoosh/whip transitions | forbids flash, whip, spin, bounce, zoom_punch; transitions = hard_cut / fade_black_200ms | Use `CloudPass` / `TornWipe` as motivated transitions → needs approval to add to the allowed list |
-| No logo at start | `sound.sonic_logo` at open | Move the sonic logo after the hook (≈ 0:20–0:40) |
-| Red accent | **seal_red #B23A2E added (owner-approved)**; ≤ 3 %, never text on ink_deep | — |
-| Ken Burns up to forensic zoom | Ken Burns 1.00→1.06 | Allow up to 1.10 on detail shots (ForensicKenBurns) → approval |
+| Film grain ~30 % overlay | grain .12, vignette .18 | **grain 0.30 overlay**, vignette 0.22, sepia archive layer (multiply 15–35 %) |
+| Motivated transitions | hard_cut / fade_black only; whip forbidden | hard_cut, match_cut, map_wipe, cloud_pass, torn_wipe, page_flip, stamp_cut, **whip_pan**; each needs a motive (`transition_rules`); no default dip-to-black |
+| No logo at start | sonic logo at open | sonic logo **after the hook** (≈ 0:20–0:40) or end only |
+| Red accent | none | seal_red #B23A2E, ≤ 3 % of frame, never text on ink_deep |
+| Ken Burns to the detail | 1.00→1.06 | 1.00→1.06 default; **forensic push ≤ 1.10**; reach details by a crop cut-in |
+| Handwritten notes / typewriter | Amiri + Plex Sans only | + **Aref Ruqaa** (hand, ≤ 4 words) + **IBM Plex Mono** (dates), OFL, self-hosted in `public/fonts/` |
+| Chapter cards | — | **ArcadeProgress** signature card, ≤ 2 s |
+
+Further evolution: the agent may propose and apply identity changes on expert judgement (owner mandate). Record each change in `docs/BRAND_CHANGELOG.md` with a reason, and show a still or bench before rolling it into an episode.
+
+## 9b. Competitor and technique watch (standing duty)
+
+Run `docs/skills/riwaq-documentary/competitor_watch.md` at **every Phase 0** and **monthly**. Log the findings and move what's learned into this skill, the brand or the components.
 
 ## 10. Render recipe (sandbox)
 
