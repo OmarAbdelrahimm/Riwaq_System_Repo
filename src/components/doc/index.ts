@@ -10,4 +10,4 @@ export { HandCircle, LeaderLabel, HighlightText, TypewriterText, StampHit, Count
 export { WhipPan, PageFlip, PosterizeTime } from "./Transitions";
 export { ArcadeProgress } from "./Arcade";
 export { TornPaperInsert, RedTimeline, MapRegion } from "./Archive";
-export { DOC_EASE, DRAW_EASE, prog, src, handLoopPath, tornClip } from "./util";
+export { DOC_EASE, DRAW_EASE, prog, src, handLoopPath, tornClip, jit } from "./util";

@@ -1,10 +1,12 @@
 import React from "react";
-import { Composition } from "remotion";
+import { Composition, Still } from "remotion";
 import { Episode } from "./compositions/Episode";
 import { Thumbnail } from "./compositions/Thumbnail";
 import { DocToolkitDemo } from "./compositions/DocToolkitDemo";
 import { E1StyleBible } from "./compositions/E1StyleBible";
 import { E1RoughCut, E1_RC_DURATION_S } from "./compositions/E1RoughCut";
+import { E1Final, E1_FINAL_DURATION_S } from "./compositions/E1Final";
+import { E1Thumb } from "./compositions/E1Thumbs";
 import { BrandV2Bench } from "./compositions/BrandV2Bench";
 import { TransitionsBench } from "./compositions/TransitionsBench";
 import type { Brand, EpisodeMeta } from "./engine/types";
@@ -37,6 +39,18 @@ export const RemotionRoot: React.FC = () => {
       id="BrandV2Bench"
       component={BrandV2Bench as React.ComponentType<any>}
       durationInFrames={30 * 11}
+      fps={30}
+      width={1920}
+      height={1080}
+      defaultProps={{ brand }}
+    />
+    {[1, 2, 3].map((v) => (
+      <Still key={v} id={`E1Thumb${v}`} component={E1Thumb as React.ComponentType<any>} width={1280} height={720} defaultProps={{ brand, v }} />
+    ))}
+    <Composition
+      id="E1Final"
+      component={E1Final as React.ComponentType<any>}
+      durationInFrames={Math.ceil(30 * E1_FINAL_DURATION_S)}
       fps={30}
       width={1920}
       height={1080}
