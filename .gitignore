@@ -18,3 +18,7 @@ __pycache__/
 .env.*
 !.env.example
 google_drive/
+
+# Phase-0 reference grabs (third-party hosted copies; not licensed assets)
+image-search/
+public/projects/*/phase0_ref/
