@@ -1,5 +1,7 @@
 # E1 Ghost Army — VO v4 (DRAFT_VO) Manifest
 
+> **CANCELLED 2026-12-06:** The owner rejected the voice-02 recording. It was replaced by v4.1 with voice-03; see `E1_VO_v4_1_MANIFEST.md`. The Drive files have been moved to the trash.
+
 - **Status:** DRAFT_VO, READY_FOR_REVIEW. Platform AI voice `voice-02` (Arabic, masculine, narration). This is not the official owner voice and is not for publishing until approved.
 - **Script source:** `episode/E1_GHOST_ARMY/SCRIPT_E1_v4_humanized.md`
   - 95 tagged lines. ON-SCREEN lines are not voiced.
