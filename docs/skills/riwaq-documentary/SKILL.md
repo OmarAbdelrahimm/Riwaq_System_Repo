@@ -141,6 +141,8 @@ Environment:
 |---|---|---|
 | `scripts/audio_profile.py` | Profile a music/SFX folder: LUFS/LRA/TP, BPM ×2, centroid, 2–4 kHz share, vibrato (sung-voice) score, energy curve, category | `FFMPEG=… python scripts/audio_profile.py <folder> <out_prefix>` (skips files > `MAX_MB`=60) |
 | `scripts/cue_align.py` | VO + script → cue sheet (n, start, end, text, confidence) + `subtitles_ar.srt`, with no ASR | `FFMPEG=… python scripts/cue_align.py vo.wav script.md OUT [--noise -30] [--min-pause 0.15] [--anchors anchors.csv]` |
+| `scripts/cue_merge.py` | Merge per-stem cue_align outputs → one cue sheet mapped to script line + tag + visual_beats, and an Arabic SRT | `python scripts/cue_merge.py SCRIPT.md MANIFEST.json OUT_DIR [--strip-harakat-srt]` |
+| `scripts/scene_map_build.py` | Per-line Scene Plan (`TECH | ASSETS | visual | SFX | ON-SCREEN`) + cue sheet → timed Scene Map (shots cut on VO pauses) + QC: shot ≤ 5 s, technique ≤ 25 %, AI label, assets known/not rejected, ≤ 1 SFX per shot from the pack, re-hook ≤ 90 s | `python scripts/scene_map_build.py plan.txt cue_sheet.json assets.csv sfx_pack_v2.csv music_plan.json OUT [--end S]` (E1 example: `episode/E1_GHOST_ARMY/phase2/`) |
 | `scripts/mix_doc.py` | 3-layer documentary mix from `mix_plan.json` → stems + master + report | `FFMPEG=… python scripts/mix_doc.py plan.json` |
 | `scripts/pacing_qc.py` | Render QC: gaps > 5 s, frozen ≥ 1.5 s, loudness, first-3-s; scene-map rules | `FFMPEG=… python scripts/pacing_qc.py video.mp4 report.md [--scene-map scene_map.csv]` |
 | `scripts/asset_qc.py` | Assets CSV pre-flight: licence/source, AI label, effective resolution vs zoom, baked letterbox, file names | `python scripts/asset_qc.py assets.csv ASSET_ROOT [report.md]` |
