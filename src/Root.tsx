@@ -4,6 +4,7 @@ import { Episode } from "./compositions/Episode";
 import { Thumbnail } from "./compositions/Thumbnail";
 import { DocToolkitDemo } from "./compositions/DocToolkitDemo";
 import { E1StyleBible } from "./compositions/E1StyleBible";
+import { E1RoughCut, E1_RC_DURATION_S } from "./compositions/E1RoughCut";
 import { BrandV2Bench } from "./compositions/BrandV2Bench";
 import { TransitionsBench } from "./compositions/TransitionsBench";
 import type { Brand, EpisodeMeta } from "./engine/types";
@@ -36,6 +37,15 @@ export const RemotionRoot: React.FC = () => {
       id="BrandV2Bench"
       component={BrandV2Bench as React.ComponentType<any>}
       durationInFrames={30 * 11}
+      fps={30}
+      width={1920}
+      height={1080}
+      defaultProps={{ brand }}
+    />
+    <Composition
+      id="E1RoughCut"
+      component={E1RoughCut as React.ComponentType<any>}
+      durationInFrames={Math.ceil(30 * E1_RC_DURATION_S)}
       fps={30}
       width={1920}
       height={1080}

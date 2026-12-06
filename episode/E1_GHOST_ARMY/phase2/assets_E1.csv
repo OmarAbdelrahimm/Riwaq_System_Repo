@@ -1,31 +1,31 @@
 asset_id,type,status,title_or_file,source_url,license,credit_line,usage_note,fact_ref
 A01,archive_image,VERIFIED,Ghostarmypatch.jpg,https://commons.wikimedia.org/wiki/File:Ghostarmypatch.jpg,Public domain,—,"Insignia associated with the unit after the war (not worn in WWII) — use as identity motif only, never as 'worn in 1944'",S15
-A02,archive_image,VERIFIED,DummyShermanTank.jpg,https://commons.wikimedia.org/wiki/File:DummyShermanTank.jpg,Public domain (PD-USGov-Military-Army),U.S. Army,"WWII inflatable M4; Commons notes extraction from IWM H 42531 — keep PD-USGov basis in log; hook first frame",F11
-A03,photo,VERIFIED,"Ghost_Army_dummy_tank,_International_Spy_Museum.jpg","https://commons.wikimedia.org/wiki/File:Ghost_Army_dummy_tank,_International_Spy_Museum.jpg",CC0 1.0,—,Modern museum replica — always caption «نسخة متحفية حديثة»,F11
+A02,archive_image,VERIFIED,DummyShermanTank.jpg,https://commons.wikimedia.org/wiki/File:DummyShermanTank.jpg,Public domain (PD-USGov-Military-Army),U.S. Army,"WWII inflatable M4 (Commons DummyShermanTank.jpg, 842×545, PD-USGov-Army). Local copy: public/projects/E1_GHOST_ARMY/archive/A02_DummyShermanTank.jpg — hook first frame. Low res → max KB 1.08",F11
+A03,photo,VERIFIED,"Ghost_Army_dummy_tank,_International_Spy_Museum.jpg","https://commons.wikimedia.org/wiki/File:Ghost_Army_dummy_tank,_International_Spy_Museum.jpg",CC0 1.0,—,Modern museum replica — caption «نسخة متحفية حديثة». Only a 250 px copy obtained (archive/A03_SpyMuseum_replica_250px.jpg) → used as small print insert; get full-res 4032×3024 for final,F11
 A04,photo,VERIFIED,Ghost_Army_Medal.jpg,https://commons.wikimedia.org/wiki/File:Ghost_Army_Medal.jpg,CC BY-SA 4.0 (photo) + PD-USGov-Treasury (design),Bedelstein / Wikimedia Commons (CC BY-SA 4.0),Credit in description + end credits; share-alike applies to the image if modified,F41
-A05,archive_image,VERIFIED,Pontoon_bridge_Rhine_River_1945.jpg,https://commons.wikimedia.org/wiki/File:Pontoon_bridge_Rhine_River_1945.jpg,Public domain (USACE),U.S. Army Corps of Engineers,9th Army Rhine crossing (Wallach) — use for 24 March crossing,F33
-X01,archive_image,REJECTED,Inflatable_dummy_weapons_-_NARA_-_292565.jpg,https://commons.wikimedia.org/wiki/File:Inflatable_dummy_weapons_-_NARA_-_292565.jpg,Public domain,—,"REJECTED: post-war Project LOIS M47 dummy (c.1944–59) — NOT Ghost Army WWII; using it would misrepresent the archive",—
-C01,archive_map,CANDIDATE,"USMA atlas: Crossing of the Rhine, Operations 22–28 March 1945",TO_LOCATE (USMA Dept. of History WWII Europe atlas / Commons copy),Verify (USMA Dept. of History — US Gov),USMA Department of History,"Reference base for the 'captured map' scene; the captured German map itself is NOT available — rebuild as a labelled reconstruction from the History text if no licensed scan",F34
+A05,archive_image,VERIFIED,Pontoon_bridge_Rhine_River_1945.jpg,https://commons.wikimedia.org/wiki/File:Pontoon_bridge_Rhine_River_1945.jpg,Public domain (USACE),U.S. Army Corps of Engineers,"Rhine pontoon bridge, 1945 (sign: 17th Armd Engr Bn + 202 Engr C Bn). Local copy archive/A05_Pontoon_bridge_Rhine_1945.jpg (960 px). Caption generically «جسر عائم على الراين، 1945» — do not claim 24 March / XVI Corps",F33
+X01,archive_image,REJECTED,Inflatable_dummy_weapons_-_NARA_-_292565.jpg,https://commons.wikimedia.org/wiki/File:Inflatable_dummy_weapons_-_NARA_-_292565.jpg,Public domain,—,REJECTED: post-war Project LOIS M47 dummy (c.1944–59) — NOT Ghost Army WWII; using it would misrepresent the archive,—
+C01,archive_map,CANDIDATE,"USMA atlas: Crossing of the Rhine, Operations 22–28 March 1945",TO_LOCATE (USMA Dept. of History WWII Europe atlas / Commons copy),Verify (USMA Dept. of History — US Gov),USMA Department of History,Reference base for the 'captured map' scene; the captured German map itself is NOT available — rebuild as a labelled reconstruction from the History text if no licensed scan,F34
 C02,archive_map,CANDIDATE,"USMA atlas: Rhineland Campaign, Operations 6–10 March 1945",TO_LOCATE (USMA Dept. of History WWII Europe atlas / Commons copy),Verify,USMA Department of History,Context for Ch6 sector map,F30
 C03,archive_image,CANDIDATE,"Camp Forrest, Tennessee — WWII photo",https://www.loc.gov/,Verify (LoC/Commons),—,Ch1 opening location,F01
 C04,photo,CANDIDATE,Bill Blass portrait,https://commons.wikimedia.org/wiki/Category:Bill_Blass,Verify per file,—,Deceased public figure — factual portrait only,F09
-C05,photo,CANDIDATE,Ellsworth Kelly portrait (photo only),https://commons.wikimedia.org/wiki/Category:Ellsworth_Kelly,Verify per file,—,"Do NOT show Kelly artworks (in copyright); portrait photo only",F09
+C05,photo,CANDIDATE,Ellsworth Kelly portrait (photo only),https://commons.wikimedia.org/wiki/Category:Ellsworth_Kelly,Verify per file,—,Do NOT show Kelly artworks (in copyright); portrait photo only,F09
 C06,archive_image,CANDIDATE,WWII U.S. field radio set (e.g. SCR-399/BC-610),https://commons.wikimedia.org/,Verify (PD-USGov typical),—,Ch4 radio traffic,F19
 C07,archive_image,CANDIDATE,M3 half-track WWII photo,https://commons.wikimedia.org/,Verify (PD-USGov typical),—,Ch3 sonic unit platform (generic M3 — caption generic),F17
 C08,photo,CANDIDATE,J-38 Morse key photo,https://commons.wikimedia.org/,Verify,—,Ch4 fist,F19
 C09,archive_image,CANDIDATE,Normandy hedgerows July 1944 (Signal Corps),https://catalog.archives.gov/,Verify (PD-USGov),U.S. Army Signal Corps,Ch5 Elephant context,F22
 C10,archive_image,CANDIDATE,WWII Allied aerial reconnaissance print (generic),https://catalog.archives.gov/,Verify (PD-USGov),—,Caption «صورة توضيحية» — not a Ghost Army sortie,F14
 C11,archive_image,CANDIDATE,German WWII signals/listening soldiers,https://commons.wikimedia.org/wiki/Category:Bundesarchiv,CC BY-SA 3.0 DE (verify),Bundesarchiv,Optional; credit required,F19
-C12,archive_image,CANDIDATE,Gen. William H. Simpson portrait,https://commons.wikimedia.org/,Verify (PD-USGov typical),U.S. Army,Ch6b commendation,F37
-C13,document,CANDIDATE,Official History of the 23rd HQ Special Troops (Fox 1945) — page scans,https://ghostarmy.org/thearchive/Official-History-of-the-23rd/intro/,"Text = US Gov work (PD); scan hosting terms to verify — fallback: typeset facsimile (BUILD)",Ghost Army Legacy Project (if scans used),"Highlight only verified lines (F10, F14, F34, F35, F37)",S1
+C12,archive_image,VERIFIED,GEN_William_Hood_Simpson.jpg,https://commons.wikimedia.org/wiki/File:GEN_William_Hood_Simpson.jpg,Public domain (PD-USGov-Military-Army),U.S. Army (via Portal to Texas History),CAUTION: photo c.1959 (4-star rank) — POSTWAR. Caption «صورة لاحقة، 1959» or find a 1945 portrait. File not yet downloaded (1365×1725),F37
+C13,document,CANDIDATE,Official History of the 23rd HQ Special Troops (Fox 1945) — page scans,https://ghostarmy.org/thearchive/Official-History-of-the-23rd/intro/,Text = US Gov work (PD); scan hosting terms to verify — fallback: typeset facsimile (BUILD),Ghost Army Legacy Project (if scans used),"Highlight only verified lines (F10, F14, F34, F35, F37)",S1
 C14,document,CANDIDATE,Congressional Record 18 May 2021 (Ghost Army CGM),https://www.congress.gov/117/crec/2021/05/18/167/86/CREC-2021-05-18.pdf,Public domain (US Gov),—,Ch7 medal,S13
 C15,stock_video,CANDIDATE,Misty field at dawn,https://www.pexels.com/search/videos/foggy%20field%20dawn/,Pexels licence (verify clip),Pexels contributor,Generic atmosphere — no period claim,—
 C16,stock_video,CANDIDATE,Night tree line / forest edge,https://pixabay.com/videos/search/night%20forest/,Pixabay licence (verify clip),Pixabay contributor,Generic atmosphere,—
 C17,stock_video,CANDIDATE,Phone screen glowing in a dark room,https://www.pexels.com/search/videos/phone%20screen%20dark/,Pexels licence (verify clip),Pexels contributor,Modern 'you' motif; no identifiable face,—
-C18,archive_map,CANDIDATE,Bouzonville / Saar front map or view,https://commons.wikimedia.org/,Verify,—,"If no licensed view: MAP build only",F26
-C19,insignia,CANDIDATE,Ninth U.S. Army SSI,https://commons.wikimedia.org/,Verify (PD-USGov typical),—,Ch6,F30
-C20,insignia,CANDIDATE,30th & 79th Infantry Division SSI,https://commons.wikimedia.org/,Verify (PD-USGov typical),—,Ch4/Ch6,F31
-C21,insignia,CANDIDATE,2nd Armored Division SSI,https://commons.wikimedia.org/,Verify (PD-USGov typical),—,Ch5,F22
+C18,archive_map,CANDIDATE,Bouzonville / Saar front map or view,https://commons.wikimedia.org/,Verify,—,If no licensed view: MAP build only,F26
+C19,insignia,RESTRICTED,Ninth U.S. Army SSI,https://commons.wikimedia.org/,PD but insignia use restricted (18 USC 704; 32 CFR 507 — TIOH permission for commercial use in USA),—,Replace with BUILD text badge «الجيش التاسع» in final (monetised channel),F30
+C20,insignia,RESTRICTED,30th & 79th Infantry Division SSI,https://commons.wikimedia.org/wiki/File:79th_Infantry_Division_SSI.svg,PD but insignia use restricted (18 USC 704; 32 CFR 507 — TIOH permission for commercial use in USA),—,Replace with BUILD text badges «الفرقة 30 · الفرقة 79» in final,F31
+C21,insignia,RESTRICTED,2nd Armored Division SSI,https://commons.wikimedia.org/,PD but insignia use restricted (18 USC 704; 32 CFR 507),—,Replace with BUILD text badge in final,F22
 B01,motion_graphic,BUILD,Antique/Vox map base (Western Europe 1944–45),Natural Earth (public domain) + Remotion,Original (Riwaq) on PD data,Natural Earth,"Ink = real, gold = decoy, red dashed = German estimate",—
 B02,motion_graphic,BUILD,Rhine sector map (XIII / XVI Corps),Natural Earth + History text (S1),Original (Riwaq),—,Viersen sequence,F29–F36
 B03,motion_graphic,BUILD,Kinetic type cards (Amiri / IBM Plex Sans Arabic / Aref Ruqaa / Plex Mono),Remotion,Original; fonts OFL,—,—,—
@@ -33,17 +33,17 @@ B04,motion_graphic,BUILD,Timeline 1944–2024,Remotion,Original,—,Mandatory (>
 B05,motion_graphic,BUILD,Evidence desk (paper / envelope / seals / memorial cards),Remotion + paper textures (original),Original,—,—,—
 B06,motion_graphic,BUILD,Paper cut-out figures / org chart,Remotion,Original,—,—,—
 B07,motion_graphic,BUILD,Waveform / radio-traffic visualiser,Remotion,Original,—,—,—
-B08,motion_graphic,BUILD,Typewriter logs / intercept slips,Remotion,Original,—,"Dramatization lines labelled «تمثيل درامي»",F21
+B08,motion_graphic,BUILD,Typewriter logs / intercept slips,Remotion,Original,—,Dramatization lines labelled «تمثيل درامي»,F21
 B10,motion_graphic,BUILD,Morse 'fist' fingerprint visual,Remotion,Original,—,—,F19
 B11,motion_graphic,BUILD,Signature «ثلاث قنوات للخداع» (eye / ear / antenna),Remotion,Original,—,Used 3× + outro,—
 B12,motion_graphic,BUILD,Counters / pie charts,Remotion,Original,—,—,—
-R01,ai_reconstruction,TO_GENERATE,GIs lifting / carrying an inflatable Sherman at dawn,generate_image (platform),AI — label «إعادة تصور»,—,"No real faces; period-accurate M1 helmets; never captioned as archive",F12
-R02,ai_reconstruction,TO_GENERATE,Unloading + inflating rubber decoys; net camouflage with turret edge exposed,generate_image,AI — label «إعادة تصور»,—,—,F11 F13 F14
-R03,ai_reconstruction,TO_GENERATE,German listening post at night (POV),generate_image,AI — label «إعادة تصور»,—,—,F17
-R04,ai_reconstruction,TO_GENERATE,Sonic half-track with loudspeaker at night,generate_image,AI — label «إعادة تصور»,—,—,F17 F18
-R05,ai_reconstruction,TO_GENERATE,German analyst / interpreter silhouette (Hans POV) at a light table,generate_image,AI — label «إعادة تصور»,—,Silhouette only — no dialogue,F21
-R06,ai_reconstruction,TO_GENERATE,Night shelling over a village; smoke over rubber hulls,generate_image,AI — label «إعادة تصور»,—,No gore,F27
-R07,ai_reconstruction,TO_GENERATE,MP directing a looping convoy / blacked-out convoy,generate_image,AI — label «إعادة تصور»,—,—,F20 F31
-R08,ai_reconstruction,TO_GENERATE,Soldiers painting bumper numbers / wearing division patches,generate_image,AI — label «إعادة تصور»,—,—,F20
-R09,ai_reconstruction,TO_GENERATE,Artist-soldier sketching in a barn by lantern,generate_image,AI — label «إعادة تصور»,—,No imitation of real artworks,F09
-R11,ai_reconstruction,TO_GENERATE,Radio operator tapping a Morse key in a tent,generate_image,AI — label «إعادة تصور»,—,—,F19
+R01,ai_reconstruction,GENERATED,GIs lifting / carrying an inflatable Sherman at dawn,"public/projects/E1_GHOST_ARMY/ai/R01.jpg (platform generate_image, 2026-12-06, 1376×768)",AI — label «إعادة تصور»,—,No real faces; period-accurate M1 helmets; never captioned as archive,F12
+R02,ai_reconstruction,GENERATED,Unloading + inflating rubber decoys; net camouflage with turret edge exposed,"public/projects/E1_GHOST_ARMY/ai/R02.jpg (platform generate_image, 2026-12-06, 1376×768)",AI — label «إعادة تصور»,—,—,F11 F13 F14
+R03,ai_reconstruction,GENERATED,German listening post at night (POV),"public/projects/E1_GHOST_ARMY/ai/R03.jpg (platform generate_image, 2026-12-06, 1376×768)",AI — label «إعادة تصور»,—,—,F17
+R04,ai_reconstruction,GENERATED,Sonic half-track with loudspeaker at night,"public/projects/E1_GHOST_ARMY/ai/R04.jpg (platform generate_image, 2026-12-06, 1376×768)",AI — label «إعادة تصور»,—,—,F17 F18
+R05,ai_reconstruction,GENERATED,German analyst / interpreter silhouette (Hans POV) at a light table,"public/projects/E1_GHOST_ARMY/ai/R05.jpg (platform generate_image, 2026-12-06, 1376×768)",AI — label «إعادة تصور»,—,Silhouette only — no dialogue,F21
+R06,ai_reconstruction,GENERATED,Night shelling over a village; smoke over rubber hulls,"public/projects/E1_GHOST_ARMY/ai/R06.jpg (platform generate_image, 2026-12-06, 1376×768)",AI — label «إعادة تصور»,—,No gore,F27
+R07,ai_reconstruction,GENERATED,MP directing a looping convoy / blacked-out convoy,"public/projects/E1_GHOST_ARMY/ai/R07.jpg (platform generate_image, 2026-12-06, 1376×768)",AI — label «إعادة تصور»,—,—,F20 F31
+R08,ai_reconstruction,GENERATED,Soldiers painting bumper numbers / wearing division patches,"public/projects/E1_GHOST_ARMY/ai/R08.jpg (platform generate_image, 2026-12-06, 1376×768)",AI — label «إعادة تصور»,—,—,F20
+R09,ai_reconstruction,GENERATED,Artist-soldier sketching in a barn by lantern,"public/projects/E1_GHOST_ARMY/ai/R09.jpg (platform generate_image, 2026-12-06, 1376×768)",AI — label «إعادة تصور»,—,No imitation of real artworks,F09
+R11,ai_reconstruction,GENERATED,Radio operator tapping a Morse key in a tent,"public/projects/E1_GHOST_ARMY/ai/R11.jpg (platform generate_image, 2026-12-06, 1376×768)",AI — label «إعادة تصور»,—,—,F19

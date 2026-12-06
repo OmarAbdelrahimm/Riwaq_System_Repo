@@ -272,6 +272,11 @@ Output: 48 kHz / 24-bit stereo; spot SFX peak −3 dBFS. Every file starts and e
 - **Frame 0** = the strongest image. **Line 1** = the strongest fact. No logo, title or greeting before it.
 - Visual change every 3–5 s; vary the rhythm (2.5 s cut sequences, 5 s holds on a revelation, which still move).
 - Re-hook every 60–90 s: a question, a counter-fact, a "but…".
+- **A cut is only a visual change if it *looks* different** (E1 rough cut v1, 2026-12-06: 22 RED gaps despite a cut every 3.8 s). Two adjacent dark designs (ink kinetic type → ink timeline → ink slate) read as one shot to the eye *and* to `pacing_qc`. Rules:
+  - alternate the ground (paper ↔ ink) between adjacent graphic shots;
+  - any designed shot > 4.2 s gets an internal beat: a mid-shot punch-in (×1.14), a zoom onto the lit element, or a new annotation;
+  - repeated layouts (signature lanes, placeholders) must change framing, not just colour.
+  - Reference implementation: `src/compositions/E1RoughCut.tsx` (`alt`, `punch`). Scene Map → video: `scripts/scene_map_build.py` → `E1RoughCut` (reads `scene_map.json` directly).
 - On-screen text stays short: ≤ 6 words for a title, ≤ 12 for a quote line. Keep it inside the caption safe area (y 880–980) and away from the top-centre watermark.
 - AI images always carry «إعادة تصوّر» on screen and `kind=ai` in the assets CSV. They are never presented as archive.
 
