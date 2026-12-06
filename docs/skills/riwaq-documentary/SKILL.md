@@ -338,3 +338,11 @@ $FFMPEG -i out.mp4 -i mix/mix_master_48k.wav -map 0:v -map 1:a -c:v copy -c:a aa
 - an asset is unlicensed;
 - a reference is copied;
 - the episode reuses the template of a previous one.
+
+
+### §9 Phase 4 lessons (E1, 2026-12-06)
+- **No flat grounds, ever.** Designed shots sit on a chapter photo backdrop (blur 6, sepia .55, brightness ~.42) or on an evidence board/desk with a torn paper sheet; gradients only as an overlay. The owner rejected text on a solid ink fill.
+- **Music per scene, not per chapter.** Map 15–25 segments to dramatic beats; one leitmotif across hook → payoff → outro. `scripts/score_forge.py` (original, no licence risk) + library only where a track fits the scene better. Run a phone check: mono, 300 Hz–8 kHz, VO-over-bed on speech windows (target median ≥ 15 dB; trim bright piano moods −3 dB).
+- **Series device: «تحقيق مستمر».** Case HUD (live dot + place/date), numbered evidence tags, case-folder chapter cards (≤1.5 s), red string + pinned chips, open-question scraps. Rotate 5 collage variants so no two adjacent shots share one.
+- **Fixes after the master render:** re-render only the affected frame ranges (`--frames=a-b --muted`), splice with a concat filter, keep the audio stream (`-c:a copy`).
+- **Delivery:** the connector upload cap is 100 MB and uploads.github.com is blocked → 720p review copy (~760 kbps) + stream-copied 1080p parts (`-f segment -segment_time 115`).
