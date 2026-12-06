@@ -405,6 +405,7 @@ const HL: React.FC<{ s: Shot }> = ({ s }) => {
   if (!img) {
     // text highlight on paper (B02 map / B03 type / C* doc)
     if (assetList(s)[0] === "B02") return <MAP s={s} />;
+    if (has(s, "Number field stays empty")) return <EmptyField s={s} />;
     return (
       <Sheet s={s}>
         <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
@@ -420,6 +421,27 @@ const HL: React.FC<{ s: Shot }> = ({ s }) => {
       <HandCircle cx={cx} cy={cy} rx={170} ry={110} at={0.3} seed={s.shot_id} />
       {note && isArabic(note) && <HandNote text={note} x={Math.min(1800, cx + 420)} y={cy - 150} at={0.6} arrowTo={{ x: cx + 120, y: cy - 60 }} seed={s.shot_id} />}
     </AbsoluteFill>
+  );
+};
+
+/** «كم روحًا بالضبط؟» — a ledger field that deliberately stays empty (no unproven number on screen). */
+const EmptyField: React.FC<{ s: Shot }> = ({ s }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const { color, headlineFont, handFont, monoFont } = useTheme();
+  const cur = Math.floor(frame / (fps * 0.5)) % 2 === 0;
+  const a = prog(frame, fps, 0.9, 1.4);
+  return (
+    <Sheet s={s}>
+      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 40, direction: "rtl" }}>
+        <div style={{ fontFamily: monoFont, fontSize: 28, letterSpacing: 4, color: color("stone"), direction: "ltr" }}>CASE 23 · FIELD 7 · LIVES SAVED</div>
+        <div style={{ fontFamily: headlineFont, fontWeight: 700, fontSize: 96, color: color("ink_deep") }}>كم روحًا بالضبط؟</div>
+        <div style={{ width: 900, height: 150, border: `4px solid ${color("stone")}`, background: "rgba(138,127,107,.12)", display: "flex", alignItems: "center", justifyContent: "flex-start", padding: "0 40px" }}>
+          <div style={{ width: 6, height: 90, background: color("ink_deep"), opacity: cur ? 0.8 : 0 }} />
+        </div>
+        <div style={{ fontFamily: handFont, fontSize: 54, color: color("seal_red"), opacity: a, transform: `rotate(-3deg)` }}>لا يمكن قياسه بدقة</div>
+      </AbsoluteFill>
+    </Sheet>
   );
 };
 
@@ -790,7 +812,7 @@ const ShotView: React.FC<{ s: Shot; idx: number }> = ({ s, idx }) => {
           <Collage s={{ ...s, dur: body }} designed={designed} hasCaption={s.shot_id === "E1-003" || !!(img && IMAGES[img].archive)} />
         </Sequence>
       )}
-      {ev && frame >= cardDur * fps && (
+      {ev && idx > 0 && frame >= cardDur * fps && (
         <Sequence from={Math.round(cardDur * fps)} layout="none">
           <EvidenceTag n={ev} />
         </Sequence>
