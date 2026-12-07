@@ -13,7 +13,9 @@ import shotsJson from "../../episode/E1_GHOST_ARMY/phase2/scene_map.json";
  * Owner notes applied (2026-12-06):
  *   1. no flat/solid grounds — every designed shot sits on a chapter photo backdrop
  *      (blurred / sepia / graded) or on an evidence board with a torn paper sheet; gradients only as overlay;
- *   2. «تحقيق مستمر» — case-file HUD, evidence tags + counter, case-folder chapter cards, red string;
+ *   2. «تحقيق مستمر» is FELT, not labelled (owner correction 2026-12-06): evidence-board/desk world,
+ *      folder chapter cards, red string, pinned chips, forensic push-ins, score. NO HUD, evidence numbers,
+ *      file IDs, meta captions or «AI» tags on screen — AI disclosure lives in YouTube settings + description;
  *   3. paper collage — tape, scraps, pinned photo chips, typed strips, clips, torn-paper transitions.
  * Placeholders resolved: licensed archive (C12) or labelled AI reconstructions (R12–R21) or designed
  * case-file cards (no fake archive; insignia/medal as text badges — see assets_E1.csv).
@@ -21,7 +23,7 @@ import shotsJson from "../../episode/E1_GHOST_ARMY/phase2/scene_map.json";
  * --- original rough-cut notes ---
  * Driven 1:1 by episode/E1_GHOST_ARMY/phase2/scene_map.json (229 shots on VO v4.2).
  * Each technique code → one renderer. Missing licensed assets render as labelled
- * PLACEHOLDER slates (never as fake archive). AI images carry «إعادة تصور».
+ * PLACEHOLDER slates (never as fake archive). AI images are logged as «إعادة تصور» in assets_E1.csv (not on screen).
  * Audio = phase3 mix (VO + music beds + SFX + ambience), public/projects/E1_GHOST_ARMY/audio/.
  */
 
@@ -268,7 +270,7 @@ const PlaceholderSlate: React.FC<{ id: string; s: Shot; dark?: boolean }> = ({ i
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { color, headlineFont, monoFont, bodyFont } = useTheme();
-  const d = DOSSIER[id] ?? { kicker: "CASE FILE", title: PLACEHOLDER_TITLES[id] ?? id, sub: "", kind: "badge" as const };
+  const d = DOSSIER[id] ?? { kicker: "23RD HQ SPECIAL TROOPS", title: PLACEHOLDER_TITLES[id] ?? id, sub: "", kind: "badge" as const };
   const a = prog(frame, fps, 0.05, 0.5, DOC_EASE);
   const z = 1 + 0.05 * prog(frame, fps, 0, s.dur, (t) => t);
   const stampTxt = d.kind === "medal" ? "2024" : d.kind === "person" ? "سرّي" : d.kind === "unit" ? "سرّي للغاية" : "1945";
@@ -278,7 +280,7 @@ const PlaceholderSlate: React.FC<{ id: string; s: Shot; dark?: boolean }> = ({ i
       <AbsoluteFill style={{ transform: `scale(${z})` }}>
         {/* manila folder */}
         <div style={{ position: "absolute", left: 300, top: 150 + (1 - a) * 80, width: 1320, height: 780, transform: `rotate(${jit(s.shot_id) * 1.5}deg)`, filter: "drop-shadow(0 30px 40px rgba(0,0,0,.6))", opacity: a }}>
-          <div style={{ position: "absolute", left: 60, top: -46, width: 360, height: 60, background: "#c9a86a", borderRadius: "14px 14px 0 0", fontFamily: monoFont, fontSize: 22, letterSpacing: 3, color: "#4a3a1e", display: "flex", alignItems: "center", justifyContent: "center" }}>FILE · {id}</div>
+          <div style={{ position: "absolute", left: 60, top: -46, width: 360, height: 60, background: "#c9a86a", borderRadius: "14px 14px 0 0", fontFamily: monoFont, fontSize: 22, letterSpacing: 3, color: "#4a3a1e", display: "flex", alignItems: "center", justifyContent: "center" }}></div>
           <div style={{ width: "100%", height: "100%", background: "linear-gradient(170deg,#d8b97c,#c7a463 60%,#b8955a)", borderRadius: 8 }} />
           <div style={{ position: "absolute", left: 70, top: 60, right: 70, bottom: 60, background: "#f4ecd9", clipPath: tornClip(id + s.shot_id, 0.8, 30), padding: "60px 80px", display: "flex", flexDirection: d.kind === "badge" ? "column" : "row-reverse", gap: 60, alignItems: "center" }}>
             {d.kind === "person" && (
@@ -301,7 +303,6 @@ const PlaceholderSlate: React.FC<{ id: string; s: Shot; dark?: boolean }> = ({ i
         </div>
       </AbsoluteFill>
       <StampHit text={stampTxt} x={1450} y={250} at={0.7} />
-      <div style={{ position: "absolute", left: 60, bottom: 44, fontFamily: bodyFont, fontSize: 20, color: color("parchment"), opacity: 0.7, direction: "rtl" }}>بطاقة ملف تصميمية · ليست وثيقة أرشيفية</div>
     </AbsoluteFill>
   );
 };
@@ -364,7 +365,7 @@ const KB: React.FC<{ s: Shot }> = ({ s }) => {
     return (
       <AbsoluteFill>
         <Backdrop s={s} img={boardOf(s)} blur={2} light={0.6} />
-        <TornPaperInsert image={I.file} x={960} y={500} w={760} aspect={4 / 3} rotate={-2} bw={false} caption="نسخة متحفية حديثة" seed={s.shot_id} />
+        <TornPaperInsert image={I.file} x={960} y={500} w={760} aspect={4 / 3} rotate={-2} bw={false} seed={s.shot_id} />
       </AbsoluteFill>
     );
   if (img === "C12")
@@ -434,7 +435,7 @@ const EmptyField: React.FC<{ s: Shot }> = ({ s }) => {
   return (
     <Sheet s={s}>
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 40, direction: "rtl" }}>
-        <div style={{ fontFamily: monoFont, fontSize: 28, letterSpacing: 4, color: color("stone"), direction: "ltr" }}>CASE 23 · FIELD 7 · LIVES SAVED</div>
+        <div style={{ fontFamily: monoFont, fontSize: 28, letterSpacing: 4, color: color("stone"), direction: "ltr" }}>LIVES SAVED</div>
         <div style={{ fontFamily: headlineFont, fontWeight: 700, fontSize: 96, color: color("ink_deep") }}>كم روحًا بالضبط؟</div>
         <div style={{ width: 900, height: 150, border: `4px solid ${color("stone")}`, background: "rgba(138,127,107,.12)", display: "flex", alignItems: "center", justifyContent: "flex-start", padding: "0 40px" }}>
           <div style={{ width: 6, height: 90, background: color("ink_deep"), opacity: cur ? 0.8 : 0 }} />
@@ -504,7 +505,7 @@ const ARC: React.FC<{ s: Shot }> = ({ s }) => {
         ) : (
           <div style={{ position: "absolute", left: 360, top: 120, width: 1200, height: 800, background: "#f7f0e1", boxShadow: "0 30px 60px rgba(0,0,0,.35)", transform: `rotate(${(seedN(s, "r") - 0.5) * 4}deg)`, padding: "70px 90px", display: "flex", flexDirection: "column", gap: 30 }}>
             <div style={{ fontFamily: monoFont, fontSize: 24, letterSpacing: 4, color: color("stone"), direction: "ltr" }}>
-              {env ? "ENVELOPE · SEALED" : ph === "C13" ? "OFFICIAL HISTORY · 23RD HQ SPECIAL TROOPS · 1945 · (نص مقتبس)" : ph === "C14" ? "CONGRESSIONAL RECORD · GHOST ARMY GOLD MEDAL ACT · (نص مقتبس)" : "23RD HQ SPECIAL TROOPS · CASE FILE"}
+              {env ? "ENVELOPE · SEALED" : ph === "C13" ? "OFFICIAL HISTORY · 23RD HQ SPECIAL TROOPS · 1945" : ph === "C14" ? "CONGRESSIONAL RECORD · GHOST ARMY GOLD MEDAL ACT" : "23RD HQ SPECIAL TROOPS · SECRET"}
             </div>
             <div style={{ height: 2, background: color("stone"), opacity: 0.4 }} />
             {quote ? (
@@ -520,7 +521,7 @@ const ARC: React.FC<{ s: Shot }> = ({ s }) => {
           </div>
         )}
       </AbsoluteFill>
-      {stamp && <StampHit text={has(s, "DECLASSIFIED") ? "DECLASSIFIED" : has(s, "يُكشف") ? "يُكشف لاحقًا" : "سرّي"} x={1420} y={260} at={0.45} />}
+      {stamp && <StampHit text={has(s, "DECLASSIFIED") ? "DECLASSIFIED" : "سرّي"} x={1420} y={260} at={0.45} />}
       {img && quote && <Caption text={quote} dark />}
       <span style={{ display: "none", fontFamily: bodyFont }} />
     </AbsoluteFill>
@@ -535,7 +536,7 @@ const LOG: React.FC<{ s: Shot }> = ({ s }) => {
     <AbsoluteFill>
       <Backdrop s={s} img={boardOf(s)} blur={2} light={0.6} />
       <div style={{ position: "absolute", left: 260, top: 150, width: 1400, height: 780, background: "#f4ecd9", boxShadow: "0 25px 60px rgba(0,0,0,.35)", padding: "70px 90px" }}>
-        <div style={{ fontFamily: monoFont, fontSize: 26, letterSpacing: 4, color: color("seal_red"), direction: "ltr", marginBottom: 40 }}>LOG · W/T · {s.shot_id}</div>
+        <div style={{ fontFamily: monoFont, fontSize: 26, letterSpacing: 4, color: color("seal_red"), direction: "ltr", marginBottom: 40 }}>LOG · W/T</div>
         <TypewriterText text={text} size={text.length > 50 ? 46 : 60} at={0.15} cps={22} />
       </div>
     </AbsoluteFill>
@@ -671,7 +672,7 @@ const STOCK: React.FC<{ s: Shot }> = ({ s }) => <PlaceholderSlate id={placeholde
 const RENDER: Record<string, React.FC<{ s: Shot }>> = { KB, PX, HL, KT, ARC, LOG, PC, MAP, TL, STOCK };
 
 /* ───────── investigation layer ───────── */
-/** chapter card = case folder sliding onto the evidence board (≤1.5 s), stamped «قيد التحقيق». */
+/** chapter card = folder sliding onto the evidence board (≤1.5 s); no meta stamp. */
 const CaseFolderCard: React.FC<{ s: Shot; n: number; title: string; dur: number }> = ({ s, n, title, dur }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -682,9 +683,9 @@ const CaseFolderCard: React.FC<{ s: Shot; n: number; title: string; dur: number 
     <AbsoluteFill style={{ opacity: 1 - out }}>
       <Backdrop s={s} img={IMAGES.R21.file} blur={2.5} light={0.55} />
       <div style={{ position: "absolute", left: 360, top: 200 + (1 - a) * 420, width: 1200, height: 640, transform: `rotate(${-1.5 + (1 - a) * 6}deg)`, filter: "drop-shadow(0 30px 40px rgba(0,0,0,.6))" }}>
-        <div style={{ position: "absolute", right: 80, top: -52, width: 330, height: 66, background: "#c9a86a", borderRadius: "14px 14px 0 0", fontFamily: monoFont, fontSize: 26, letterSpacing: 4, color: "#4a3a1e", display: "flex", alignItems: "center", justifyContent: "center" }}>CASE 23 · FILE 0{n}</div>
+        <div style={{ position: "absolute", right: 80, top: -52, width: 330, height: 66, background: "#c9a86a", borderRadius: "14px 14px 0 0", fontFamily: monoFont, fontSize: 26, letterSpacing: 4, color: "#4a3a1e", display: "flex", alignItems: "center", justifyContent: "center" }}></div>
         <div style={{ width: "100%", height: "100%", background: "linear-gradient(170deg,#dcbd80,#c7a463 60%,#b08c50)", borderRadius: 10, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 18 }}>
-          <div style={{ fontFamily: headlineFont, fontSize: 56, color: "#5a4522", direction: "rtl" }}>الملف {n} من 7</div>
+          <div style={{ fontFamily: headlineFont, fontSize: 56, color: "#5a4522", direction: "rtl" }}>الفصل {n}</div>
           <div style={{ fontFamily: headlineFont, fontWeight: 700, fontSize: 150, color: color("ink_deep"), direction: "rtl", lineHeight: 1.1 }}>{title}</div>
           <div style={{ display: "flex", gap: 14, marginTop: 20, flexDirection: "row-reverse" }}>
             {Array.from({ length: 7 }).map((_, k) => (
@@ -694,28 +695,10 @@ const CaseFolderCard: React.FC<{ s: Shot; n: number; title: string; dur: number 
         </div>
         <Tape x={-30} y={30} r={-30} />
       </div>
-      <StampHit text="قيد التحقيق" x={1400} y={300} at={0.45} />
     </AbsoluteFill>
   );
 };
 
-/** manila evidence tag on proof shots: «دليل رقم 07 / 41». */
-const EvidenceTag: React.FC<{ n: number }> = ({ n }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const { monoFont, headlineFont } = useTheme();
-  const a = prog(frame, fps, 0.25, 0.6, DOC_EASE);
-  return (
-    <div style={{ position: "absolute", left: 60, top: 110, transform: `translateX(${(1 - a) * -260}px) rotate(-4deg)`, opacity: a, filter: "drop-shadow(0 8px 10px rgba(0,0,0,.5))" }}>
-      <div style={{ width: 230, padding: "14px 18px 14px 40px", background: "linear-gradient(170deg,#e2c68c,#caa765)", clipPath: "polygon(16% 0,100% 0,100% 100%,16% 100%,0 50%)", direction: "rtl" }}>
-        <div style={{ fontFamily: monoFont, fontSize: 16, letterSpacing: 3, color: "#5a4522", direction: "ltr", textAlign: "right" }}>EVIDENCE</div>
-        <div style={{ fontFamily: headlineFont, fontWeight: 700, fontSize: 34, color: "#2a2116" }}>دليل رقم {String(n).padStart(2, "0")}</div>
-        <div style={{ fontFamily: monoFont, fontSize: 15, color: "#5a4522", direction: "ltr", textAlign: "right" }}>{n} / {EVID_TOTAL}</div>
-      </div>
-      <div style={{ position: "absolute", left: 20, top: "50%", width: 14, height: 14, marginTop: -7, borderRadius: "50%", background: "#3a2f22" }} />
-    </div>
-  );
-};
 
 /** paper-collage bits — varied per shot (never the same template twice in a row). */
 const Collage: React.FC<{ s: Shot; designed: boolean; hasCaption: boolean }> = ({ s, designed, hasCaption }) => {
@@ -737,46 +720,41 @@ const Collage: React.FC<{ s: Shot; designed: boolean; hasCaption: boolean }> = (
     );
   if (variant === 1 && !hasCaption)
     return (
-      <div style={{ position: "absolute", left: 90, bottom: 90, width: 330, padding: "26px 30px 30px", background: "#f6efdc", clipPath: tornClip(s.shot_id + "q", 2.2, 18), transform: `rotate(${-5 + r * 6}deg) translateY(${(1 - a) * 220}px)`, boxShadow: "0 10px 18px rgba(0,0,0,.4)", direction: "rtl" }}>
-        <div style={{ fontFamily: monoFont, fontSize: 15, letterSpacing: 2, color: "#B23A2E", direction: "ltr", textAlign: "right" }}>OPEN QUESTION · {meta?.when ?? ""}</div>
-        <div style={{ fontFamily: handFont, fontSize: 50, color: "#2a2116", marginTop: 6 }}>{meta?.q ?? "؟"}</div>
+      <div style={{ position: "absolute", left: 90, bottom: 90, width: 320, height: 170, background: "#f6efdc", clipPath: tornClip(s.shot_id + "q", 2.2, 18), transform: `rotate(${-5 + r * 6}deg) translateY(${(1 - a) * 220}px)`, boxShadow: "0 10px 18px rgba(0,0,0,.4)" }}>
+        {/* illegible pencil notes — texture of an ongoing inquiry, nothing to read */}
+        <svg width={320} height={170} viewBox="0 0 320 170">
+          {[0, 1, 2, 3].map((k) => {
+            const y = 40 + k * 30, w = 220 - k * 30 + seedN(s, "w" + k) * 50;
+            const d = Array.from({ length: 14 }).map((_, j) => `${j === 0 ? "M" : "L"} ${290 - (j / 13) * w} ${y + Math.sin(j * 1.9 + k) * 4}`).join(" ");
+            return <path key={k} d={d} fill="none" stroke="#3a2f22" strokeWidth={2.2} strokeLinecap="round" opacity={0.55} />;
+          })}
+          <ellipse cx={100 + r * 80} cy={70} rx={60} ry={26} fill="none" stroke="#B23A2E" strokeWidth={2.5} opacity={0.7} />
+        </svg>
       </div>
     );
   if (variant === 2) {
     const l = BG[s.chapter] ?? ["R21"];
     const f = IMAGES[l[(i + 2) % l.length]].file;
-    return <PhotoChip file={f} x={r > 0.5 ? 1700 : 230} y={designed ? 860 : 880} r={r > 0.5 ? 5 : -6} at={0.35} w={designed ? 260 : 200} label={designed ? "صلة؟" : undefined} />;
+    return <PhotoChip file={f} x={r > 0.5 ? 1700 : 230} y={designed ? 860 : 880} r={r > 0.5 ? 5 : -6} at={0.35} w={designed ? 260 : 200} label={undefined} />;
   }
-  if (variant === 3)
+  if (variant === 3) {
+    const l = BG[s.chapter] ?? ["R21"];
+    const f = IMAGES[l[(i + 1) % l.length]].file;
+    const right = r > 0.5;
     return (
-      <div style={{ position: "absolute", left: r > 0.5 ? 120 : 1180, top: designed ? 70 : 960, padding: "8px 22px", background: "#efe7d4", transform: `rotate(${(r - 0.5) * 4}deg) translateX(${(1 - a) * (r > 0.5 ? -500 : 500)}px)`, boxShadow: "0 4px 8px rgba(0,0,0,.35)", fontFamily: monoFont, fontSize: 22, letterSpacing: 3, color: "#2a2116" }}>
-        CASE 23 · {s.shot_id} · {meta?.when.split(" · ")[0] ?? ""} · CLASSIFIED
+      <div style={{ position: "absolute", [right ? "right" : "left"]: 70, top: designed ? 70 : 760, width: 230, height: 170, transform: `rotate(${right ? 7 : -8}deg) translateX(${(1 - a) * (right ? 400 : -400)}px)`, filter: "drop-shadow(0 10px 14px rgba(0,0,0,.5))" }}>
+        <div style={{ width: "100%", height: "100%", clipPath: "polygon(0 0,100% 0,100% 62%,74% 100%,0 100%)", background: "#f3ecdc", padding: 10 }}>
+          <Img src={src(f)} style={{ width: 210, height: 150, objectFit: "cover", filter: "grayscale(.6) sepia(.4) contrast(1.1)" }} />
+        </div>
+        <svg width={60} height={110} viewBox="0 0 60 110" style={{ position: "absolute", left: 24, top: -36 }}>
+          <path d="M18 100 L18 22 Q18 8 30 8 Q42 8 42 22 L42 88 Q42 98 33 98 Q24 98 24 88 L24 30" fill="none" stroke="#9a9a96" strokeWidth={4} strokeLinecap="round" />
+        </svg>
       </div>
     );
+  }
   return null;
 };
 
-/** persistent HUD: the case is open — «التحقيق مستمر». */
-const CaseHUD: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const { monoFont, bodyFont } = useTheme();
-  const t = frame / fps;
-  const cur = [...SHOTS].reverse().find((s) => s.start <= t) ?? SHOTS[0];
-  const meta = CH_META[cur.chapter];
-  const blink = 0.45 + 0.55 * Math.abs(Math.sin(t * 2.2));
-  const fade = interpolate(t, [E1_FINAL_DURATION_S - 3, E1_FINAL_DURATION_S - 1], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  if (t < 4) return null; // first frame = strongest image, nothing on top
-  return (
-    <div style={{ position: "absolute", right: 44, top: 34, direction: "rtl", textAlign: "right", opacity: fade * interpolate(t, [4, 4.6], [0, 1], { extrapolateRight: "clamp" }) }}>
-      <div style={{ fontFamily: bodyFont, fontSize: 22, color: "rgba(243,235,219,.85)", display: "flex", alignItems: "center", gap: 10, justifyContent: "flex-start" }}>
-        <span style={{ width: 12, height: 12, borderRadius: 6, background: "#B23A2E", opacity: blink, boxShadow: "0 0 10px rgba(178,58,46,.8)" }} />
-        التحقيق مستمر · ملف القضية 23
-      </div>
-      <div style={{ fontFamily: monoFont, fontSize: 18, letterSpacing: 2, color: "rgba(194,164,105,.85)", marginTop: 4 }}>{meta?.when ?? ""}</div>
-    </div>
-  );
-};
 
 /* ───────── one shot ───────── *//* ───────── one shot ───────── */
 const ShotView: React.FC<{ s: Shot; idx: number }> = ({ s, idx }) => {
@@ -790,7 +768,6 @@ const ShotView: React.FC<{ s: Shot; idx: number }> = ({ s, idx }) => {
   const img = imageOf(s);
   const m = on.match(/^الفصل (\d) · (.+)$/);
   const designed = ["KT", "TL", "PC", "LOG", "ARC", "MAP"].includes(s.technique) || !img;
-  const ev = EVID[s.shot_id];
   // 3-frame dip between shots keeps cuts readable in the rough cut
   const fadeIn = interpolate(frame, [0, 3], [0.6, 1], { extrapolateRight: "clamp" });
   // pacing fix: shots longer than 4.2 s get a motivated punch-in at mid-shot (reads as a new framing)
@@ -812,15 +789,8 @@ const ShotView: React.FC<{ s: Shot; idx: number }> = ({ s, idx }) => {
           <Collage s={{ ...s, dur: body }} designed={designed} hasCaption={s.shot_id === "E1-003" || !!(img && IMAGES[img].archive)} />
         </Sequence>
       )}
-      {ev && idx > 0 && frame >= cardDur * fps && (
-        <Sequence from={Math.round(cardDur * fps)} layout="none">
-          <EvidenceTag n={ev} />
-        </Sequence>
-      )}
       {chapter && frame < cardDur * fps && <CaseFolderCard s={s} n={Number(m?.[1] ?? 1)} title={m?.[2] ?? on} dur={cardDur} />}
-      {ai && frame >= cardDur * fps && <CornerTag text="إعادة تصور · AI" />}
-      {img && IMAGES[img].archive && <CreditTag text={IMAGES[img].credit} />}
-      {s.shot_id === "E1-003" && <Caption text="المشاهد الدرامية إعادة تمثيل. الوقائع موثّقة." at={0.4} />}
+      {/* final: no on-screen tags — AI disclosure + credits via YouTube (altered/synthetic setting + description) */}
     </AbsoluteFill>
   );
 };
@@ -854,7 +824,6 @@ export const E1Final: React.FC<{ brand: Brand; audio?: string }> = ({ brand, aud
           </Sequence>
         ))}
         <FilmLook grain={0.3} vignette={0.22} />
-        <CaseHUD />
         {audio && <Audio src={staticFile(audio)} />}
       </AbsoluteFill>
     </ThemeProvider>

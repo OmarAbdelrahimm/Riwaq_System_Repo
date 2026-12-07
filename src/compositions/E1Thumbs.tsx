@@ -31,7 +31,6 @@ const T1: React.FC = () => {
         <div style={{ fontSize: 120, color: "#F3EBDB", textShadow: "0 6px 20px #000" }}>دبابة</div>
         <div style={{ fontSize: 132, color: "#C2A469", textShadow: "0 6px 20px #000" }}>من مطاط؟</div>
       </div>
-      <Stamp t="صورة حقيقية · أرشيف الجيش الأمريكي" x={640} y={590} r={-3} s={34} />
       <Grain />
     </AbsoluteFill>
   );
@@ -50,7 +49,7 @@ const T2: React.FC = () => {
       <Chip f={P + "archive/A05_Pontoon_bridge_Rhine_1945.jpg"} x={880} y={110} w={300} r={5} bw />
       <Chip f={P + "archive/C12_Simpson_c1959.jpg"} x={200} y={470} w={190} r={4} bw />
       <div style={{ position: "absolute", left: 430, top: 330, width: 800, padding: "26px 40px", background: "#f4ecd9", clipPath: tornClip("thumb2", 1.4, 24), transform: "rotate(-2deg)", direction: "rtl", textAlign: "center" }}>
-        <div style={{ fontFamily: monoFont, fontSize: 24, letterSpacing: 4, color: "#B23A2E", direction: "ltr" }}>CASE 23 · CLASSIFIED UNTIL 1996</div>
+        <div style={{ fontFamily: monoFont, fontSize: 24, letterSpacing: 4, color: "#B23A2E", direction: "ltr" }}>CLASSIFIED UNTIL 1996</div>
         <div style={{ fontFamily: headlineFont, fontWeight: 700, fontSize: 118, color: "#1C1B19", lineHeight: 1.15 }}>جيش لم يوجد</div>
       </div>
       <Stamp t="سرّي" x={1030} y={520} r={-12} s={70} />
@@ -70,7 +69,6 @@ const T3: React.FC = () => {
         <span style={{ fontSize: 96, color: "#F3EBDB", textShadow: "0 6px 24px #000" }}> فقط!</span>
       </div>
       <div style={{ position: "absolute", right: 40, top: 40, padding: "10px 24px", background: "#B23A2E", color: "#F3EBDB", fontFamily: headlineFont, fontWeight: 700, fontSize: 52, transform: "rotate(3deg)" }}>بدل 30 طنًّا</div>
-      <div style={{ position: "absolute", left: 24, top: 24, padding: "4px 12px", background: "rgba(28,27,25,.75)", color: "#F3EBDB", fontFamily: bodyFont, fontSize: 20, border: "1px solid #A98A4B" }}>إعادة تصور · AI</div>
       <Grain />
     </AbsoluteFill>
   );

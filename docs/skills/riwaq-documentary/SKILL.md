@@ -39,7 +39,7 @@ binding_over_this_file: docs/RUWAQ_EDITORIAL_STANDARD.md, data/brand.json, ASSET
 | G-in | VO file + full script present | `BLOCKED: missing VO/script` → ask; do not start |
 | G-P0 | Phase 0 report + Style Bible approved by the owner | STOP |
 | G-rough | `pacing_qc` RED 0 / FROZEN 0; scene-map shares ≤ 25 % | fix, re-render |
-| G-final | Loudness in spec; asset_qc has no FAIL; every AI image labelled | fix |
+| G-final | Loudness in spec; asset_qc has no FAIL; every AI image labelled in the assets CSV (not on screen) + YouTube synthetic-content flag planned | fix |
 | G-out | Owner review | `READY_FOR_REVIEW` only |
 
 - VO that is not the official voice is tagged `DRAFT_VO`.
@@ -80,7 +80,7 @@ Use these as studied techniques only. Never copy a frame, a logo or a template.
 - topic and era;
 - 3–5 key sources (each claim in `sources.md`);
 - reference analysis: what to adopt and what to avoid;
-- the visual risks for this topic (a scarce archive means AI reconstructions must be labelled);
+- the visual risks for this topic (a scarce archive means AI reconstructions must be logged and disclosed via the platform);
 - the competitor-watch pass (`competitor_watch.md`): what is working in the niche this month, and what we adopt or avoid.
 
 **Style Bible (1 page):**
@@ -343,6 +343,7 @@ $FFMPEG -i out.mp4 -i mix/mix_master_48k.wav -map 0:v -map 1:a -c:v copy -c:a aa
 ### §9 Phase 4 lessons (E1, 2026-12-06)
 - **No flat grounds, ever.** Designed shots sit on a chapter photo backdrop (blur 6, sepia .55, brightness ~.42) or on an evidence board/desk with a torn paper sheet; gradients only as an overlay. The owner rejected text on a solid ink fill.
 - **Music per scene, not per chapter.** Map 15–25 segments to dramatic beats; one leitmotif across hook → payoff → outro. `scripts/score_forge.py` (original, no licence risk) + library only where a track fits the scene better. Run a phone check: mono, 300 Hz–8 kHz, VO-over-bed on speech windows (target median ≥ 15 dB; trim bright piano moods −3 dB).
-- **Series device: «تحقيق مستمر».** Case HUD (live dot + place/date), numbered evidence tags, case-folder chapter cards (≤1.5 s), red string + pinned chips, open-question scraps. Rotate 5 collage variants so no two adjacent shots share one.
+- **Series device: «تحقيق مستمر» is FELT, not shown** (owner correction). Never take a mood brief literally. The final carries NO explanatory labels: no case HUD, evidence numbers, file IDs, meta stamps («قيد التحقيق»), open-question scraps, or meta captions («ليست وثيقة أرشيفية», «نص مقتبس»). Build the feeling through texture: evidence board/desk world, folder chapter cards (≤1.5 s, «الفصل n» only), red string, pinned chips, illegible pencil scraps, clipped torn photos, forensic push-ins, the score. Diegetic stamps that belong to the story («خطأ», DECLASSIFIED, dates) are fine. Tags that only prove the work belong in review previews, never in the final. Rotate 5 collage variants so no two adjacent shots share one.
+- **AI disclosure lives on the platform, not in the frame.** No «إعادة تصور · AI» tags in the final video or thumbnails: set YouTube's "altered or synthetic content" and add a description line; log every AI image as «إعادة تصور» in the assets CSV.
 - **Fixes after the master render:** re-render only the affected frame ranges (`--frames=a-b --muted`), splice with a concat filter, keep the audio stream (`-c:a copy`).
 - **Delivery:** the connector upload cap is 100 MB and uploads.github.com is blocked → 720p review copy (~760 kbps) + stream-copied 1080p parts (`-f segment -segment_time 115`).
