@@ -667,7 +667,11 @@ const TL: React.FC<{ s: Shot }> = ({ s }) => {
   );
 };
 
-const STOCK: React.FC<{ s: Shot }> = ({ s }) => <PlaceholderSlate id={placeholderOf(s) ?? "C??"} s={s} />;
+const STOCK: React.FC<{ s: Shot }> = ({ s }) => {
+  const ph = placeholderOf(s);
+  // resolved placeholders (e.g. C17 → R16) play as a forensic push-in, never as an id card
+  return ph ? <PlaceholderSlate id={ph} s={s} /> : <KB s={s} />;
+};
 
 const RENDER: Record<string, React.FC<{ s: Shot }>> = { KB, PX, HL, KT, ARC, LOG, PC, MAP, TL, STOCK };
 

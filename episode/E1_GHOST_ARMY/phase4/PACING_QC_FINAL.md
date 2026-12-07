@@ -1,6 +1,6 @@
-# Pacing QC — E1_GHOST_ARMY_FINAL_1080p.mp4
+# Pacing QC — E1_GHOST_ARMY_FINAL_CLEAN_1080p_v2.mp4
 
-- Duration: 876.70 s · hard cuts: 307 · soft events: 390 · avg interval: 1.40 s
+- Duration: 876.67 s · hard cuts: 309 · soft events: 399 · avg interval: 1.38 s
 - Cuts in first 3 s: 0
 - **RED (>5 s without visual change): 0** · WARN (4–5 s): 4 · frozen ≥1.5 s: 0
 - Audio: I = -14.5 LUFS (target −14 ±0.5) → PASS; TP = -1.2 dBTP (≤ −1.0) → PASS; sample rate 48000 Hz → PASS
