@@ -7,6 +7,7 @@ import { E1StyleBible } from "./compositions/E1StyleBible";
 import { CoffeeStyleBible } from "./compositions/CoffeeStyleBible";
 import { E1RoughCut, E1_RC_DURATION_S } from "./compositions/E1RoughCut";
 import { E1Final, E1_FINAL_DURATION_S } from "./compositions/E1Final";
+import { E2Final, E2_DURATION_S } from "./compositions/E2Final";
 import { E1Thumb } from "./compositions/E1Thumbs";
 import { BrandV2Bench } from "./compositions/BrandV2Bench";
 import { TransitionsBench } from "./compositions/TransitionsBench";
@@ -61,6 +62,15 @@ export const RemotionRoot: React.FC = () => {
       id="E1RoughCut"
       component={E1RoughCut as React.ComponentType<any>}
       durationInFrames={Math.ceil(30 * E1_RC_DURATION_S)}
+      fps={30}
+      width={1920}
+      height={1080}
+      defaultProps={{ brand }}
+    />
+    <Composition
+      id="E2Final"
+      component={E2Final as React.ComponentType<any>}
+      durationInFrames={Math.ceil(30 * E2_DURATION_S)}
       fps={30}
       width={1920}
       height={1080}

@@ -1,4 +1,4 @@
-# Asset QC — 50 assets, 3 with issues
+# Asset QC — 50 assets, 2 with issues
 
 | id | file | size | issues |
 |---|---|---|---|
@@ -20,24 +20,24 @@
 | R01 | public/projects/THE_TRIAL_OF_COFFEE/ai/R01_mecca_night_circle_1511.jpg | 2560×1429 | OK |
 | R02 | public/projects/THE_TRIAL_OF_COFFEE/ai/R02_muhtasib_alley_lamps_out.jpg | 2560×1429 | OK |
 | R03 | public/projects/THE_TRIAL_OF_COFFEE/ai/R03_yemen_sufi_night_dhikr.jpg | 2560×1429 | OK |
-| R04 | - | - | PENDING (TO_GENERATE) |
-| R05 | - | - | PENDING (TO_GENERATE) |
+| R04 | public/projects/THE_TRIAL_OF_COFFEE/ai/R04_yemen_coffee_cherries_terraces.jpg | 2560×1429 | OK |
+| R05 | public/projects/THE_TRIAL_OF_COFFEE/ai/R05_mocha_harbour_dhows.jpg | 2560×1429 | OK |
 | R06 | - | - | PENDING (TO_GENERATE) |
 | R07 | public/projects/THE_TRIAL_OF_COFFEE/ai/R07_students_riwaq_cups.jpg | 2560×1429 | OK |
 | R08 | public/projects/THE_TRIAL_OF_COFFEE/ai/R08_mecca_coffeehouse_market.jpg | 2560×1429 | OK |
 | R09 | public/projects/THE_TRIAL_OF_COFFEE/ai/R09_council_judges_hall.jpg | 2560×1429 | OK |
-| R10 | - | - | PENDING (TO_GENERATE) |
+| R10 | public/projects/THE_TRIAL_OF_COFFEE/ai/R10_two_physicians_testify.jpg | 2560×1429 | OK |
 | R11 | public/projects/THE_TRIAL_OF_COFFEE/ai/R11_lone_mufti_dissent.jpg | 2560×1429 | OK |
-| R12 | - | - | PENDING (TO_GENERATE) |
-| R13 | - | - | PENDING (TO_GENERATE) |
-| R14 | - | - | PENDING (TO_GENERATE) |
+| R12 | public/projects/THE_TRIAL_OF_COFFEE/ai/R12_crier_burning_sacks.jpg | 2560×1429 | OK |
+| R13 | public/projects/THE_TRIAL_OF_COFFEE/ai/R13_rider_sealed_letter.jpg | 2560×1429 | OK |
+| R14 | public/projects/THE_TRIAL_OF_COFFEE/ai/R14_cairo_citadel_sultan_letter.jpg | 2560×1429 | OK |
 | R15 | public/projects/THE_TRIAL_OF_COFFEE/ai/R15_cairo_riot_smashed_pots.jpg | 2560×1429 | OK |
 | R16 | public/projects/THE_TRIAL_OF_COFFEE/ai/R16_qadi_experiment.jpg | 2560×1429 | OK |
-| R17 | - | - | PENDING (TO_GENERATE) |
-| R19 | - | - | PENDING (TO_GENERATE) |
-| R20 | - | - | PENDING (TO_GENERATE) |
+| R17 | public/projects/THE_TRIAL_OF_COFFEE/ai/R17_tahtakale_first_coffeehouse_1554.jpg | 2560×1429 | OK |
+| R19 | public/projects/THE_TRIAL_OF_COFFEE/ai/R19_istanbul_fire_1633.jpg | 2560×1429 | OK |
+| R20 | public/projects/THE_TRIAL_OF_COFFEE/ai/R20_disguised_sultan_alley_legend.jpg | 2560×1429 | OK |
 | R23 | public/projects/THE_TRIAL_OF_COFFEE/ai/R23_modern_hand_cup.jpg | 2560×1429 | OK |
-| R25 | public/projects/THE_TRIAL_OF_COFFEE/ai/R25_cup_passing_hands_macro.jpg | 1376×768 | FAIL low-res for zoom 1.06: 1365 px effective, need ≈2035; NEEDS_FIX: background glass lantern (anachronism) → edit to a 16th-c. brass oil lamp |
+| R25 | public/projects/THE_TRIAL_OF_COFFEE/ai/R25_cup_passing_hands_macro.jpg | 2560×1429 | OK |
 | B01 | Remotion component | - | OK (built) |
 | B02 | Remotion component | - | OK (built) |
 | B03 | Remotion component | - | OK (built) |

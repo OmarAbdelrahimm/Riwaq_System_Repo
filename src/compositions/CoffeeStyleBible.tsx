@@ -52,7 +52,7 @@ export const CoffeeRing: React.FC<{ cx: number; cy: number; r: number; at?: numb
 };
 
 /** Ring iris: the scene is revealed through an expanding coffee ring (opens on a VO beat). */
-const RingIris: React.FC<{ cx: number; cy: number; at: number; dur?: number; children: React.ReactNode }> = ({ cx, cy, at, dur = 1.1, children }) => {
+export const RingIris: React.FC<{ cx: number; cy: number; at: number; dur?: number; children: React.ReactNode }> = ({ cx, cy, at, dur = 1.1, children }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const k = prog(frame, fps, at, at + dur, DOC_EASE);
@@ -67,7 +67,7 @@ const RingIris: React.FC<{ cx: number; cy: number; at: number; dur?: number; chi
 };
 
 /** Laid paper: warm gradient + fibre turbulence + faint chain lines (never a flat fill). */
-const Parchment: React.FC<{ tone?: number; seed?: string }> = ({ tone = 0, seed = "pp" }) => {
+export const Parchment: React.FC<{ tone?: number; seed?: string }> = ({ tone = 0, seed = "pp" }) => {
   const { width, height } = useVideoConfig();
   return (
     <AbsoluteFill style={{ background: `radial-gradient(ellipse at 45% 40%, #F6EFDF 0%, #EDE0C6 ${55 - tone * 10}%, #D3BC92 100%)` }}>
