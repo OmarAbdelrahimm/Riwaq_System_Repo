@@ -3,8 +3,10 @@ import { AbsoluteFill, Audio, Img, Sequence, interpolate, random, staticFile, us
 import { ThemeProvider, useTheme } from "../engine/theme";
 import type { Brand } from "../engine/types";
 import { FilmLook, ForensicKenBurns, HandCircle, HandNote, TypewriterText, HighlightText, RedTimeline, TornPaperInsert, TornWipe, prog, DOC_EASE, DRAW_EASE, src, jit } from "../components/doc";
+import { FocusPull, Loupe, DetailLift, LightSweep, DustMotes, PhotoDeal, PortraitArch, FigureCard, QuoteSlip, CompareCards, PhotoBed, LaidPaper } from "../components/doc";
 import { CoffeeRing, Parchment, ROAST } from "./CoffeeStyleBible";
 import shotsJson from "../../episode/THE_TRIAL_OF_COFFEE/phase2/scene_map.json";
+import v2Json from "../../episode/THE_TRIAL_OF_COFFEE/phase2/v2_beats.json";
 
 /**
  * E2 «محاكمة القهوة: مكة 1511» — rough cut → final composition.
@@ -31,6 +33,10 @@ const AI_FILES: Record<string, string> = {
   R10: "R10_two_physicians_testify", R11: "R11_lone_mufti_dissent", R12: "R12_crier_burning_sacks", R13: "R13_rider_sealed_letter",
   R14: "R14_cairo_citadel_sultan_letter", R15: "R15_cairo_riot_smashed_pots", R16: "R16_qadi_experiment", R17: "R17_tahtakale_first_coffeehouse_1554",
   R19: "R19_istanbul_fire_1633", R20: "R20_disguised_sultan_alley_legend", R23: "R23_modern_hand_cup", R25: "R25_cup_passing_hands_macro",
+  // v2 batch (2026-12-08) — logged in assets_E2.csv v1.2
+  N01: "N01_scribe_mahdar_lamplight", N02: "N02_cairo_street_coffee_sellers", N03: "N03_cairo_court_decree_read", N04: "N04_roasting_beans_pan_fire",
+  N05: "N05_copper_pot_cups_still_life", N07: "N07_istanbul_coffeehouse_storyteller", N08: "N08_istanbul_shuttered_coffeehouse_night",
+  N09: "N09_london_coffeehouse_1670s", N10: "N10_london_proclamation_post",
 };
 type ImgInfo = { file: string; archive: boolean; aspect: number; portrait?: boolean };
 const IMAGES: Record<string, ImgInfo> = {
@@ -40,6 +46,9 @@ const IMAGES: Record<string, ImgInfo> = {
   A05: { file: P + "archive/A05_Charles_II_JM_Wright.jpg", archive: true, aspect: 2400 / 3060, portrait: true },
   A07: { file: P + "archive/A07_Qansuh_al_Ghuri_Altissimo.jpg", archive: true, aspect: 1724 / 2249, portrait: true },
   A16: { file: P + "archive/A16_Coffeehous_Mob_1710.jpg", archive: true, aspect: 689 / 1082, portrait: true },
+  A20: { file: P + "archive/A20_Braun_Hogenberg_Cairo_1572.jpg", archive: true, aspect: 2111 / 1508 },
+  A21: { file: P + "archive/A21_Braun_Hogenberg_Constantinople_1572.jpg", archive: true, aspect: 2206 / 1510 },
+  A22: { file: P + "archive/A22_Hollar_Long_View_London_1647_960px.jpg", archive: true, aspect: 960 / 660 },
 };
 /** chapter backdrops for text shots on the «image» side (blurred + graded, never a flat fill) */
 const BG: Record<string, string[]> = {
@@ -773,13 +782,96 @@ const SessionCard: React.FC<{ s: Shot; dur: number }> = ({ s, dur }) => {
   );
 };
 
+/* ───────── v2 · Focus FX v2 + Cards kit beats (SKILL §4b; plan: phase2/v2_beats.json, checked by scripts/check_v2_density.py) ───────── */
+type XY = { x: number; y: number };
+type V2B = {
+  kind: "swap" | "fp" | "loupe" | "lift" | "sweep" | "deal" | "arch" | "figure" | "quote" | "compare";
+  img?: string; imgs?: string[]; bed?: string; filter?: string;
+  stops?: { at: number; x: number; y: number; rx?: number; ry?: number }[]; dim?: number; blur?: number; sweep?: boolean;
+  path?: { at: number; x: number; y: number }[]; mag?: number; r?: number;
+  region?: { x: number; y: number; w: number; h: number }; to?: XY; scale?: number; rot?: number; note?: string; at?: number;
+  focusIndex?: number; focusAt?: number; gap?: number;
+  name?: string; years?: string; focal?: XY;
+  from?: number; value?: number; unit?: string; prefix?: string; countDur?: number;
+  text?: string; stress?: string;
+  a?: { img: string; note?: string; focal?: XY }; b?: { img: string; note?: string; focal?: XY }; beats?: { at: number; on: "a" | "b" }[];
+};
+const V2_BEATS = (v2Json as unknown as { beats: Record<string, V2B> }).beats;
+const fileOf = (id: string) => {
+  const I = IMAGES[id];
+  if (!I) throw new Error(`v2 beat references unknown image ${id}`);
+  return I.file;
+};
+/** archive prints get a light sepia so they sit with the paper; AI plates stay as graded */
+const toneOf = (id: string, f?: string) => f ?? (IMAGES[id]?.archive ? "sepia(.18) contrast(1.03)" : "");
+const Living: React.FC<{ s: Shot; beam?: boolean }> = ({ s, beam = false }) => <DustMotes seed={"v2" + s.shot_id} count={beam ? 38 : 20} opacity={beam ? 0.55 : 0.32} beam={beam} />;
+const V2Beat: React.FC<{ s: Shot; b: V2B }> = ({ s, b }) => {
+  const on = clean(s.on_screen);
+  const bed = (id?: string) => <PhotoBed image={id ? fileOf(id) : bgOf(s)} dur={s.dur} seed={"bed" + s.shot_id} />;
+  switch (b.kind) {
+    case "swap":
+      return <KB s={{ ...s, technique: "KB", assets: b.img! }} />;
+    case "sweep": {
+      const Base = b.img ? null : RENDER[s.technique] ?? KT;
+      return (
+        <AbsoluteFill>
+          {Base ? <Base s={s} /> : <KB s={{ ...s, technique: "KB", assets: b.img! }} />}
+          <LightSweep at={0.3} dur={Math.min(1.8, s.dur * 0.6)} opacity={0.3} />
+          <Living s={s} beam />
+        </AbsoluteFill>
+      );
+    }
+    case "fp":
+      return (
+        <AbsoluteFill>
+          <FocusPull image={fileOf(b.img!)} dur={s.dur} stops={b.stops!.map((x) => ({ rx: 0.12, ry: 0.2, ...x }))} dim={b.dim ?? 0.45} blur={b.blur ?? 8} filter={toneOf(b.img!, b.filter)} />
+          {b.sweep && <LightSweep at={1.2} dur={Math.min(1.8, s.dur * 0.5)} opacity={0.32} />}
+          <Living s={s} beam={!!b.sweep} />
+          <PaperSlip text={on} />
+        </AbsoluteFill>
+      );
+    case "loupe":
+      return (
+        <AbsoluteFill>
+          <Loupe image={fileOf(b.img!)} dur={s.dur} path={b.path!} mag={b.mag ?? 1.8} r={b.r ?? 200} filter={toneOf(b.img!, b.filter)} />
+          <PaperSlip text={on} />
+        </AbsoluteFill>
+      );
+    case "lift":
+      return (
+        <AbsoluteFill>
+          <DetailLift image={fileOf(b.img!)} dur={s.dur} region={b.region!} to={b.to} scale={b.scale} rot={b.rot} at={b.at} note={b.note} seed={"dl" + s.shot_id} filter={toneOf(b.img!, b.filter)} />
+          <Living s={s} />
+        </AbsoluteFill>
+      );
+    case "deal":
+      return <PhotoDeal dur={s.dur} images={b.imgs!.map(fileOf)} gap={b.gap ?? 0.3} focusIndex={b.focusIndex} focusAt={b.focusAt} seed={"pd" + s.shot_id} />;
+    case "arch":
+      return <PortraitArch dur={s.dur} image={fileOf(b.img!)} name={b.name!} years={b.years} focal={b.focal} filter={toneOf(b.img!)} seed={"pa" + s.shot_id} ground={<LaidPaper seed={"pa" + s.shot_id} dur={s.dur} tone={0.4} />} />;
+    case "figure":
+      return <FigureCard dur={s.dur} from={b.from} value={b.value!} unit={b.unit} prefix={b.prefix} note={b.note} at={b.at} countDur={b.countDur} seed={"fc" + s.shot_id} ground={bed(b.bed)} />;
+    case "quote": {
+      const n = Array.from(b.text!).length;
+      return <QuoteSlip dur={s.dur} text={b.text!} stress={b.stress} cps={Math.max(14, Math.min(26, n / Math.max(0.8, s.dur * 0.45)))} seed={"qs" + s.shot_id} ground={bed(b.bed)} />;
+    }
+    case "compare":
+      return (
+        <CompareCards dur={s.dur} seed={"cc" + s.shot_id} beats={b.beats}
+          a={{ image: fileOf(b.a!.img), note: b.a!.note, focal: b.a!.focal, filter: toneOf(b.a!.img) }}
+          b={{ image: fileOf(b.b!.img), note: b.b!.note, focal: b.b!.focal, filter: toneOf(b.b!.img) }}
+          ground={bed(b.bed)} />
+      );
+  }
+};
+
 const RENDER: Record<string, React.FC<{ s: Shot }>> = { KB, PX, HL, KT, ARC, LOG, PC, MAP, TL, STOCK: KB };
 
 /* ───────── one shot ───────── */
-const ShotView: React.FC<{ s: Shot; idx: number }> = ({ s, idx }) => {
+const ShotView: React.FC<{ s: Shot; idx: number; v2?: boolean }> = ({ s, idx, v2 = false }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const R = RENDER[s.technique] ?? KT;
+  const beat = v2 ? V2_BEATS[s.shot_id] : undefined;
+  const R: React.FC<{ s: Shot }> = beat ? ({ s: x }) => <V2Beat s={x} b={beat} /> : RENDER[s.technique] ?? KT;
   const card = assetList(s).includes("B07");
   const cardDur = card ? Math.min(1.5, s.dur * 0.45) : 0;
   const body = s.dur - cardDur;
@@ -804,7 +896,7 @@ const ShotView: React.FC<{ s: Shot; idx: number }> = ({ s, idx }) => {
 /** torn-paper transitions on chapter boundaries (motivated: a new session of the trial opens) */
 const WIPES = SHOTS.flatMap((s, i) => (i > 0 && s.chapter !== SHOTS[i - 1].chapter ? [{ at: s.start, seed: s.shot_id, dir: (i % 2 ? -1 : 1) as 1 | -1 }] : []));
 
-export const E2Final: React.FC<{ brand: Brand; audio?: string }> = ({ brand, audio = "" }) => {
+export const E2Final: React.FC<{ brand: Brand; audio?: string; v2?: boolean }> = ({ brand, audio = "", v2 = false }) => {
   const { fps, width, height } = useVideoConfig();
   return (
     <ThemeProvider brand={brand} width={width} height={height} aspect="16x9">
@@ -814,7 +906,7 @@ export const E2Final: React.FC<{ brand: Brand; audio?: string }> = ({ brand, aud
           const to = i + 1 < SHOTS.length ? Math.round(SHOTS[i + 1].start * fps) : Math.round(E2_DURATION_S * fps);
           return (
             <Sequence key={s.shot_id} from={from} durationInFrames={Math.max(1, to - from)} name={`${s.shot_id} L${s.script_line} ${s.technique}`}>
-              <ShotView s={{ ...s, dur: (to - from) / fps, i }} idx={i} />
+              <ShotView s={{ ...s, dur: (to - from) / fps, i }} idx={i} v2={v2} />
             </Sequence>
           );
         })}

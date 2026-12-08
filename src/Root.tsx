@@ -87,6 +87,15 @@ export const RemotionRoot: React.FC = () => {
       defaultProps={{ brand }}
     />
     <Composition
+      id="E2FinalV2"
+      component={E2Final as React.ComponentType<any>}
+      durationInFrames={Math.ceil(30 * E2_DURATION_S)}
+      fps={30}
+      width={1920}
+      height={1080}
+      defaultProps={{ v2: true, brand }}
+    />
+    <Composition
       id="CoffeeStyleBible"
       component={CoffeeStyleBible as React.ComponentType<any>}
       durationInFrames={30 * 18}
