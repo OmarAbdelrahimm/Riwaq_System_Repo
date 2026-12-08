@@ -130,7 +130,7 @@ Missing (todo): a GeoJSON vector-map path (D3-geo in Remotion).
 
 Owner: «في الحلقات الجاية طوّر نظام الفوكس أنيميشن للوثائقي بأسلوب احترافي، وزوّد البطاقات والعناصر والصور». Binding for every episode from E3 on. Rule of thumb: **lead the eye, don't just zoom.** Zooming makes the frame bigger; a focus move tells the viewer *where* to look, on the word.
 
-Components live in `src/components/doc/Focus.tsx` and `Cards.tsx`. Bench: `FocusFXBench` (45 s, 9 beats, E2 assets).
+Components live in `src/components/doc/Focus.tsx` and `Cards.tsx`. Bench: `FocusFXBench` (45 s, 9 beats, E2 assets). **Owner approved the bench 2026-12-08 («ممتاز»): this is the house style from E3 on.**
 
 | Move | Component | Use when the VO… | Key props / rule |
 |---|---|---|---|

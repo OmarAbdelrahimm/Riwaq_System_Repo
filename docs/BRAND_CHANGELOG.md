@@ -34,4 +34,4 @@ Owner request: «طوّر نظام الفوكس أنيميشن للوثائقي 
 | Cards | local per-episode cards | library `PhotoDeal`, `PortraitArch` (people inside the رِواق pointed arch), `FigureCard`, `QuoteSlip`, `CompareCards` + `PhotoPrint`, `TapeStrip`, `PinHead`, `LaidPaper`, `PhotoBed` | more cards, elements and images; consistent signature across episodes |
 | Density | change every 3–5 s | + ≥ 1 focus move / 20 s, ≥ 1 card / 40 s, ≥ 8 distinct images / min, ≥ 3 layers per shot | richer, more professional frame |
 
-Bench: `FocusFXBench` (45 s). Playbook: SKILL §4b.
+Bench: `FocusFXBench` (45 s). Playbook: SKILL §4b. **Status: APPROVED by owner 2026-12-08 («ممتاز»).**
