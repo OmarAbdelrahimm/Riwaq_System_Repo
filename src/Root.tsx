@@ -4,6 +4,7 @@ import { Episode } from "./compositions/Episode";
 import { Thumbnail } from "./compositions/Thumbnail";
 import { DocToolkitDemo } from "./compositions/DocToolkitDemo";
 import { E1StyleBible } from "./compositions/E1StyleBible";
+import { CoffeeStyleBible } from "./compositions/CoffeeStyleBible";
 import { E1RoughCut, E1_RC_DURATION_S } from "./compositions/E1RoughCut";
 import { E1Final, E1_FINAL_DURATION_S } from "./compositions/E1Final";
 import { E1Thumb } from "./compositions/E1Thumbs";
@@ -60,6 +61,15 @@ export const RemotionRoot: React.FC = () => {
       id="E1RoughCut"
       component={E1RoughCut as React.ComponentType<any>}
       durationInFrames={Math.ceil(30 * E1_RC_DURATION_S)}
+      fps={30}
+      width={1920}
+      height={1080}
+      defaultProps={{ brand }}
+    />
+    <Composition
+      id="CoffeeStyleBible"
+      component={CoffeeStyleBible as React.ComponentType<any>}
+      durationInFrames={30 * 18}
       fps={30}
       width={1920}
       height={1080}

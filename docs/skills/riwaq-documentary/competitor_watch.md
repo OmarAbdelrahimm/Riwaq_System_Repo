@@ -40,3 +40,12 @@
 | Arabic niche channels are mostly presenter- or montage-led; few use a consistent archival-paper identity with forensic annotation | channel pages for Asharq, Al Jazeera Documentary, Historia, ميديا العرب | **Differentiator:** keep رِواق's evidence-desk look (manuscript, hand notes, typewriter dates, red seal) and avoid generic stock montage |
 
 **Next pass:** 2027-01-04, or at the next Phase 0, whichever comes first.
+
+### 2026-12-08: Phase 0 pass for E2 «محاكمة القهوة: مكة 1511» (web search; no video downloads)
+| Finding | Source | Decision |
+|---|---|---|
+| English Short "Mecca banned coffee in 1511" (Apr 2026) and a long-form "How Did a Berry Take Over the World?" (Sep 2026) that opens on the 1511 trial | YouTube search results (youtube.com/shorts/5uMApKwTLVw, youtube.com/watch?v=rMQ8dbn-9cY) | The topic is **warm, not saturated**. Differentiate on structure: one trial across 5 cities / 164 years, not "history of coffee" |
+| Arabic web coverage is article-led (Al Jazeera Culture, 2 Oct 2026; Muʾnis Bukhārī, 10 Nov 2026; Al Jazeera History 2017). No polished long-form Arabic documentary found | aljazeera.net/culture/2026/10/2/…, albukhari.com/93663 | **Opportunity:** a premium Arabic archival-paper treatment. Do **not** reuse Al Jazeera's line «الخوف كان من المجلس أكثر منه من الفنجان»; build the angle on the decree's own Zamzam analogy («الهيئة… لا البُنّ») |
+| Popular retellings repeat legends as fact (Kaldi's goats; Murad IV beheading drinkers in disguise; "Suleiman lifted the ban in 1524") | Several blogs; know-your-history.com | **Differentiator:** separate fact from legend on screen through narration only (no tags), per SKILL §9 |
+| Secondary sources disagree on whether al-Ghawrī ratified or softened the Mecca ban | Al Jazeera 2017 vs Al Jazeera 2026 / Ḥafriyyāt / Dar al-Fikr | Flagged NOT VERIFIED; resolve from al-Jazīrī / Hattox before the script locks |
+

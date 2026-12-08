@@ -87,7 +87,8 @@ export const RedTimeline: React.FC<{
   bg?: "none" | "ink" | "paper";
   moveDur?: number;
   window?: number; // how many years visible; default = full span
-}> = ({ events, y, rtl = true, lineKey = "seal_red", bg = "none", moveDur = 0.8, window }) => {
+  textKey?: string; // label colour override (e.g. "ink_deep" over a paper board with bg="none")
+}> = ({ events, y, rtl = true, lineKey = "seal_red", bg = "none", moveDur = 0.8, window, textKey }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const { color, headlineFont, bodyFont } = useTheme();
@@ -138,7 +139,7 @@ export const RedTimeline: React.FC<{
       {events.map((e, i) => {
         const a = prog(frame, fps, e.t, e.t + 0.38);
         const up = i % 2 === 0;
-        const textCol = bg === "paper" ? color("ink_deep") : color("parchment");
+        const textCol = textKey ? color(textKey) : bg === "paper" ? color("ink_deep") : color("parchment");
         return (
           <div
             key={i}
@@ -153,7 +154,7 @@ export const RedTimeline: React.FC<{
               width: 360,
             }}
           >
-            <div style={{ fontFamily: headlineFont, fontWeight: 700, fontSize: 64, color: i === idx ? color("gold_light") : textCol, lineHeight: 1 }}>
+            <div style={{ fontFamily: headlineFont, fontWeight: 700, fontSize: 64, color: i === idx ? color(textKey ? "seal_red" : "gold_light") : textCol, lineHeight: 1 }}>
               {e.year}
             </div>
             <div style={{ fontFamily: bodyFont, fontSize: 26, color: textCol, opacity: 0.85, marginTop: 6 }}>{e.label}</div>
