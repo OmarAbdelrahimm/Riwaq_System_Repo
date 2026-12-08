@@ -51,3 +51,31 @@ Every number or quote on a card is said in the VO (no new claims; e.g. the 50→
 ## Not done / open
 - No extra soft SFX were added for the new focus moves (§4b allows ≤ 1 per move; "many moves get none"). The approved mix was kept as-is.
 - Render, QC and delivery results: see the section below (appended after the render).
+
+## Render, QC & delivery (v2)
+- **Render:** composition `E2FinalV2`, 22,350 frames @ 30 fps = 745.0 s, 9 chunks × 2,640 frames, CRF 18, 1920×1080; ~82 min on 2 CPUs.
+- **Mux:** video concat + `mix_master_48k.wav` (`apad` + `-t 745.0`), AAC 320k 48 kHz, faststart → `E2_v2_FINAL_1080p_MASTER.mp4` (663,161,865 B).
+- **Pacing QC** (`PACING_QC_E2_v2.md`, run on the 1080p master): RED 0 · FROZEN 0 · WARN 35 (v1: 49) · 214 hard cuts + 354 soft events, average change every 1.46 s · 0 cuts in the first 3 s.
+- **Audio QC:** I −14.5 LUFS (PASS) · TP −1.2 dBTP (PASS) · 48 kHz (PASS).
+- **720p review copy:** 2-pass x264 at 720k video + AAC 160k → 83,428,470 B. (A CRF 22 encode came out at 120.7 MB, over the 100 MB upload cap.)
+- **Merge kit v2** (`phase4/merge_kit_v2/`): the v1 kit renamed to `E2_v2_FINAL_1080p_partNN` → `E2_v2_FINAL_1080p_MASTER.mp4`.
+  Tested locally: the merged output's audio MD5 and video stream MD5 are **identical** to the master.
+- **Dropbox** `/Riwaq/E2_THE_TRIAL_OF_COFFEE/V2_FOCUSFX/` (READY_FOR_REVIEW; the v1 `FINAL/` folder is untouched). Every size was verified after upload:
+  - `E2_v2_FINAL_720p.mp4` (83,428,470 B)
+  - `E2_subtitles_ar.srt` (the v1 file; VO and timing are unchanged)
+  - `1080p_parts/`:
+
+    | Part | Size (B) |
+    |---|---|
+    | 00 | 79,364,965 |
+    | 01 | 75,952,942 |
+    | 02 | 71,149,447 |
+    | 03 | 77,436,773 |
+    | 04 | 85,905,284 |
+    | 05 | 97,112,153 |
+    | 06 | 70,912,919 |
+    | 07 | 77,028,812 |
+    | 08 | 28,313,698 |
+
+  - The merge kit (`merge_windows.bat`, `merge_mac.command`, `README_MERGE_AR.txt`) is in `1080p_parts/` with the parts.
+- **Minor open note:** in the N10 proclamation-post shot (~626 s), a small Latin word ("PROCLAMATION") may be legible on the sheet. It is period-plausible and not a fake Arabic text, but it can be blurred in a later pass if wanted.
