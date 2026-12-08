@@ -24,7 +24,7 @@ plan = json.load(open(rc_plan, encoding="utf-8"))
 
 # 2) score cues
 HIT_START = {"title_theme", "ban_fire", "zamzam", "ten_days"}
-TRIM = {"riot": 1.5, "ban_fire": 1.0, "title_theme": 1.0, "istanbul": 0.5, "outro_theme": 2.5,
+TRIM = {"riot": 1.5, "ban_fire": 1.0, "title_theme": 1.0, "istanbul": 0.5, "outro_theme": -0.5,
         "lone_voice": -1.5, "zamzam": -1.0, "question": -1.5, "sufi_night": -0.5, "night_circle": -0.5}
 music = []
 for s in SCORE["segments"]:
@@ -36,6 +36,13 @@ for s in SCORE["segments"]:
         "fade_out": max(0.1, min(1.5, tail)), "trim_db": TRIM.get(s["mood"], 0.0),
         "label": f"{s['id']} {s['mood']} — {s.get('scene', '')}",
     })
+# end screen: same outro file, split at the last VO word so only the music-only end screen gets lifted
+VO_LAST = 729.9
+o = next(c for c in music if "outro_theme" in c["label"])
+end_screen = dict(o, start=VO_LAST, src_offset=round(VO_LAST - o["start"], 3), fade_in=0.25, trim_db=2.5,
+                  label=o["label"] + " [end screen lift]")
+o.update(end=VO_LAST + 0.25, fade_out=0.25)
+music.append(end_screen)
 plan.update({
     "out_dir": OUT_DIR,
     "music": music,

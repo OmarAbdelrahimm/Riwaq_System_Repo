@@ -258,12 +258,22 @@
   {
    "file": "/tmp/e2/score/score_s26_outro_theme.wav",
    "start": 721.158,
-   "end": 745.1,
+   "end": 730.15,
    "src_offset": 0.0,
    "fade_in": 0.6,
+   "fade_out": 0.25,
+   "trim_db": -0.5,
+   "label": "s26 outro_theme — L88–89 + شاشة النهاية (موسيقى فقط) — الثيم الافتتاحي"
+  },
+  {
+   "file": "/tmp/e2/score/score_s26_outro_theme.wav",
+   "start": 729.9,
+   "end": 745.1,
+   "src_offset": 8.742,
+   "fade_in": 0.25,
    "fade_out": 0.1,
    "trim_db": 2.5,
-   "label": "s26 outro_theme — L88–89 + شاشة النهاية (موسيقى فقط) — الثيم الافتتاحي"
+   "label": "s26 outro_theme — L88–89 + شاشة النهاية (موسيقى فقط) — الثيم الافتتاحي [end screen lift]"
   }
  ],
  "ambience": [
