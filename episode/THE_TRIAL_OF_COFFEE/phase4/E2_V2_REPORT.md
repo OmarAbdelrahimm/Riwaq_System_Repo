@@ -1,5 +1,9 @@
 # E2 «محاكمة القهوة» — v2 re-production (Focus FX v2 + Cards kit)
 
+> **APPROVED (2026-12-08): v2 is the official E2 cut and replaces v1.** It is READY_FOR_REVIEW and not published.
+> Dropbox `FINAL/`: https://www.dropbox.com/scl/fo/ugt67qoo093gafzf2m02g/AHpVxhV6uh2JqOOI_4x9dWA?rlkey=zq9440gqri6rtnueuutef0nwy&dl=0
+> The v1 cut is archived in `ARCHIVE_v1_SUPERSEDED/`. Use the credits line below, not the v1 line.
+
 **Date:** 2026-12-08 · **Owner request:** «عيد انتاج الحلقة E2 وزود اصول لو محتاج» · **Status:** READY_FOR_REVIEW (never published by us)
 **v1 stays untouched** (Dropbox `FINAL/`, composition `E2Final`). v2 = composition **`E2FinalV2`** (same component, `v2: true`).
 
@@ -60,7 +64,7 @@ Every number or quote on a card is said in the VO (no new claims; e.g. the 50→
 - **720p review copy:** 2-pass x264 at 720k video + AAC 160k → 83,428,470 B. (A CRF 22 encode came out at 120.7 MB, over the 100 MB upload cap.)
 - **Merge kit v2** (`phase4/merge_kit_v2/`): the v1 kit renamed to `E2_v2_FINAL_1080p_partNN` → `E2_v2_FINAL_1080p_MASTER.mp4`.
   Tested locally: the merged output's audio MD5 and video stream MD5 are **identical** to the master.
-- **Dropbox** `/Riwaq/E2_THE_TRIAL_OF_COFFEE/V2_FOCUSFX/` (READY_FOR_REVIEW; the v1 `FINAL/` folder is untouched). Every size was verified after upload:
+- **Dropbox** `/Riwaq/E2_THE_TRIAL_OF_COFFEE/FINAL/` (READY_FOR_REVIEW; originally uploaded as `V2_FOCUSFX/`, renamed to `FINAL/` after approval). Every size was verified after upload:
   - `E2_v2_FINAL_720p.mp4` (83,428,470 B)
   - `E2_subtitles_ar.srt` (the v1 file; VO and timing are unchanged)
   - `1080p_parts/`:

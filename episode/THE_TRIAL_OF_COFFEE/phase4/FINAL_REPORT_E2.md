@@ -1,8 +1,12 @@
 # E2 «محاكمة القهوة: مكة 1511» — FINAL (READY_FOR_REVIEW, not published)
 
+> **SUPERSEDED (2026-12-08):** the owner approved **E2 v2 (Focus FX v2 + Cards)** as the official cut — see `E2_V2_REPORT.md`.
+> The v1 files moved on Dropbox to `/Riwaq/E2_THE_TRIAL_OF_COFFEE/ARCHIVE_v1_SUPERSEDED/` (the link below still opens them). The v1 merge kit is in `merge_kit/`.
+
+
 **Status:** READY_FOR_REVIEW. Owner approved picture (rough-cut v2) and asked for an original scene-by-scene score at E1 quality (2026-12-08).
 
-## Deliverables (Dropbox `/Riwaq/E2_THE_TRIAL_OF_COFFEE/FINAL/`)
+## Deliverables v1 (now Dropbox `/Riwaq/E2_THE_TRIAL_OF_COFFEE/ARCHIVE_v1_SUPERSEDED/`)
 https://www.dropbox.com/scl/fo/mso8gr26pjv89c5y20czg/AM3JJttwYFPP5HWIfy2QlGg?rlkey=x3qqhh0jvka5pj3dgar44sjvn&dl=0
 | File | Spec |
 |---|---|
