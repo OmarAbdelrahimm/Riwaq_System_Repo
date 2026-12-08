@@ -72,3 +72,9 @@
 - **أُزيلت** بطاقة «الحلقة القادمة» ومؤثر الارتطام E1-228 (865.331).
 - **التحديثات:** السكربت ([CUT])، scene_map، cue_sheet (232 جملة)، الترجمة (229 سطرًا)، mix_plan (`vo_end: 861.40`، 56 مؤثرًا). أضيف لـ `scripts/mix_doc.py` دعم `vo_end` حتى لا يرجع السطر المحذوف في أي إعادة ميكس.
 - **ما زال مطلوبًا:** استبدال آخر جزء من الماستر (part07) ونسخة 720p على Drive. التفاصيل في رسالة المرحلة.
+
+## 2026-12-08 — Tail re-delivery CANCELLED
+Owner: E1 was already published with the original ending (line 95 tease included), so re-delivering the file no longer helps.
+Status: CLOSED / not re-delivered. Repo files (mix plan, SRT) keep the no-promise version for the record.
+Optional on-platform fix (no re-upload, keeps views/URL): YouTube Studio → Editor → Trim & cut, removing from ≈14:21.4
+(right after «…الشاشة التي تنظر إليها الآن.») to the end, then re-placing the end screen elements. Lesson already in SKILL: no next-episode promises.
