@@ -45,6 +45,16 @@ def main():
     lines = ["| id | file | size | issues |", "|---|---|---|---|"]
     bad = 0
     for r in rows:
+        if "asset_id" in r:  # assets_E*.csv schema (E2+): map onto the credits schema
+            r = dict(r, id=r["asset_id"], file=r.get("title_or_file", "") if r.get("status") in ("READY", "VERIFIED", "NEEDS_FIX") else "",
+                     kind="ai" if r["asset_id"].startswith("R") else ("build" if r["asset_id"].startswith("B") else "archive"),
+                     author=r.get("credit_line", ""), onscreen_label=r.get("usage_note", ""))
+            if r["kind"] == "build":
+                lines.append(f"| {r['id']} | Remotion component | - | OK (built) |")
+                continue
+            if not r["file"]:
+                lines.append(f"| {r['id']} | - | - | PENDING ({r.get('status')}) |")
+                continue
         issues = []
         f = r.get("file", "")
         if ARABIC.search(f) or " " in f:
@@ -55,7 +65,7 @@ def main():
             if not (r.get(col) or "").strip():
                 issues.append(f"missing {col}")
         if (r.get("kind") or "").lower() == "ai" and "إعادة تصو" not in (r.get("onscreen_label") or ""):
-            issues.append("AI without «إعادة تصوّر» label")
+            issues.append("AI without «إعادة تصوّر» label (docs/log column; never on screen)")
         p = os.path.join(root, f)
         size = "-"
         if os.path.exists(p) and p.lower().endswith((".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff")):
@@ -76,6 +86,8 @@ def main():
             issues.append("no file")
         elif not os.path.exists(p):
             issues.append("file not found")
+        if r.get("status") == "NEEDS_FIX":
+            issues.append("NEEDS_FIX: " + (r.get("usage_note", "").split("QC FAIL:")[-1].strip()[:80]))
         bad += bool(issues)
         lines.append(f"| {r.get('id')} | {f} | {size} | {'; '.join(issues) or 'OK'} |")
     text = f"# Asset QC — {len(rows)} assets, {bad} with issues\n\n" + "\n".join(lines) + "\n"

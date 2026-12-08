@@ -1,0 +1,48 @@
+﻿file,category,duration_s,peak_dbfs,use,format,license,generator,e2_status
+whoosh_air_01.wav,whoosh,0.68,-3.9,motivated cut / text-in; start 15 ms before the cut,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::whoosh_air_01,IN_PACK_v2
+whoosh_air_02.wav,whoosh,0.64,-4.6,lighter variant,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::whoosh_air_02,IN_PACK_v2
+whoosh_air_03.wav,whoosh,0.72,-3.3,right→left variant (RTL),48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::whoosh_air_03,IN_PACK_v2
+whoosh_deep_01.wav,whoosh,0.72,-6.7,WhipPan / map wipe / CloudPass,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::whoosh_deep_01,IN_PACK_v2
+whoosh_deep_02.wav,whoosh,0.67,-5.0,WhipPan variant,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::whoosh_deep_02,IN_PACK_v2
+riser_1s.wav,riser,1.03,-3.0,short build into a stamp/reveal,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::riser_1s,IN_PACK_v2
+riser_2s.wav,riser,2.03,-3.0,build into reveal (ends at peak → hit),48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::riser_2s,IN_PACK_v2
+riser_3s.wav,riser,3.03,-3.0,long build into chapter climax,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::riser_3s,IN_PACK_v2
+reverse_swell_1s.wav,riser,1.1,-2.8,suck-in right before a reveal (after the 0.5–1 s silence),48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::reverse_swell_1s,IN_PACK_v2
+impact_soft_low.wav,impact,2.8,-3.3,reveal hit / key year,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::impact_soft_low,IN_PACK_v2
+impact_soft_bright.wav,impact,2.2,-3.1,title/chapter hit,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::impact_soft_bright,IN_PACK_v2
+impact_distant_boom.wav,impact,3.5,-3.6,"siege/cannon far away, war chapters",48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::impact_distant_boom,IN_PACK_v2
+stamp_hit_01.wav,stamp,0.6,-3.2,StampHit: decree/verdict/date,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::stamp_hit_01,IN_PACK_v2
+stamp_hit_02.wav,stamp,0.6,-3.2,variant,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::stamp_hit_02,IN_PACK_v2
+stamp_hit_03.wav,stamp,0.6,-3.3,variant,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::stamp_hit_03,IN_PACK_v2
+paper_rustle_short.wav,paper,0.9,-3.0,archive insert enters,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::paper_rustle_short,IN_PACK_v2
+paper_rustle_long.wav,paper,2.2,-3.0,documents handled,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::paper_rustle_long,IN_PACK_v2
+paper_tear_01.wav,paper,0.85,-3.0,TornWipe / torn insert,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::paper_tear_01,IN_PACK_v2
+paper_tear_02.wav,paper,0.6,-3.0,short tear,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::paper_tear_02,IN_PACK_v2
+page_flip_01.wav,paper,0.55,-3.6,PageFlip transition,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::page_flip_01,IN_PACK_v2
+page_flip_02.wav,paper,0.5,-3.0,variant,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::page_flip_02,IN_PACK_v2
+typewriter_short.wav,typewriter,1.6,-3.0,TypewriterText (short date),48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::typewriter_short,IN_PACK_v2
+typewriter_line_bell.wav,typewriter,4.8,-3.0,full line + bell + return,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::typewriter_line_bell,IN_PACK_v2
+typewriter_long.wav,typewriter,6.0,-3.0,longer quote typing,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::typewriter_long,IN_PACK_v2
+carriage_return_bell.wav,typewriter,1.6,-3.0,end of a typed line,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::carriage_return_bell,IN_PACK_v2
+quill_scratch_01.wav,ink,2.5,-4.0,HandNote / manuscript writing,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::quill_scratch_01,IN_PACK_v2
+quill_scratch_02.wav,ink,1.2,-4.0,short note,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::quill_scratch_02,IN_PACK_v2
+heartbeat_62bpm.wav,tension,8.242,-3.6,suspense before a decision (sparingly),48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::heartbeat_62bpm,IN_PACK_v2
+bell_toll_low.wav,tonal,7.0,-3.0,"city/church/fortress bell, end of an era",48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::bell_toll_low,IN_PACK_v2
+amb_projector_loop.wav,ambience,11.0,-11.0,archive sections bed (−40…−44 LUFS in mix),48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::amb_projector_loop,IN_PACK_v2
+amb_wind_desert_loop.wav,ambience,29.0,-13.4,desert/steppe/open plains,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::amb_wind_desert_loop,IN_PACK_v2
+amb_wind_mountain_loop.wav,ambience,29.0,-13.4,"mountain fortress, cold",48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::amb_wind_mountain_loop,IN_PACK_v2
+amb_river_loop.wav,ambience,29.0,-15.1,"Tigris/Nile banks, gardens",48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::amb_river_loop,IN_PACK_v2
+amb_night_crickets_loop.wav,ambience,28.0,-16.9,"night camp, palace gardens",48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::amb_night_crickets_loop,IN_PACK_v2
+drone_tension_low.wav,drone,17.0,-11.4,"sustained tension bed (instrumental, no melody)",48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::drone_tension_low,IN_PACK_v2
+cup_set_wood_01.wav,signature,0.9,,,,,,TO_FORGE
+cup_set_wood_02.wav,signature,0.9,,,,,,TO_FORGE
+coffee_pour_01.wav,foley,2.4,,,,,,TO_FORGE
+lamp_snuff_01.wav,foley,0.6,,,,,,TO_FORGE
+pottery_smash_01.wav,impact,1.4,,,,,,TO_FORGE
+crowd_murmur_loop.wav,ambience,20.0,,,,,,TO_FORGE
+crowd_unrest_loop.wav,ambience,20.0,,,,,,TO_FORGE
+fire_crackle_loop.wav,ambience,20.0,,,,,,TO_FORGE
+coins_clink_01.wav,foley,1.2,,,,,,TO_FORGE
+harbour_gulls_loop.wav,ambience,20.0,,,,,,TO_FORGE
+crier_distant_01.wav,foley,2.5,,,,,,TO_FORGE
+seal_press_01.wav,stamp,0.7,,,,,,TO_FORGE

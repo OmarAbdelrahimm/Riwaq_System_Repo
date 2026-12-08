@@ -32,7 +32,12 @@ TECH_CAP = 0.25
 HOOK_GAP = 90.0
 # re-hook markers: questions, «تخيّل», open-loop promises / pay-offs, myth-busts, paradoxes,
 # stakes cliffhangers («خطأٌ واحد») and candour pivots («وللأمانة»)
-HOOK_RE = re.compile(r"؟|تخيّل|تذكُر|سنصل إليه|لكن أولًا|ربما سمعتَ|انتظرْ|المفارقة|الوعدُ|خطأٌ واحد|وللأمانة")
+_HARAKAT = re.compile(r"[\u064B-\u0652\u0670]")
+def _strip(t):
+    return _HARAKAT.sub("", t)
+# E2 additions: direct-address pivots and pay-offs («توقّف عند», «لاحظ», «فكّر في», «لكنه نسي», «لم تنسَ», «أما المؤكد», «هل تسمع», «برأيك»…)
+HOOK_RE = re.compile(_strip(r"؟|تخيّل|تذكُر|سنصل إليه|لكن أولًا|ربما سمعتَ|انتظرْ|المفارقة|الوعدُ|خطأٌ واحد|وللأمانة"
+                            r"|توقّف عند|لاحظ ما|فكّر في|لكنه نسي|لم تنسَ|أما المؤكد|هل تسمع|برأيك|ابقَ معي|يومًا واحدًا|بطريقةٍ مختلفة|تأمّل"))
 TECH_NAMES = {
     "KB": "Forensic Ken Burns", "PX": "Parallax 2.5D", "MAP": "Map (Vox/antique/3D)",
     "TL": "Timeline", "ARC": "Archive insert / evidence desk", "KT": "Kinetic type",
@@ -85,6 +90,10 @@ def main():
     for a in ("plan", "cues", "assets", "sfx", "music", "out"):
         ap.add_argument(a)
     ap.add_argument("--end", type=float, default=None)
+    ap.add_argument("--prefix", default="E1", help="shot id prefix, e.g. E2")
+    ap.add_argument("--ai-label", choices=["screen", "docs"], default="screen",
+                    help="screen = R* shots must show «إعادة تصور» (legacy); docs = label lives in the assets CSV only "
+                         "(owner 2026-12-06: no AI labels on screen, disclosure via YouTube)")
     a = ap.parse_args()
 
     plan = parse_plan(a.plan)
@@ -117,7 +126,7 @@ def main():
             t0, t1 = bounds[j], bounds[j + 1]
             ch = cs[0]["chapter"]
             shots.append({
-                "shot_id": f"E1-{len(shots) + 1:03d}", "chapter": ch, "script_line": ln,
+                "shot_id": f"{a.prefix}-{len(shots) + 1:03d}", "chapter": ch, "script_line": ln,
                 "tag": cs[0]["tag"], "start": round(t0, 3), "end": round(t1, 3),
                 "dur": round(t1 - t0, 3), "technique": sh["tech"],
                 "technique_name": TECH_NAMES[sh["tech"]], "assets": "+".join(sh["assets"]),
@@ -143,8 +152,12 @@ def main():
                 errors.append(f"{sh['shot_id']}: unknown asset {aid}")
             elif assets[aid]["status"] == "REJECTED":
                 errors.append(f"{sh['shot_id']}: REJECTED asset {aid}")
-            if aid.startswith("R") and "إعادة تصور" not in sh["on_screen"]:
+            if aid.startswith("R") and a.ai_label == "screen" and "إعادة تصور" not in sh["on_screen"]:
                 errors.append(f"{sh['shot_id']}: AI asset {aid} without «إعادة تصور» label")
+            if aid.startswith("R") and a.ai_label == "docs" and aid in assets and "إعادة تصور" not in assets[aid].get("usage_note", ""):
+                errors.append(f"{sh['shot_id']}: AI asset {aid} not labelled «إعادة تصور» in the assets CSV")
+            if a.ai_label == "docs" and "إعادة تصور" in sh["on_screen"]:
+                errors.append(f"{sh['shot_id']}: «إعادة تصور» must not appear on screen (docs-only policy)")
         sfx = sh["sfx"]
         if sfx != "-":
             names = re.findall(r"[a-z_0-9]+", sfx.split("(")[0])
@@ -158,7 +171,7 @@ def main():
         if v > TECH_CAP:
             errors.append(f"technique {k} = {v:.1%} > {TECH_CAP:.0%}")
 
-    hook_times = [c["start"] for c in cues if HOOK_RE.search(c["text"])]
+    hook_times = [c["start"] for c in cues if HOOK_RE.search(_strip(c["text"]))]
     hook_times = sorted(set([0.0] + hook_times + [end]))
     gaps = [(hook_times[i], hook_times[i + 1] - hook_times[i]) for i in range(len(hook_times) - 1)]
     worst = max(gaps, key=lambda g: g[1])
@@ -172,7 +185,9 @@ def main():
         kinds = {assets[x]["status"] for x in sh["assets"].split("+") if x in assets} or {"BUILD"}
         status_time["TO_GENERATE" if "TO_GENERATE" in kinds else
                     "CANDIDATE" if "CANDIDATE" in kinds else
-                    "VERIFIED" if "VERIFIED" in kinds else "BUILD"] += sh["dur"]
+                    "NEEDS_FIX" if "NEEDS_FIX" in kinds else
+                    "VERIFIED" if "VERIFIED" in kinds else
+                    "READY" if "READY" in kinds else "BUILD"] += sh["dur"]
 
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, "scene_map.csv"), "w", encoding="utf-8-sig", newline="") as f:

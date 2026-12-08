@@ -1,0 +1,66 @@
+[
+ {
+  "chapter": "00_intro",
+  "track": "ney drone + low pulse (original score)",
+  "energy": 3,
+  "section_hint": "cold open → title",
+  "role": "opening theme (reprised at the end)",
+  "license": "TBD — owner Drive → YTAL → score_forge (logged in MUSIC_LOG)"
+ },
+ {
+  "chapter": "01_yemen",
+  "track": "ney + daf, contemplative (no chant)",
+  "energy": 2,
+  "section_hint": "night terraces → harbour",
+  "role": "Yemen",
+  "license": "TBD — owner Drive → YTAL → score_forge (logged in MUSIC_LOG)"
+ },
+ {
+  "chapter": "02_mecca",
+  "track": "low strings + pulse, tension",
+  "energy": 3,
+  "section_hint": "market → council → ban",
+  "role": "the trial",
+  "license": "TBD — owner Drive → YTAL → score_forge (logged in MUSIC_LOG)"
+ },
+ {
+  "chapter": "03_cairo",
+  "track": "strings resolve, sparse pulse",
+  "energy": 2,
+  "section_hint": "decree reveal (silence before Zamzam line)",
+  "role": "the answer",
+  "license": "TBD — owner Drive → YTAL → score_forge (logged in MUSIC_LOG)"
+ },
+ {
+  "chapter": "04_street",
+  "track": "frame drum + percussion",
+  "energy": 4,
+  "section_hint": "riot → experiment",
+  "role": "the street",
+  "license": "TBD — owner Drive → YTAL → score_forge (logged in MUSIC_LOG)"
+ },
+ {
+  "chapter": "05_istanbul",
+  "track": "qanun + saz",
+  "energy": 3,
+  "section_hint": "coffeehouse culture → 1633 fire",
+  "role": "school of the wise",
+  "license": "TBD — owner Drive → YTAL → score_forge (logged in MUSIC_LOG)"
+ },
+ {
+  "chapter": "06_london",
+  "track": "harpsichord + baroque strings (deliberate contrast)",
+  "energy": 3,
+  "section_hint": "proclamation → ten days",
+  "role": "ten days",
+  "license": "TBD — owner Drive → YTAL → score_forge (logged in MUSIC_LOG)"
+ },
+ {
+  "chapter": "07_verdict",
+  "track": "ney theme reprise",
+  "energy": 2,
+  "section_hint": "reflection → music-only end screen",
+  "role": "outro, no next-episode promise",
+  "license": "TBD — owner Drive → YTAL → score_forge (logged in MUSIC_LOG)"
+ }
+]
