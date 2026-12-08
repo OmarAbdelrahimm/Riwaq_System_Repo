@@ -33,3 +33,10 @@ Master (local, not in Git): `/tmp/e2/final/E2_FINAL_1080p.mp4` (745.0 s, 646 MB)
 - **Altered/synthetic content:** YES (AI-generated reconstructions of historical scenes). Disclose in YouTube settings.
 - **Description block:**
   > بعض المشاهد في هذه الحلقة إعادة تصوّر فنية مولَّدة بالذكاء الاصطناعي لأحداث تاريخية، وليست صورًا أرشيفية. الصور الأرشيفية من الملك العام (Wikimedia Commons): Köhler's Medizinal-Pflanzen (1887) · Antoine-Ignace Melling · John Michael Wright (Charles II) · Cristofano dell'Altissimo (Qansuh al-Ghuri, Uffizi) · *The Coffeehous Mob* (Ned Ward, 1710). الموسيقى والمؤثرات أصلية من إنتاج رِواق. المصادر: Ralph Hattox, *Coffee and Coffeehouses* (1985) وغيرها — القائمة الكاملة في sources.md.
+
+## Single-file master (owner request 2026-12-08)
+Connectors cap uploads at 100 MB, so the 646 MB master cannot be uploaded as one file. Delivered a **lossless merge kit**
+next to the parts (`FINAL/1080p_parts/merge_windows.bat`, `merge_mac.command`, `README_MERGE_AR.txt`; source in `phase4/merge_kit/`).
+Method: concat demuxer, video stream-copied; audio stream-copied with `-itsoffset -0.021333` (the concat demuxer drops the first
+part's AAC priming edit → +1024-sample delay otherwise). Verified on a 9-part test split made with the exact E2 segment command:
+video decode MD5 identical, audio decode bit-identical, same length. (Re-encoding the audio after concat drifted → rejected.)
