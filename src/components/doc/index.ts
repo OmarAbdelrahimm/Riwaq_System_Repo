@@ -11,3 +11,7 @@ export { WhipPan, PageFlip, PosterizeTime } from "./Transitions";
 export { ArcadeProgress } from "./Arcade";
 export { TornPaperInsert, RedTimeline, MapRegion } from "./Archive";
 export { DOC_EASE, DRAW_EASE, prog, src, handLoopPath, tornClip, jit } from "./util";
+// Focus FX v2 + Cards & Collage kit v2 (2026-12-08) — bench: "FocusFXBench"
+export { FocusPull, Loupe, DetailLift, PencilFrame, LightSweep, DustMotes } from "./Focus";
+export type { FocusStop } from "./Focus";
+export { LaidPaper, PhotoBed, TapeStrip, PinHead, PhotoPrint, PhotoDeal, PortraitArch, FigureCard, QuoteSlip, CompareCards, toArabicDigits } from "./Cards";

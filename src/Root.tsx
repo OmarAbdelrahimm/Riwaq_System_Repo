@@ -3,6 +3,7 @@ import { Composition, Still } from "remotion";
 import { Episode } from "./compositions/Episode";
 import { Thumbnail } from "./compositions/Thumbnail";
 import { DocToolkitDemo } from "./compositions/DocToolkitDemo";
+import { FocusFXBench, FOCUS_BENCH_DURATION_S } from "./compositions/FocusFXBench";
 import { E1StyleBible } from "./compositions/E1StyleBible";
 import { CoffeeStyleBible } from "./compositions/CoffeeStyleBible";
 import { E1RoughCut, E1_RC_DURATION_S } from "./compositions/E1RoughCut";
@@ -32,6 +33,15 @@ export const RemotionRoot: React.FC = () => {
       id="DocToolkitDemo"
       component={DocToolkitDemo as React.ComponentType<any>}
       durationInFrames={30 * 24}
+      fps={30}
+      width={1920}
+      height={1080}
+      defaultProps={{ brand }}
+    />
+    <Composition
+      id="FocusFXBench"
+      component={FocusFXBench as React.ComponentType<any>}
+      durationInFrames={30 * FOCUS_BENCH_DURATION_S}
       fps={30}
       width={1920}
       height={1080}

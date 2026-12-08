@@ -22,3 +22,16 @@ Components:
 - `Transition` (episode-level cover transitions).
 
 Benches: `BrandV2Bench`, `TransitionsBench`.
+
+
+## 2026-12-08 — Focus FX v2 + Cards & Collage kit v2
+
+Owner request: «طوّر نظام الفوكس أنيميشن للوثائقي باسلوب احترافي وزيادة البطاقات والعناصر والصور» (applies from E3 on).
+
+| Area | Before | After | Why |
+|---|---|---|---|
+| Focus moves | ForensicKenBurns + HandCircle | + `FocusPull` (rack focus / soft iris, multi-stop), `Loupe` (brass reading glass), `DetailLift` (detail lifts off as a mounted print, tied back by a red thread), `PencilFrame`, `LightSweep`, `DustMotes` | lead the eye to the named detail instead of only zooming |
+| Cards | local per-episode cards | library `PhotoDeal`, `PortraitArch` (people inside the رِواق pointed arch), `FigureCard`, `QuoteSlip`, `CompareCards` + `PhotoPrint`, `TapeStrip`, `PinHead`, `LaidPaper`, `PhotoBed` | more cards, elements and images; consistent signature across episodes |
+| Density | change every 3–5 s | + ≥ 1 focus move / 20 s, ≥ 1 card / 40 s, ≥ 8 distinct images / min, ≥ 3 layers per shot | richer, more professional frame |
+
+Bench: `FocusFXBench` (45 s). Playbook: SKILL §4b.

@@ -126,6 +126,40 @@ Rules:
 
 Missing (todo): a GeoJSON vector-map path (D3-geo in Remotion).
 
+## 4b. Focus FX v2 + Cards & Collage kit v2 (owner request 2026-12-08)
+
+Owner: «في الحلقات الجاية طوّر نظام الفوكس أنيميشن للوثائقي بأسلوب احترافي، وزوّد البطاقات والعناصر والصور». Binding for every episode from E3 on. Rule of thumb: **lead the eye, don't just zoom.** Zooming makes the frame bigger; a focus move tells the viewer *where* to look, on the word.
+
+Components live in `src/components/doc/Focus.tsx` and `Cards.tsx`. Bench: `FocusFXBench` (45 s, 9 beats, E2 assets).
+
+| Move | Component | Use when the VO… | Key props / rule |
+|---|---|---|---|
+| Rack focus / soft iris | `FocusPull` | names a person or object inside a crowded plate, or moves from one to another ("he… but the other…") | `stops[{at,x,y,rx,ry}]` (0..1 frame coords); `move` 0.9 s; outside: blur 9, dim .5, desat .75; camera leans toward focus; push ≤ 1.10 |
+| Loupe | `Loupe` | reads a detail on a document, plate, map or painting ("look closely…") | `path[{at,x,y}]`, `mag` 2–2.4, `r` 180–220. **Needs a high-res source**: source px ≥ 1920·mag/1.0 across the area, or the lens shows mush |
+| Detail lift | `DetailLift` | turns a small detail into the subject ("this pot… this seal… this signature") | `region{x,y,w,h}`, `to`, `scale` ~2.1; pencil frame + red thread keep it tied to its origin; plate defocuses behind; optional `note` ≤ 4 words |
+| Pencil frame | `PencilFrame` | needs a mark without a HUD | gold/graphite, draw 0.5 s; never with text labels or IDs |
+| Raking light | `LightSweep` | reveals or turns ("and then…"), or for a texture beat on a document | 1.4–1.8 s, opacity ≤ .45, `screen` blend |
+| Dust in the beam | `DustMotes` | holds on a still plate > 3 s (atmosphere layer) | 25–40 motes; `beam` for window light |
+
+| Card | Component | Content (never meta text) |
+|---|---|---|
+| Photo deal | `PhotoDeal` | 3–6 images dealt on the beat (gap .3–.45 s), then one comes forward and the rest defocus. Use for lists, places, "everywhere" lines |
+| Portrait in the arch | `PortraitArch` | Name (Amiri) + years (Plex Mono, Latin digits) beside a portrait in the رِواق pointed-arch window: the series signature for people |
+| Figure card | `FigureCard` | One number that counts up (Arabic digits), a unit line, an optional red hand note ≤ 4 words inside the card |
+| Quote slip | `QuoteSlip` | A quote typed onto a torn strip; one stressed word gets the marker sweep after typing |
+| Compare | `CompareCards` | Two prints and a gold divider; focus alternates on the beats ("in Istanbul… in London…") |
+| Building blocks | `PhotoPrint`, `TapeStrip`, `PinHead`, `LaidPaper`, `PhotoBed` | Mounted prints, fasteners, grounds; cards always sit on laid paper or a defocused chapter photo |
+
+**Density targets per episode** (checked at the Scene Map, Phase 2):
+- **≥ 1 focus move per 20 s** of runtime (FocusPull / Loupe / DetailLift / ForensicKenBurns + HandCircle). Never two of the same move back-to-back.
+- **≥ 1 card per 40 s** (any type above, plus RedTimeline / MapRegion). Rotate card types; the same card type is never adjacent.
+- **≥ 8 distinct images per minute** on average (count prints inside PhotoDeal/CompareCards). Plan the AI/archive batch for it in Phase 1.
+- **Every shot has ≥ 3 layers**: ground (plate or paper), subject, and one living element (annotation, dust, light, fastener, slow parallax), plus FilmLook.
+- Technique cap still applies: none above 25 % of runtime; `FocusPull` ≤ 15 %.
+- One soft SFX per focus move at most (paper lift, glass slide, pencil scratch). Many moves get none.
+- Still banned: tags, case HUD, evidence numbers, file IDs, meta captions, AI labels in frame.
+
+
 Bench compositions (not episodes): `DocToolkitDemo` (24 s), `BrandV2Bench` (11 s: hand note + typewriter date → WhipPan → PageFlip → ArcadeProgress), `TransitionsBench` (12 s: every cover transition).
 
 ---
