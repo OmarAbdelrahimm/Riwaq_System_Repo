@@ -280,6 +280,8 @@ Output: 48 kHz / 24-bit stereo; spot SFX peak −3 dBFS. Every file starts and e
 - On-screen text stays short: ≤ 6 words for a title, ≤ 12 for a quote line. Keep it inside the caption safe area (y 880–980) and away from the top-centre watermark.
 - AI images always carry «إعادة تصوّر» on screen and `kind=ai` in the assets CSV. They are never presented as archive.
 
+- **No next-episode promise (owner decision 2026-12-08: «لا توعد بأي حلقة»).** Never tease, name or promise a next episode in the VO, the on-screen text or the end screen. Close on the episode's own last line, then run a music-only end screen (opening-theme reprise, 5–20 s) with the channel mark only. Mentioning a future topic is allowed only in the YouTube description, if the owner asks for it.
+
 ## 9. Brand 2.0: conflicts resolved (owner decision 2026-12-04)
 
 | Brief | Old brand v1 | **Brand 2.0 (in `data/brand.json`)** |

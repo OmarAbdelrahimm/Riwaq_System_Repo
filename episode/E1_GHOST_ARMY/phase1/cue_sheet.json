@@ -2782,41 +2782,5 @@
   "visual_beats": 1,
   "text": "ربما الشاشةُ التي تنظر إليها الآن.",
   "confidence": "HIGH"
- },
- {
-  "n": 233,
-  "chapter": "07_legacy",
-  "script_line": 95,
-  "tag": "NARRATIVE · END-SCREEN",
-  "start": 861.663,
-  "end": 864.136,
-  "dur": 2.473,
-  "visual_beats": 1,
-  "text": "وإذا كان العقلُ يُخدع بهذه السهولة…",
-  "confidence": "HIGH"
- },
- {
-  "n": 234,
-  "chapter": "07_legacy",
-  "script_line": 95,
-  "tag": "NARRATIVE · END-SCREEN",
-  "start": 864.895,
-  "end": 869.544,
-  "dur": 4.649,
-  "visual_beats": 2,
-  "text": "فهل يمكن أيضًا أن يُقادَ إلى الطاعة، حتى ضدَّ ضميره؟",
-  "confidence": "HIGH"
- },
- {
-  "n": 235,
-  "chapter": "07_legacy",
-  "script_line": 95,
-  "tag": "NARRATIVE · END-SCREEN",
-  "start": 870.247,
-  "end": 872.388,
-  "dur": 2.141,
-  "visual_beats": 1,
-  "text": "هذا سؤالُ حلقتنا القادمة.",
-  "confidence": "HIGH"
  }
 ]

@@ -104,6 +104,12 @@ def main():
     vo = decode(plan["vo"], SR, 2)
     n = len(vo) + int(plan.get("tail_s", 3.0) * SR)
     vo = np.vstack([vo, np.zeros((n - len(vo), 2), np.float32)])
+    # optional hard VO end (e.g. a cut closing line): mute everything after vo_end with a 40 ms fade
+    vo_end = plan.get("vo_end")
+    if vo_end is not None:
+        e, f = int(vo_end * SR), int(0.04 * SR)
+        vo[e:] = 0.0
+        vo[max(0, e - f):e] *= np.linspace(1, 0, min(f, e))[:, None]
     vl = loudness(data=vo)["I"]
     vo *= db(plan.get("vo_lufs", -16.0) - vl)
     report["vo_lufs_in"] = vl
@@ -115,8 +121,10 @@ def main():
         if a > t:
             speech.append((t, a))
         t = b
-    if t < duration(plan["vo"]):
-        speech.append((t, duration(plan["vo"])))
+    vo_len = min(duration(plan["vo"]), vo_end) if vo_end is not None else duration(plan["vo"])
+    speech = [(a, min(b, vo_len)) for a, b in speech if a < vo_len]
+    if t < vo_len:
+        speech.append((t, vo_len))
     duck_env = env_from_segments(n, speech)  # 1 = voice present
     music_gain_env = db(-duck) * duck_env + 1.0 * (1 - duck_env)  # in gaps → +duck relative
 

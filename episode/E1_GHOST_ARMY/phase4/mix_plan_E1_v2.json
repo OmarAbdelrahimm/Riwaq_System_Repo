@@ -633,13 +633,6 @@
    "kind": "typewriter",
    "peak_db": -17,
    "label": "E1-210"
-  },
-  {
-   "file": "/tmp/sfx/impact_soft_bright.wav",
-   "at": 865.331,
-   "kind": "impact",
-   "peak_db": -10,
-   "label": "E1-228"
   }
  ],
  "silences": [
@@ -653,5 +646,7 @@
   }
  ],
  "target_lufs": -14,
- "true_peak": -1.5
+ "true_peak": -1.5,
+ "vo_end": 861.4,
+ "note_2026_12_08": "Owner: no next-episode promise. VO muted after 861.40 s (line 95 cut); sfx E1-228 removed; s21 outro theme carries a music-only end screen."
 }
