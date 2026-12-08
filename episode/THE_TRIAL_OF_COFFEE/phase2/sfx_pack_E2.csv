@@ -1,4 +1,4 @@
-﻿file,category,duration_s,peak_dbfs,use,format,license,generator,e2_status
+file,category,duration_s,peak_dbfs,use,format,license,generator,e2_status
 whoosh_air_01.wav,whoosh,0.68,-3.9,motivated cut / text-in; start 15 ms before the cut,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::whoosh_air_01,IN_PACK_v2
 whoosh_air_02.wav,whoosh,0.64,-4.6,lighter variant,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::whoosh_air_02,IN_PACK_v2
 whoosh_air_03.wav,whoosh,0.72,-3.3,right→left variant (RTL),48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::whoosh_air_03,IN_PACK_v2
@@ -34,15 +34,15 @@ amb_wind_mountain_loop.wav,ambience,29.0,-13.4,"mountain fortress, cold",48kHz/2
 amb_river_loop.wav,ambience,29.0,-15.1,"Tigris/Nile banks, gardens",48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::amb_river_loop,IN_PACK_v2
 amb_night_crickets_loop.wav,ambience,28.0,-16.9,"night camp, palace gardens",48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::amb_night_crickets_loop,IN_PACK_v2
 drone_tension_low.wav,drone,17.0,-11.4,"sustained tension bed (instrumental, no melody)",48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::drone_tension_low,IN_PACK_v2
-cup_set_wood_01.wav,signature,0.9,,,,,,TO_FORGE
-cup_set_wood_02.wav,signature,0.9,,,,,,TO_FORGE
-coffee_pour_01.wav,foley,2.4,,,,,,TO_FORGE
-lamp_snuff_01.wav,foley,0.6,,,,,,TO_FORGE
-pottery_smash_01.wav,impact,1.4,,,,,,TO_FORGE
-crowd_murmur_loop.wav,ambience,20.0,,,,,,TO_FORGE
-crowd_unrest_loop.wav,ambience,20.0,,,,,,TO_FORGE
-fire_crackle_loop.wav,ambience,20.0,,,,,,TO_FORGE
-coins_clink_01.wav,foley,1.2,,,,,,TO_FORGE
-harbour_gulls_loop.wav,ambience,20.0,,,,,,TO_FORGE
-crier_distant_01.wav,foley,2.5,,,,,,TO_FORGE
-seal_press_01.wav,stamp,0.7,,,,,,TO_FORGE
+cup_set_wood_01.wav,signature,1.32,-3.1,"SIGNATURE: cup set on wood (title, reveals, viewer's cup)",48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e2.py::cup_set_wood_01,READY_FORGED_E2
+cup_set_wood_02.wav,signature,1.32,-3.0,SIGNATURE variant: single clean set (ring stain lands),48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e2.py::cup_set_wood_02,READY_FORGED_E2
+coffee_pour_01.wav,foley,2.4,-3.0,dallah pour into a small cup,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e2.py::coffee_pour_01,READY_FORGED_E2
+lamp_snuff_01.wav,foley,0.9,-3.0,oil-lamp wick pinched out,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e2.py::lamp_snuff_01,READY_FORGED_E2
+pottery_smash_01.wav,impact,2.2,-3.0,pots smashed (Cairo riot),48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e2.py::pottery_smash_01,READY_FORGED_E2
+crowd_murmur_loop.wav,ambience,28.0,-12.4,coffeehouse / market murmur (wordless),48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e2.py::crowd_murmur_loop,READY_FORGED_E2
+crowd_unrest_loop.wav,ambience,28.0,-13.0,riot / unrest (wordless),48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e2.py::crowd_unrest_loop,READY_FORGED_E2
+fire_crackle_loop.wav,ambience,28.0,-2.7,burning sacks / Istanbul fire 1633,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e2.py::fire_crackle_loop,READY_FORGED_E2
+coins_clink_01.wav,foley,1.8,-5.3,coins on counter (taxed coffeehouses),48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e2.py::coins_clink_01,READY_FORGED_E2
+harbour_gulls_loop.wav,ambience,30.0,-4.5,Mocha / Tahtakale harbour,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e2.py::harbour_gulls_loop,READY_FORGED_E2
+crier_distant_01.wav,foley,4.2,-3.0,wordless distant crier (ban announced),48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e2.py::crier_distant_01,READY_FORGED_E2
+seal_press_01.wav,stamp,1.0,-3.0,wax seal pressed on mahdar / letter,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e2.py::seal_press_01,READY_FORGED_E2

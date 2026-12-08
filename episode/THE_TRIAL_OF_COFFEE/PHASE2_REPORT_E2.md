@@ -48,3 +48,35 @@
 2. Forge the 12 TO_FORGE SFX, then score_forge by city.
 3. Build the `E2Final` composition in Remotion from `scene_map.json`, then a silent rough cut at scale 0.5 + `pacing_qc --scene-map`.
 4. Then review gate (rough cut) before the final mix.
+
+
+---
+## Update v1.1 — 2026-12-08 (Phase 2 closed → Phase 3)
+**Status:** all 20 plan AI images READY (batch 2: R04 R05 R10 R12 R13 R14 R17 R19 R20; R25 glass lantern fixed via edit). Only CLEARED assets go on screen.
+
+### Archive substitutions (scene_plan v1.1)
+| Planned | Problem | Replacement |
+|---|---|---|
+| A03 Ottoman coffeehouse miniature | full-res/source not obtainable (vendor copies only) | A02 Melling (PD) as torn-paper insert |
+| A04 BM London coffee-house interior | licence NOT VERIFIED | **A16** *The Coffeehous Mob*, Ned Ward 1710 frontispiece (Commons, PD) |
+| A09 Cairo view | vendor/raremaps copies only | R15 (AI) |
+| A10 Istanbul view (Braun–Hogenberg) | raremaps copy only | R17 (AI) |
+| A11 Mocha | no PD full-res | R05 (AI) |
+| A12 Galland 1699 title page | exhibit thumbnail only | B15 rebuilt title page (PD text) |
+| A13 al-Jaziri MS | Chester Beatty thumbnails 500 px | B16 rebuilt folio (PD text) |
+| A14 1675 proclamation scan | none PD found | B09 rebuilt proclamation text on laid paper |
+| A06/A08 portraits (Ebussuud, Murad IV) | Ebussuud: no portrait exists online (grave only); Murad IV Commons file = modern painting, unclear provenance → **rejected** | B17 name-plate (typeset) |
+| A15 Ottoman map | — | dropped; B01 drawn map |
+| — | — | **A07** Qansuh al-Ghuri, Cristofano dell'Altissimo (Uffizi, Giovio series, PD-Art; artistic portrait, not a life likeness — noted in assets CSV) |
+
+**Rejected vendor copies (never used):** abebooks, meisterdrucke, lafayette, luc.edu exhibit, Getty, raremaps, amazon, ebay, alchetron.
+
+### Asset QC (re-run v1.1)
+- A01, A07: WARN soft upscale ≤1.3× — acceptable (paper insert / slow KB).
+- A02 (960 px), A16 (689 px): FAIL **for full-frame only**. E2Final shows both exclusively as `TornPaperInsert` (≤ 45 % of frame width), where their native resolution suffices. Not a blocker.
+
+### SFX
+12 E2 sounds forged by `scripts/sfx_forge_e2.py` (cup_set_wood ×2, coffee_pour, lamp_snuff, pottery_smash, coins_clink, seal_press, crier_distant, crowd ×2, fire_crackle, harbour_gulls) → `sfx_pack_E2.csv` status READY_FORGED_E2. Loops pass through a limiter (`amb_finish`); spectrogram v2 approved.
+
+### Composition
+`src/compositions/E2Final.tsx` — scene-map driven (197 shots), registered in Root.tsx as `E2Final` (22,350 frames, 1920×1080, 30 fps). No on-screen tags/labels/HUD; text always on laid paper; ring stains on L38/L45/L67/L80; RingIris never on frame 0; end screen = «رِواق» mark + music only.

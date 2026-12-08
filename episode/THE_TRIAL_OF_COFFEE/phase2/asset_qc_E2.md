@@ -1,22 +1,22 @@
-# Asset QC — 50 assets, 2 with issues
+# Asset QC — 54 assets, 4 with issues
 
 | id | file | size | issues |
 |---|---|---|---|
 | A01 | public/projects/THE_TRIAL_OF_COFFEE/archive/A01_Coffea_arabica_Koehler_1887.jpg | 1572×2168 | WARN soft upscale 1.29× at zoom 1.06 (ok for AI/paintings, not for text/maps) |
 | A02 | public/projects/THE_TRIAL_OF_COFFEE/archive/A02_Melling_Ottoman_Coffeehouse_960px.jpg | 960×610 | FAIL low-res for zoom 1.06: 960 px effective, need ≈2035 |
-| A03 | - | - | PENDING (CANDIDATE) |
-| A04 | - | - | PENDING (CANDIDATE) |
+| A03 | - | - | PENDING (NOT_USED) |
+| A04 | - | - | PENDING (NOT_USED) |
 | A05 | public/projects/THE_TRIAL_OF_COFFEE/archive/A05_Charles_II_JM_Wright.jpg | 2400×3060 | OK |
-| A06 | - | - | PENDING (CANDIDATE) |
-| A07 | - | - | PENDING (CANDIDATE) |
-| A08 | - | - | PENDING (CANDIDATE) |
-| A09 | - | - | PENDING (CANDIDATE) |
-| A10 | - | - | PENDING (CANDIDATE) |
-| A11 | - | - | PENDING (CANDIDATE) |
-| A12 | - | - | PENDING (CANDIDATE) |
-| A13 | - | - | PENDING (CANDIDATE) |
-| A14 | - | - | PENDING (CANDIDATE) |
-| A15 | - | - | PENDING (CANDIDATE) |
+| A06 | - | - | PENDING (NOT_USED) |
+| A07 | public/projects/THE_TRIAL_OF_COFFEE/archive/A07_Qansuh_al_Ghuri_Altissimo.jpg | 1724×2249 | WARN soft upscale 1.18× at zoom 1.06 (ok for AI/paintings, not for text/maps) |
+| A08 | - | - | PENDING (NOT_USED) |
+| A09 | - | - | PENDING (NOT_USED) |
+| A10 | - | - | PENDING (NOT_USED) |
+| A11 | - | - | PENDING (NOT_USED) |
+| A12 | - | - | PENDING (NOT_USED) |
+| A13 | - | - | PENDING (NOT_USED) |
+| A14 | - | - | PENDING (NOT_USED) |
+| A15 | - | - | PENDING (NOT_USED) |
 | R01 | public/projects/THE_TRIAL_OF_COFFEE/ai/R01_mecca_night_circle_1511.jpg | 2560×1429 | OK |
 | R02 | public/projects/THE_TRIAL_OF_COFFEE/ai/R02_muhtasib_alley_lamps_out.jpg | 2560×1429 | OK |
 | R03 | public/projects/THE_TRIAL_OF_COFFEE/ai/R03_yemen_sufi_night_dhikr.jpg | 2560×1429 | OK |
@@ -52,3 +52,7 @@
 | B12 | Remotion component | - | OK (built) |
 | B13 | Remotion component | - | OK (built) |
 | B14 | Remotion component | - | OK (built) |
+| A16 | public/projects/THE_TRIAL_OF_COFFEE/archive/A16_Coffeehous_Mob_1710.jpg | 689×1082 | FAIL low-res for zoom 1.06: 689 px effective, need ≈2035 |
+| B15 | Remotion component | - | OK (built) |
+| B16 | Remotion component | - | OK (built) |
+| B17 | Remotion component | - | OK (built) |

@@ -336,7 +336,7 @@ const KT: React.FC<{ s: Shot }> = ({ s }) => {
   const words = text.split(/\s+/);
   const big = text.length < 8 ? 190 : text.length < 16 ? 140 : text.length < 30 ? 100 : 72;
   const ls = prog(frame, fps, 0.7, 1.05);
-  const red = has(s, "in red", "red-brown", " red") || /؟$/.test(text) === false && has(s, "red");
+  const red = !has(s, "red question mark") && (has(s, "in red", "red-brown", " red") || has(s, "red"));
   const gold = has(s, "gold");
   const ink = paper ? color("ink_deep") : color("parchment");
   const col = isNum ? (paper ? color("ink_deep") : color("gold_light")) : red && !gold ? color("seal_red") : gold ? (paper ? color("gold") : color("gold_light")) : ink;
@@ -372,12 +372,20 @@ const EndMark: React.FC<{ s: Shot }> = ({ s }) => {
   const { color, headlineFont, bodyFont } = useTheme();
   const on = clean(s.on_screen);
   const isTag = on.length > 8;
-  const a = prog(frame, fps, 0.2, 1.0, DOC_EASE);
-  const out = interpolate(frame / fps, [s.dur - 1.6, s.dur - 0.1], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const idx = s.i ?? 0;
+  const cont = assetList(SHOTS[Math.max(0, idx - 1)] ?? s).includes("B10") && idx > 0; // second end shot continues
+  const last = idx >= SHOTS.length - 1;
+  const a = cont ? 1 : prog(frame, fps, 0.2, 1.0, DOC_EASE);
+  const out = last ? interpolate(frame / fps, [s.dur - 1.4, s.dur - 0.1], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1;
+  // continuous slow drift across both end shots (no frozen frames): scale + light sweep
+  const tAll = (cont ? (SHOTS[idx - 1]?.dur ?? 0) : 0) + frame / fps;
+  const drift = 1 + 0.006 * tAll;
+  const sweep = -40 + tAll * 18;
   return (
     <PaperGround s={s} push={0.02}>
-      <AbsoluteFill style={{ opacity: out }}>
-        <CoffeeRing cx={960} cy={500} r={250} at={0.1} opacity={0.5} seed="endring" />
+      <AbsoluteFill style={{ opacity: out, transform: `scale(${drift})` }}>
+        <AbsoluteFill style={{ background: `linear-gradient(105deg, transparent ${sweep}%, rgba(194,164,105,0.16) ${sweep + 8}%, transparent ${sweep + 16}%)` }} />
+        <CoffeeRing cx={960} cy={500} r={250} at={cont ? -5 : 0.1} opacity={0.5} seed="endring" />
         <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 22, direction: "rtl" }}>
           <div style={{ fontFamily: headlineFont, fontWeight: 700, fontSize: 180, color: color("ink_deep"), opacity: a, letterSpacing: 4 }}>رِواق</div>
           <div style={{ width: 380 * a, height: 2, background: color("gold") }} />
@@ -482,6 +490,10 @@ const Board: React.FC<{ s: Shot }> = ({ s }) => {
     else if (has(s, "between the two slips")) slips = [clean(SHOTS[Math.max(0, (s.i ?? 0) - 2)]?.on_screen ?? ""), prevOn].filter(Boolean);
     else if (on && on !== "؟") slips = [on];
   }
+  const vq = quoteOf(s.visual);
+  const handQ = !on && !imgs.length && !slips.length && vq && has(s, "Red note", "Ruqaa", "handwritten") ? vq : "";
+  if (!on && !imgs.length && !slips.length && vq && !handQ && !has(s, "thread")) slips = [vq];
+  const petitions = has(s, "petitions");
   if (!imgs.length && !slips.length && has(s, "thread", "courtroom")) imgs.push("R09", "R16", "A02", "A16");
   const thread = has(s, "thread", "links both");
   const legend = has(s, "goat", "figure becomes");
@@ -506,6 +518,24 @@ const Board: React.FC<{ s: Shot }> = ({ s }) => {
         })
       ) : null}
       {legend && <LegendCutout s={s} />}
+      {handQ && (
+        <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", direction: "rtl" }}>
+          <div style={{ fontFamily: handFont, fontSize: 150, color: color("seal_red"), transform: `rotate(-4deg) scale(${0.96 + 0.04 * prog(frame, fps, 0, s.dur)})`, clipPath: `inset(0 0 0 ${100 - 100 * prog(frame, fps, 0.2, 1.4, DRAW_EASE)}%)` }}>{handQ}</div>
+          <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
+            <path d="M 1380 640 Q 960 690 540 650" fill="none" stroke={color("seal_red")} strokeWidth={6} strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - prog(frame, fps, 1.3, 2.1, DRAW_EASE)} />
+          </svg>
+        </AbsoluteFill>
+      )}
+      {petitions && [0, 1, 2, 3, 4, 5].map((k) => {
+        const t = prog(frame, fps, 0.1 + k * 0.38, 0.45 + k * 0.38, DOC_EASE);
+        const rot = [-6, 4, -2, 7, -4, 2][k];
+        return (
+          <div key={"pt" + k} style={{ position: "absolute", left: 660 + [0, 40, -30, 25, -15, 10][k], top: 250 + [0, -10, 15, -5, 10, 0][k], width: 600, height: 620, background: "linear-gradient(178deg,#faf3e3,#eadbbd)", boxShadow: "0 10px 22px rgba(0,0,0,.35)", transform: `rotate(${rot}deg) translateY(${(1 - t) * -700}px)`, opacity: t, backgroundImage: "repeating-linear-gradient(0deg, transparent 0 38px, rgba(140,106,67,.22) 38px 40px)" }}>
+            <div style={{ position: "absolute", right: 60, top: 60, width: 220, height: 6, background: "rgba(28,27,25,.35)" }} />
+            <div style={{ position: "absolute", left: 70, bottom: 70, width: 70, height: 70, borderRadius: 35, background: "#7a2a22", opacity: 0.8 }} />
+          </div>
+        );
+      })}
       {slips.map((t, k) => {
         const a = prog(frame, fps, 0.15 + k * 0.4, 0.5 + k * 0.4, DOC_EASE);
         const x = slips.length === 1 ? 960 : k === 0 ? 1300 : 620;
