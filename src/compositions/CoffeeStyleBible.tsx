@@ -182,7 +182,7 @@ const SceneC: React.FC = () => {
           { year: 1535, label: "القاهرة · الأزهر", t: 2.1 },
           { year: 1554, label: "إسطنبول · أول مقهى", t: 2.7 },
           { year: 1633, label: "مراد الرابع · الإغلاق", t: 3.3 },
-          { year: 1675, label: "لندن · المنع 11 يومًا", t: 3.9 },
+          { year: 1675, label: "لندن · منعٌ لم يصمد", t: 3.9 },
         ]}
       />
       <SourceTag dark text="أرشيف: Chester Beatty T 439.9 · British Museum (نسخ مرجعية لـ Phase 0) · S07–S12" />
