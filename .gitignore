@@ -27,3 +27,6 @@ public/projects/*/phase0_ref/
 public/projects/*/audio/*.wav
 _stills.mjs
 _thumbs.mjs
+
+# E2 VO master review copy (rebuild with episode/THE_TRIAL_OF_COFFEE/phase1/build_vo.py; backup on Dropbox)
+public/projects/*/vo/*_MASTER.mp3
