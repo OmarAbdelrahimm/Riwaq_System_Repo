@@ -5,7 +5,7 @@
 > The v1 cut is archived in `ARCHIVE_v1_SUPERSEDED/`. Use the credits line below, not the v1 line.
 
 **Date:** 2026-12-08 · **Owner request:** «عيد انتاج الحلقة E2 وزود اصول لو محتاج» · **Status:** READY_FOR_REVIEW (never published by us)
-**v1 stays untouched** (Dropbox `FINAL/`, composition `E2Final`). v2 = composition **`E2FinalV2`** (same component, `v2: true`).
+v1 is kept for reference (Dropbox `ARCHIVE_v1_SUPERSEDED/`, composition `E2Final`). v2 = composition **`E2FinalV2`** (same component, `v2: true`).
 
 ## What did not change (approved)
 - Script, VO (voice-03, 7 stems → `E2_VO_MASTER`), shot timing (scene_map.json, 197 shots, 745.0 s).
