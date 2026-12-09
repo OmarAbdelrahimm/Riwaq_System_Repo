@@ -13,7 +13,7 @@ https://www.dropbox.com/scl/fo/mso8gr26pjv89c5y20czg/AM3JJttwYFPP5HWIfy2QlGg?rlk
 | `E2_FINAL_720p.mp4` | 12:25 · 1280×720 · H.264 760 kb/s · AAC 128k · 83 MB (single file, review/phone) |
 | `1080p_parts/E2_FINAL_1080p_part00…08.mp4` | 1920×1080 · H.264 CRF 18 (~6.6 Mb/s) · AAC 320k 48 kHz · 9 parts ≤ 95 MB, cut on keyframes (stream-copy; join losslessly with `ffmpeg -f concat -c copy`) |
 | `E2_subtitles_ar.srt` | 199 cards, Arabic |
-| `../E2_FINAL_MIX_AUDIO_PREVIEW.mp3` | full mix, 192k |
+| ~~`../E2_FINAL_MIX_AUDIO_PREVIEW.mp3`~~ | full mix, 192k. Deleted 2026-12-09 in the Dropbox cleanup; it can be rebuilt from `mix_master_48k.wav` |
 Master (local, not in Git): `/tmp/e2/final/E2_FINAL_1080p.mp4` (745.0 s, 646 MB) + stems `/tmp/e2/mix_final/stem_{vo,music,sfx,amb}.wav`.
 
 ## QC (`PACING_QC_FINAL_E2.md`)

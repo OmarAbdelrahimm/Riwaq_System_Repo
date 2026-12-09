@@ -1,7 +1,7 @@
 # E2 «محاكمة القهوة: مكة 1511» — Rough-cut v2 (REVIEW GATE)
 
 **Status:** READY_FOR_REVIEW — STOP for the owner's verdict before the final 1080p render + music.
-**File:** Dropbox `/Riwaq/E2_THE_TRIAL_OF_COFFEE/E2_ROUGHCUT_v2_540p_REVIEW.mp4` (12:25, 960×540, 83 MB)
+**File:** Dropbox `/Riwaq/E2_THE_TRIAL_OF_COFFEE/E2_ROUGHCUT_v2_540p_REVIEW.mp4` (12:25, 960×540, 83 MB). **Deleted 2026-12-09** (Dropbox cleanup; superseded by the v2 final). Recoverable from Dropbox trash for 30 days; the link below is dead.
 https://www.dropbox.com/scl/fi/6wiar65k6nttavny4xr0g/E2_ROUGHCUT_v2_540p_REVIEW.mp4?rlkey=mo8aosdr179ex3szv7jres8np&dl=0
 
 ## What is in it
