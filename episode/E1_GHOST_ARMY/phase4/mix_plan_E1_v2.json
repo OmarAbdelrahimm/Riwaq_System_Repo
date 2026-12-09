@@ -1,0 +1,652 @@
+{
+ "vo": "/tmp/p3/E1_VO_MASTER.wav",
+ "out_dir": "/tmp/p4/mix2",
+ "bed_lufs": -27,
+ "duck_db": 9,
+ "gap_min_s": 0.8,
+ "tail_s": 4.0,
+ "vo_lufs": -16.0,
+ "music": [
+  {
+   "file": "/tmp/p4/score/score_s01_hook_mystery.wav",
+   "start": 0.0,
+   "end": 43.7,
+   "src_offset": 0.0,
+   "fade_in": 0.05,
+   "fade_out": 1.6,
+   "trim_db": 0,
+   "label": "s01_hook_mystery"
+  },
+  {
+   "file": "/tmp/p4/score/score_s02_build_to_title.wav",
+   "start": 42.5,
+   "end": 80.8,
+   "src_offset": 0.0,
+   "fade_in": 1.2,
+   "fade_out": 1.6,
+   "trim_db": 0,
+   "label": "s02_build_to_title"
+  },
+  {
+   "file": "/tmp/p4/score/score_s03_curious_pluck.wav",
+   "start": 79.6,
+   "end": 110.8,
+   "src_offset": 0.0,
+   "fade_in": 1.2,
+   "fade_out": 1.6,
+   "trim_db": 0,
+   "label": "s03_curious_pluck"
+  },
+  {
+   "file": "/tmp/p4/score/score_s04_wonder.wav",
+   "start": 109.6,
+   "end": 169.0,
+   "src_offset": 0.0,
+   "fade_in": 1.2,
+   "fade_out": 1.6,
+   "trim_db": -3.0,
+   "label": "s04_wonder"
+  },
+  {
+   "file": "google_drive/12 Mornings - Audionautix.mp3",
+   "start": 167.8,
+   "end": 218.1,
+   "src_offset": 0.0,
+   "fade_in": 1.5,
+   "fade_out": 1.6,
+   "trim_db": -1,
+   "label": "dawn_12mornings"
+  },
+  {
+   "file": "google_drive/A Hand In The Dark - Underbelly & Ty Mayer.mp3",
+   "start": 216.9,
+   "end": 281.2,
+   "src_offset": 0.0,
+   "fade_in": 1.5,
+   "fade_out": 1.6,
+   "trim_db": 0,
+   "label": "analyst_handinthedark"
+  },
+  {
+   "file": "/tmp/p4/score/score_s07_night.wav",
+   "start": 280.0,
+   "end": 368.59999999999997,
+   "src_offset": 0.0,
+   "fade_in": 1.2,
+   "fade_out": 1.6,
+   "trim_db": 0,
+   "label": "s07_night"
+  },
+  {
+   "file": "/tmp/p4/score/score_s08_signal_pulse.wav",
+   "start": 367.4,
+   "end": 450.9,
+   "src_offset": 0.0,
+   "fade_in": 1.2,
+   "fade_out": 1.6,
+   "trim_db": 0,
+   "label": "s08_signal_pulse"
+  },
+  {
+   "file": "/tmp/p4/score/score_s09_analyst_build.wav",
+   "start": 449.7,
+   "end": 483.8,
+   "src_offset": 0.0,
+   "fade_in": 1.2,
+   "fade_out": 1.6,
+   "trim_db": 0,
+   "label": "s09_analyst_build"
+  },
+  {
+   "file": "/tmp/p4/score/score_s10_military.wav",
+   "start": 482.8,
+   "end": 528.4000000000001,
+   "src_offset": 0.0,
+   "fade_in": 1.2,
+   "fade_out": 1.6,
+   "trim_db": -1.0,
+   "label": "s10_military"
+  },
+  {
+   "file": "/tmp/p4/score/score_s11_riser.wav",
+   "start": 527.2,
+   "end": 535.2,
+   "src_offset": 0.0,
+   "fade_in": 1.2,
+   "fade_out": 0.12,
+   "trim_db": 0,
+   "label": "s11_riser"
+  },
+  {
+   "file": "/tmp/p4/score/score_s12_memorial.wav",
+   "start": 537.2,
+   "end": 559.0,
+   "src_offset": 0.0,
+   "fade_in": 1.2,
+   "fade_out": 1.6,
+   "trim_db": -3.0,
+   "label": "s12_memorial"
+  },
+  {
+   "file": "/tmp/p4/score/score_s13_riser.wav",
+   "start": 557.8,
+   "end": 567.5,
+   "src_offset": 0.0,
+   "fade_in": 1.2,
+   "fade_out": 1.6,
+   "trim_db": 0,
+   "label": "s13_riser"
+  },
+  {
+   "file": "/tmp/p4/score/score_s14_climax_build.wav",
+   "start": 566.3,
+   "end": 641.6,
+   "src_offset": 0.0,
+   "fade_in": 1.2,
+   "fade_out": 1.6,
+   "trim_db": -1.0,
+   "label": "s14_climax_build"
+  },
+  {
+   "file": "/tmp/p4/score/score_s15_climax.wav",
+   "start": 640.4,
+   "end": 685.6,
+   "src_offset": 0.0,
+   "fade_in": 1.2,
+   "fade_out": 0.12,
+   "trim_db": -1.0,
+   "label": "s15_climax"
+  },
+  {
+   "file": "/tmp/p4/score/score_s16_suspense.wav",
+   "start": 687.0,
+   "end": 718.7,
+   "src_offset": 0.0,
+   "fade_in": 1.2,
+   "fade_out": 1.6,
+   "trim_db": 0,
+   "label": "s16_suspense"
+  },
+  {
+   "file": "/tmp/p4/score/score_s17_payoff.wav",
+   "start": 717.5,
+   "end": 761.5,
+   "src_offset": 0.0,
+   "fade_in": 1.2,
+   "fade_out": 1.6,
+   "trim_db": -3.0,
+   "label": "s17_payoff"
+  },
+  {
+   "file": "/tmp/p4/score/score_s18_suspense.wav",
+   "start": 760.3,
+   "end": 772.8000000000001,
+   "src_offset": 0.0,
+   "fade_in": 1.2,
+   "fade_out": 1.6,
+   "trim_db": 0,
+   "label": "s18_suspense"
+  },
+  {
+   "file": "/tmp/p4/score/score_s19_reflective.wav",
+   "start": 771.6,
+   "end": 834.9000000000001,
+   "src_offset": 0.0,
+   "fade_in": 1.2,
+   "fade_out": 1.6,
+   "trim_db": -3.0,
+   "label": "s19_reflective"
+  },
+  {
+   "file": "/tmp/p4/score/score_s20_suspense.wav",
+   "start": 833.7,
+   "end": 851.1,
+   "src_offset": 0.0,
+   "fade_in": 1.2,
+   "fade_out": 1.6,
+   "trim_db": 0,
+   "label": "s20_suspense"
+  },
+  {
+   "file": "/tmp/p4/score/score_s21_outro_theme.wav",
+   "start": 849.9,
+   "end": 876.6,
+   "src_offset": 0.0,
+   "fade_in": 1.2,
+   "fade_out": 0.12,
+   "trim_db": -3.0,
+   "label": "s21_outro_theme"
+  }
+ ],
+ "ambience": [
+  {
+   "file": "/tmp/p3/amb_wind_desert_loop_long.wav",
+   "start": 167.78,
+   "end": 183.246,
+   "lufs": -40,
+   "fade": 2.0
+  },
+  {
+   "file": "/tmp/p3/amb_night_crickets_loop_long.wav",
+   "start": 284.72700000000003,
+   "end": 367.395,
+   "lufs": -36,
+   "fade": 1.5
+  },
+  {
+   "file": "/tmp/p3/amb_projector_loop_long.wav",
+   "start": 771.61,
+   "end": 788.655,
+   "lufs": -40,
+   "fade": 1.5
+  }
+ ],
+ "sfx": [
+  {
+   "file": "/tmp/sfx/quill_scratch_02.wav",
+   "at": 4.12,
+   "kind": "quill",
+   "peak_db": -19,
+   "label": "E1-002"
+  },
+  {
+   "file": "/tmp/sfx/stamp_hit_01.wav",
+   "at": 14.388,
+   "kind": "stamp",
+   "peak_db": -12,
+   "label": "E1-005"
+  },
+  {
+   "file": "/tmp/sfx/impact_soft_bright.wav",
+   "at": 18.595,
+   "kind": "impact",
+   "peak_db": -10,
+   "label": "E1-006"
+  },
+  {
+   "file": "/tmp/sfx/whoosh_air_03.wav",
+   "at": 26.673,
+   "kind": "whoosh",
+   "peak_db": -15,
+   "label": "E1-009"
+  },
+  {
+   "file": "/tmp/sfx/paper_rustle_short.wav",
+   "at": 30.618,
+   "kind": "paper",
+   "peak_db": -17,
+   "label": "E1-010"
+  },
+  {
+   "file": "/tmp/sfx/typewriter_short.wav",
+   "at": 42.511,
+   "kind": "typewriter",
+   "peak_db": -17,
+   "label": "E1-013"
+  },
+  {
+   "file": "/tmp/sfx/paper_rustle_long.wav",
+   "at": 50.209,
+   "kind": "paper",
+   "peak_db": -17,
+   "label": "E1-015"
+  },
+  {
+   "file": "/tmp/sfx/stamp_hit_02.wav",
+   "at": 54.057,
+   "kind": "stamp",
+   "peak_db": -12,
+   "label": "E1-016"
+  },
+  {
+   "file": "/tmp/sfx/whoosh_deep_01.wav",
+   "at": 57.906,
+   "kind": "whoosh",
+   "peak_db": -15,
+   "label": "E1-017"
+  },
+  {
+   "file": "/tmp/sfx/typewriter_short.wav",
+   "at": 64.517,
+   "kind": "typewriter",
+   "peak_db": -17,
+   "label": "E1-019"
+  },
+  {
+   "file": "/tmp/sfx/reverse_swell_1s.wav",
+   "at": 75.68,
+   "kind": "reverse",
+   "peak_db": -16,
+   "label": "E1-022"
+  },
+  {
+   "file": "/tmp/sfx/page_flip_01.wav",
+   "at": 79.609,
+   "kind": "page",
+   "peak_db": -16,
+   "label": "E1-023"
+  },
+  {
+   "file": "/tmp/sfx/stamp_hit_03.wav",
+   "at": 95.601,
+   "kind": "stamp",
+   "peak_db": -12,
+   "label": "E1-027"
+  },
+  {
+   "file": "/tmp/sfx/paper_rustle_short.wav",
+   "at": 97.817,
+   "kind": "paper",
+   "peak_db": -17,
+   "label": "E1-028"
+  },
+  {
+   "file": "/tmp/sfx/page_flip_02.wav",
+   "at": 115.875,
+   "kind": "page",
+   "peak_db": -16,
+   "label": "E1-033"
+  },
+  {
+   "file": "/tmp/sfx/paper_rustle_short.wav",
+   "at": 144.821,
+   "kind": "paper",
+   "peak_db": -17,
+   "label": "E1-040"
+  },
+  {
+   "file": "/tmp/sfx/whoosh_air_01.wav",
+   "at": 148.496,
+   "kind": "whoosh",
+   "peak_db": -15,
+   "label": "E1-041"
+  },
+  {
+   "file": "/tmp/sfx/whoosh_air_02.wav",
+   "at": 165.011,
+   "kind": "whoosh",
+   "peak_db": -15,
+   "label": "E1-045"
+  },
+  {
+   "file": "/tmp/sfx/riser_1s.wav",
+   "at": 189.406,
+   "kind": "riser",
+   "peak_db": -17,
+   "label": "E1-051"
+  },
+  {
+   "file": "/tmp/sfx/impact_soft_low.wav",
+   "at": 190.406,
+   "kind": "impact",
+   "peak_db": -10,
+   "label": "E1-052"
+  },
+  {
+   "file": "/tmp/sfx/paper_rustle_short.wav",
+   "at": 202.637,
+   "kind": "paper",
+   "peak_db": -17,
+   "label": "E1-055"
+  },
+  {
+   "file": "/tmp/sfx/typewriter_short.wav",
+   "at": 214.368,
+   "kind": "typewriter",
+   "peak_db": -17,
+   "label": "E1-058"
+  },
+  {
+   "file": "/tmp/sfx/quill_scratch_01.wav",
+   "at": 234.659,
+   "kind": "quill",
+   "peak_db": -19,
+   "label": "E1-063"
+  },
+  {
+   "file": "/tmp/sfx/stamp_hit_01.wav",
+   "at": 245.71,
+   "kind": "stamp",
+   "peak_db": -12,
+   "label": "E1-066"
+  },
+  {
+   "file": "/tmp/sfx/whoosh_deep_02.wav",
+   "at": 265.346,
+   "kind": "whoosh",
+   "peak_db": -15,
+   "label": "E1-072"
+  },
+  {
+   "file": "/tmp/sfx/typewriter_short.wav",
+   "at": 301.339,
+   "kind": "typewriter",
+   "peak_db": -17,
+   "label": "E1-081"
+  },
+  {
+   "file": "/tmp/sfx/whoosh_air_03.wav",
+   "at": 330.045,
+   "kind": "whoosh",
+   "peak_db": -15,
+   "label": "E1-089"
+  },
+  {
+   "file": "/tmp/sfx/riser_2s.wav",
+   "at": 361.131,
+   "kind": "riser",
+   "peak_db": -17,
+   "label": "E1-096"
+  },
+  {
+   "file": "/tmp/sfx/impact_soft_bright.wav",
+   "at": 363.131,
+   "kind": "impact",
+   "peak_db": -10,
+   "label": "E1-097"
+  },
+  {
+   "file": "/tmp/sfx/typewriter_long.wav",
+   "at": 379.718,
+   "kind": "typewriter",
+   "peak_db": -17,
+   "label": "E1-101"
+  },
+  {
+   "file": "/tmp/sfx/typewriter_short.wav",
+   "at": 409.714,
+   "kind": "typewriter",
+   "peak_db": -17,
+   "label": "E1-109"
+  },
+  {
+   "file": "/tmp/sfx/stamp_hit_01.wav",
+   "at": 453.515,
+   "kind": "stamp",
+   "peak_db": -12,
+   "label": "E1-120"
+  },
+  {
+   "file": "/tmp/sfx/stamp_hit_02.wav",
+   "at": 456.591,
+   "kind": "stamp",
+   "peak_db": -12,
+   "label": "E1-121"
+  },
+  {
+   "file": "/tmp/sfx/typewriter_line_bell.wav",
+   "at": 461.059,
+   "kind": "typewriter",
+   "peak_db": -17,
+   "label": "E1-122"
+  },
+  {
+   "file": "/tmp/sfx/paper_tear_01.wav",
+   "at": 475.959,
+   "kind": "paper",
+   "peak_db": -17,
+   "label": "E1-126"
+  },
+  {
+   "file": "/tmp/sfx/page_flip_01.wav",
+   "at": 482.786,
+   "kind": "page",
+   "peak_db": -16,
+   "label": "E1-128"
+  },
+  {
+   "file": "/tmp/sfx/typewriter_short.wav",
+   "at": 495.934,
+   "kind": "typewriter",
+   "peak_db": -17,
+   "label": "E1-131"
+  },
+  {
+   "file": "/tmp/sfx/whoosh_deep_01.wav",
+   "at": 513.542,
+   "kind": "whoosh",
+   "peak_db": -15,
+   "label": "E1-135"
+  },
+  {
+   "file": "/tmp/sfx/impact_distant_boom.wav",
+   "at": 535.731,
+   "kind": "impact",
+   "peak_db": -10,
+   "label": "E1-140"
+  },
+  {
+   "file": "/tmp/sfx/typewriter_short.wav",
+   "at": 546.465,
+   "kind": "typewriter",
+   "peak_db": -17,
+   "label": "E1-144"
+  },
+  {
+   "file": "/tmp/sfx/page_flip_02.wav",
+   "at": 557.812,
+   "kind": "page",
+   "peak_db": -16,
+   "label": "E1-148"
+  },
+  {
+   "file": "/tmp/sfx/riser_3s.wav",
+   "at": 563.323,
+   "kind": "riser",
+   "peak_db": -17,
+   "label": "E1-149"
+  },
+  {
+   "file": "/tmp/sfx/stamp_hit_02.wav",
+   "at": 592.81,
+   "kind": "stamp",
+   "peak_db": -12,
+   "label": "E1-158"
+  },
+  {
+   "file": "/tmp/sfx/whoosh_air_01.wav",
+   "at": 613.506,
+   "kind": "whoosh",
+   "peak_db": -15,
+   "label": "E1-163"
+  },
+  {
+   "file": "/tmp/sfx/riser_2s.wav",
+   "at": 641.543,
+   "kind": "riser",
+   "peak_db": -17,
+   "label": "E1-170"
+  },
+  {
+   "file": "/tmp/sfx/heartbeat_62bpm.wav",
+   "at": 676.114,
+   "kind": "heartbeat",
+   "peak_db": -14,
+   "label": "E1-179"
+  },
+  {
+   "file": "/tmp/sfx/impact_soft_low.wav",
+   "at": 686.702,
+   "kind": "impact",
+   "peak_db": -10,
+   "label": "E1-182"
+  },
+  {
+   "file": "/tmp/sfx/stamp_hit_01.wav",
+   "at": 707.811,
+   "kind": "stamp",
+   "peak_db": -12,
+   "label": "E1-187"
+  },
+  {
+   "file": "/tmp/sfx/paper_rustle_long.wav",
+   "at": 717.468,
+   "kind": "paper",
+   "peak_db": -17,
+   "label": "E1-190"
+  },
+  {
+   "file": "/tmp/sfx/quill_scratch_01.wav",
+   "at": 726.307,
+   "kind": "quill",
+   "peak_db": -19,
+   "label": "E1-192"
+  },
+  {
+   "file": "/tmp/sfx/typewriter_short.wav",
+   "at": 738.945,
+   "kind": "typewriter",
+   "peak_db": -17,
+   "label": "E1-195"
+  },
+  {
+   "file": "/tmp/sfx/stamp_hit_03.wav",
+   "at": 753.491,
+   "kind": "stamp",
+   "peak_db": -12,
+   "label": "E1-199"
+  },
+  {
+   "file": "/tmp/sfx/page_flip_01.wav",
+   "at": 771.61,
+   "kind": "page",
+   "peak_db": -16,
+   "label": "E1-204"
+  },
+  {
+   "file": "/tmp/sfx/page_flip_02.wav",
+   "at": 776.771,
+   "kind": "page",
+   "peak_db": -16,
+   "label": "E1-206"
+  },
+  {
+   "file": "/tmp/sfx/stamp_hit_02.wav",
+   "at": 784.694,
+   "kind": "stamp",
+   "peak_db": -12,
+   "label": "E1-208"
+  },
+  {
+   "file": "/tmp/sfx/typewriter_short.wav",
+   "at": 792.318,
+   "kind": "typewriter",
+   "peak_db": -17,
+   "label": "E1-210"
+  }
+ ],
+ "silences": [
+  {
+   "at": 535.731,
+   "dur": 0.5
+  },
+  {
+   "at": 686.702,
+   "dur": 1.0
+  }
+ ],
+ "target_lufs": -14,
+ "true_peak": -1.5,
+ "vo_end": 861.4,
+ "note_2026_12_08": "Owner: no next-episode promise. VO muted after 861.40 s (line 95 cut); sfx E1-228 removed; s21 outro theme carries a music-only end screen."
+}

@@ -16,22 +16,42 @@ export interface Brand {
   theme: {
     colors: Record<string, BrandColor>;
     fonts: {
-      headline: { family: string };
-      body: { family: string };
+      headline: { family: string; weights?: number[] };
+      body: { family: string; weights?: number[] };
+      /** brand 2.0: hand-written notes (Aref Ruqaa, ≤ 4 words) */
+      hand?: { family: string; weights?: number[]; use?: string[] };
+      /** brand 2.0: typewriter dates/Latin digits (IBM Plex Mono) */
+      mono?: { family: string; weights?: number[]; use?: string[] };
       forbidden?: string[];
     };
     type_scale_1080x1920: Record<string, any>;
     logo: Record<string, any>;
     watermark: { asset: string; opacity: number; position: string; size_px: number };
-    look: { paper_texture: any; grain: number; vignette: number; bloom: number };
+    look: {
+      paper_texture: any;
+      grain: number;
+      grain_blend?: string;
+      grain_refresh?: string;
+      vignette: number;
+      bloom: number;
+      archive_layer?: { color: string; blend: string; opacity: [number, number]; dust?: boolean; scratches?: string };
+      palette_lock?: boolean;
+      notes?: string;
+    };
     motion: {
       ease: string;
       text_in_ms: number;
       text_out_ms: number;
       rise_px: number;
-      ken_burns: { from: number; to: number };
+      ken_burns: { from: number; to: number; forensic_max?: number; [k: string]: any };
       cut_rhythm_s: Record<string, number[]>;
       transitions: string[];
+      hold_after_motion_s?: number;
+      max_speaker_zoom?: number;
+      forbidden?: string[];
+      parallax?: Record<string, any>;
+      pacing?: Record<string, any>;
+      transition_rules?: Record<string, any>;
     };
     safe_zones: Record<string, SafeZoneRaw>;
     captions?: any;
@@ -134,6 +154,7 @@ export interface EpisodeMeta {
     languages: string[];
     sync_source: string;
     data: CaptionLine[];
+    burn_in?: boolean;
   } | null;
   edit?: {
     fps: number;
@@ -147,4 +168,20 @@ export interface EpisodeMeta {
   qc_rules?: { must_pass: string[]; tolerance_lu: number };
   status?: string;
   notes?: string | null;
+  /** طبقة الصور (اختيارية) — انظر components/VisualLayer */
+  visuals?: import("../components/VisualLayer").VisualSpec[];
+  /** عناصر رسومية فوق الصور: scene_title / keyword / timeline / map / bars / split / morph / quote / stat / lower_third / source / end */
+  overlays?: Overlay[];
+  /** نطاقات الخيال التاريخي → ConceptFrame + وسم دائم */
+  fiction?: { t_in: number; t_out: number }[];
+  /** brand 2.0: motivated transitions only — see components/Transition + brand.json motion.transition_rules */
+  transitions?: { t: number; type: import("../components/Transition").TransitionType; dur_s?: number }[];
+  progress?: { chapters: { t: number }[] } | null;
+}
+
+export interface Overlay {
+  type: string;
+  t_in: number;
+  t_out: number;
+  [k: string]: any;
 }

@@ -1,0 +1,149 @@
+[
+ {
+  "stem": "00_intro",
+  "offset": 0.0,
+  "end": 75.335,
+  "tempo": 1.0,
+  "cue_dir": "/tmp/e2/cue/00_intro",
+  "lines": [
+   1,
+   10
+  ],
+  "pauses_added": [
+   {
+    "line": 7,
+    "pad_s": 0.492
+   }
+  ],
+  "confidence": {
+   "HIGH": 18,
+   "MED": 2
+  }
+ },
+ {
+  "stem": "01_yemen",
+  "offset": 76.135,
+  "end": 167.389,
+  "tempo": 1.0,
+  "cue_dir": "/tmp/e2/cue/01_yemen",
+  "lines": [
+   11,
+   19
+  ],
+  "pauses_added": [],
+  "confidence": {
+   "HIGH": 17
+  }
+ },
+ {
+  "stem": "02_mecca",
+  "offset": 168.189,
+  "end": 301.218,
+  "tempo": 1.0,
+  "cue_dir": "/tmp/e2/cue/02_mecca",
+  "lines": [
+   20,
+   39
+  ],
+  "pauses_added": [
+   {
+    "line": 36,
+    "pad_s": 0.123
+   }
+  ],
+  "confidence": {
+   "HIGH": 36
+  }
+ },
+ {
+  "stem": "03_cairo",
+  "offset": 302.018,
+  "end": 386.325,
+  "tempo": 1.0,
+  "cue_dir": "/tmp/e2/cue/03_cairo",
+  "lines": [
+   40,
+   51
+  ],
+  "pauses_added": [
+   {
+    "line": 42,
+    "pad_s": 0.496
+   }
+  ],
+  "confidence": {
+   "HIGH": 23,
+   "MED": 2
+  }
+ },
+ {
+  "stem": "04_street",
+  "offset": 387.125,
+  "end": 479.911,
+  "tempo": 1.0,
+  "cue_dir": "/tmp/e2/cue/04_street",
+  "lines": [
+   52,
+   61
+  ],
+  "pauses_added": [],
+  "confidence": {
+   "HIGH": 20
+  }
+ },
+ {
+  "stem": "05_istanbul",
+  "offset": 480.711,
+  "end": 597.82,
+  "tempo": 1.0,
+  "cue_dir": "/tmp/e2/cue/05_istanbul",
+  "lines": [
+   62,
+   72
+  ],
+  "pauses_added": [],
+  "confidence": {
+   "HIGH": 20
+  }
+ },
+ {
+  "stem": "06_london",
+  "offset": 598.62,
+  "end": 663.123,
+  "tempo": 1.0,
+  "cue_dir": "/tmp/e2/cue/06_london",
+  "lines": [
+   73,
+   80
+  ],
+  "pauses_added": [
+   {
+    "line": 79,
+    "pad_s": 0.47
+   }
+  ],
+  "confidence": {
+   "HIGH": 18
+  }
+ },
+ {
+  "stem": "07_verdict",
+  "offset": 663.923,
+  "end": 729.949,
+  "tempo": 1.0,
+  "cue_dir": "/tmp/e2/cue/07_verdict",
+  "lines": [
+   81,
+   89
+  ],
+  "pauses_added": [
+   {
+    "line": 88,
+    "pad_s": 0.414
+   }
+  ],
+  "confidence": {
+   "HIGH": 20
+  }
+ }
+]

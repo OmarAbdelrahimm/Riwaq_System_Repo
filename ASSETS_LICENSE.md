@@ -33,3 +33,12 @@
 ## 6) المستودع
 - **يُرفع على GitHub: الكود والإعدادات فقط.**
 - الأصوات والبراند ومصادر العملاء: تبقى في مجلدك المحلي/الـHDD أو درايف خاص — إلا إن كان المستودع Private.
+
+## 7) إضافات الهوية 2.0 (2026-12-04)
+| الأصل | المسار | الترخيص / المصدر |
+|---|---|---|
+| خط Aref Ruqaa (ملاحظات اليد) | `public/fonts/aref-ruqaa-*.woff2` | SIL Open Font License 1.1 — `public/fonts/licenses/` (من حزمة @fontsource عبر npm) |
+| خط IBM Plex Mono (تواريخ الآلة الكاتبة) | `public/fonts/ibm-plex-mono-*.woff2` | SIL Open Font License 1.1 — `public/fonts/licenses/` |
+| حزمة المؤثرات v2 (35 ملفًا) | تُولَّد بـ`scripts/sfx_forge.py` — الملفات على درايف `SFX_PACK_V2` (WAV مستبعدة من Git) | **عمل أصلي إجرائي** — لا مواد طرف ثالث |
+| مؤثرات مسجّلة خارجية (حشود/خيول/معارك/طقس) | تُرفع إلى درايف `SFX_PACK_V2/recorded/` | CC0 أو تراخيص مجانية تسمح بالاستخدام التجاري فقط — انظر `docs/skills/riwaq-documentary/free_sfx_sources.md`؛ كل ملف يُسجَّل في `assets.csv` |
+| موسيقى Audionautix (Jason Shaw) | حسب ملف الحلقة | CC BY 4.0 — يلزم ذكر: "Music by Audionautix.com" في الوصف |

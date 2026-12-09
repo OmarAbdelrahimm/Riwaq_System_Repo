@@ -12,3 +12,21 @@ node_modules/
 
 __pycache__/
 *.pyc
+
+# أسرار محلية — لا تُرفع أبدًا
+.env
+.env.*
+!.env.example
+google_drive/
+
+# Phase-0 reference grabs (third-party hosted copies; not licensed assets)
+image-search/
+public/projects/*/phase0_ref/
+
+# rendered mixes (large; delivered via Drive)
+public/projects/*/audio/*.wav
+_stills.mjs
+_thumbs.mjs
+
+# E2 VO master review copy (rebuild with episode/THE_TRIAL_OF_COFFEE/phase1/build_vo.py; backup on Dropbox)
+public/projects/*/vo/*_MASTER.mp3

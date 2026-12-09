@@ -1,0 +1,23 @@
+{"sr": 48000, "out_dir": "/tmp/p4/score", "segments": [
+ {"id": "s01", "start": 0.0,   "end": 42.5,  "mood": "hook_mystery",   "bpm": 76,  "intensity": 0.5, "scene": "L1–5 الدبابة المطاطية: لغز + ساعة تدق + الثيم"},
+ {"id": "s02", "start": 42.5,  "end": 79.6,  "mood": "build_to_title", "bpm": 76,  "intensity": 0.8, "accents": [67.8], "scene": "L6–8 الراين/السر/العنوان: تصاعد ثم الثيم كاملًا مع العنوان"},
+ {"id": "s03", "start": 79.6,  "end": 109.6, "mood": "curious_pluck",  "bpm": 84,  "intensity": 0.4, "scene": "L9–10 بداية القصة + أسطورة 20 رجلًا: فضول خفيف"},
+ {"id": "s04", "start": 109.6, "end": 167.8, "mood": "wonder",         "bpm": 72,  "intensity": 0.5, "accents": [133.8], "scene": "L11–17 التنظيم والفنانون: دهشة دافئة"},
+ {"id": "s05", "start": 167.8, "end": 216.9, "mood": "dawn",           "bpm": 66,  "intensity": 0.4, "scene": "L18–22 حقل الفجر ونفخ الدبابة: هدوء الفجر"},
+ {"id": "s06", "start": 216.9, "end": 280.0, "mood": "investigation",  "bpm": 90,  "intensity": 0.6, "accents": [251.6], "scene": "L24–30 المحلل الألماني + طرف البرج المكشوف: تحقيق"},
+ {"id": "s07", "start": 280.0, "end": 367.4, "mood": "night",          "bpm": 62,  "intensity": 0.5, "scene": "L31–40 نقطة الاستماع ليلًا: ترقّب"},
+ {"id": "s08", "start": 367.4, "end": 449.7, "mood": "signal_pulse",   "bpm": 96,  "intensity": 0.55, "accents": [402.6], "scene": "L41–48 الأثير/المورس: نبض إشارات"},
+ {"id": "s09", "start": 449.7, "end": 482.6, "mood": "analyst_build",  "bpm": 96,  "intensity": 0.75, "accents": [473.0], "scene": "L50–52 ثلاثة مصادر تتفق: تصاعد"},
+ {"id": "s10", "start": 482.8, "end": 527.2, "mood": "military",       "bpm": 84,  "intensity": 0.55, "scene": "L54–57 إيليفانت → بوزونفيل: مارش عسكري مكتوم"},
+ {"id": "s11", "start": 527.2, "end": 535.2, "mood": "riser",          "bpm": 84,  "intensity": 0.8, "tail": 0.1, "scene": "L58 المفارقة: تصاعد → صمت 0.5 ث قبل «سيقصفك»"},
+ {"id": "s12", "start": 537.2, "end": 557.8, "mood": "memorial",       "bpm": 60,  "intensity": 0.35, "scene": "L60–62 القصف والتأبين: بيانو منفرد"},
+ {"id": "s13", "start": 557.8, "end": 566.3, "mood": "riser",          "bpm": 90,  "intensity": 0.6, "scene": "L63 أمر جديد: جسر إلى الراين"},
+ {"id": "s14", "start": 566.3, "end": 640.4, "mood": "climax_build",   "bpm": 100, "intensity": 0.7, "accents": [592.8, 613.5], "scene": "L64–70 خطة فيرسن: بناء التوتر"},
+ {"id": "s15", "start": 640.4, "end": 685.6, "mood": "climax",         "bpm": 100, "intensity": 1.0, "tail": 0.1, "scene": "L71–76 كل الحواس معًا → «خطأ واحد» → قطع حاد"},
+ {"id": "s16", "start": 687.0, "end": 717.5, "mood": "suspense",       "bpm": 70,  "intensity": 0.45, "scene": "L77–79 الكشف: مؤشرات غير محسومة"},
+ {"id": "s17", "start": 717.5, "end": 760.3, "mood": "payoff",         "bpm": 72,  "intensity": 0.65, "accents": [750.1], "scene": "L80–83 الخريطة المأسورة + إشادة سيمبسون: الثيم دافئًا"},
+ {"id": "s18", "start": 760.3, "end": 771.6, "mood": "suspense",       "bpm": 70,  "intensity": 0.4, "scene": "L84 سؤال للمشاهد"},
+ {"id": "s19", "start": 771.6, "end": 833.7, "mood": "reflective",     "bpm": 72,  "intensity": 0.45, "accents": [803.3], "scene": "L86–90 السر والصمت والميدالية: تأمل"},
+ {"id": "s20", "start": 833.7, "end": 849.9, "mood": "suspense",       "bpm": 70,  "intensity": 0.45, "scene": "L91–92 الوعد الثاني: أنت"},
+ {"id": "s21", "start": 849.9, "end": 876.6, "mood": "outro_theme",    "bpm": 76,  "intensity": 0.55, "tail": 0.1, "scene": "L94–95 عودة الثيم الافتتاحي + الخاتمة"}
+]}
