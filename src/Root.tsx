@@ -10,6 +10,7 @@ import { E1RoughCut, E1_RC_DURATION_S } from "./compositions/E1RoughCut";
 import { E1Final, E1_FINAL_DURATION_S } from "./compositions/E1Final";
 import { E2Final, E2_DURATION_S } from "./compositions/E2Final";
 import { E1Thumb } from "./compositions/E1Thumbs";
+import { E2Thumb } from "./compositions/E2Thumbs";
 import { BrandV2Bench } from "./compositions/BrandV2Bench";
 import { TransitionsBench } from "./compositions/TransitionsBench";
 import type { Brand, EpisodeMeta } from "./engine/types";
@@ -56,6 +57,9 @@ export const RemotionRoot: React.FC = () => {
       height={1080}
       defaultProps={{ brand }}
     />
+    {[1, 2, 3].map((v) => (
+      <Still key={`e2t${v}`} id={`E2Thumb${v}`} component={E2Thumb as React.ComponentType<any>} width={1280} height={720} defaultProps={{ brand, v }} />
+    ))}
     {[1, 2, 3].map((v) => (
       <Still key={v} id={`E1Thumb${v}`} component={E1Thumb as React.ComponentType<any>} width={1280} height={720} defaultProps={{ brand, v }} />
     ))}
