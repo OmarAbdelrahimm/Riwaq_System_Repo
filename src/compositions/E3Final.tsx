@@ -310,6 +310,14 @@ const TLShot: React.FC<{ s: Shot; d: Dir }> = ({ s, d }) => {
 };
 
 /* ───────── motion graphics ───────── */
+/** slow camera drift over designed graphics so nothing holds still after its animation (pacing_qc frozen ≥1.5 s) */
+const Drift: React.FC<{ s: Shot; children: React.ReactNode }> = ({ s, children }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const p = prog(frame, fps, 0, Math.max(1, s.dur), (t) => t);
+  const dir = (s.i ?? 0) % 2 ? 1 : -1;
+  return <AbsoluteFill style={{ transform: `scale(${1 + 0.045 * p}) translateX(${dir * (p - 0.5) * 22}px)` }}>{children}</AbsoluteFill>;
+};
 const ShockShot: React.FC<{ s: Shot; d: Dir }> = ({ s, d }) => {
   const on = clean(s.on_screen);
   const lit = num(d, "lit", 30);
@@ -397,8 +405,10 @@ const KIND: Record<string, React.FC<{ s: Shot; d: Dir }>> = {
   kb: KBShot, px: PXShot, fp: FPShot, loupe: LoupeShot, lift: LiftShot, hand: HandShot, circle: CircleShot,
   deal: ({ s }) => <DealShot s={s} />, prints: ({ s }) => <PrintsShot s={s} />, compare: ({ s }) => <CompareShot s={s} />,
   kt: ({ s }) => <KTShot s={s} />, quote: QuoteShot, section: ({ s }) => <SectionShot s={s} />, tl: TLShot,
-  shock: ShockShot, dots: DotsShot, stat: StatShot, radial: RadialShot, deck: DeckShot, tracks: TracksShot, steps: StepsShot,
-  figure: FigureShot, bars: BarsShot, ad: ({ s }) => <AdShot s={s} />, pages: ({ s }) => <PagesShot s={s} />,
+  shock: (p) => <Drift s={p.s}><ShockShot {...p} /></Drift>, dots: (p) => <Drift s={p.s}><DotsShot {...p} /></Drift>,
+  stat: (p) => <Drift s={p.s}><StatShot {...p} /></Drift>, radial: (p) => <Drift s={p.s}><RadialShot {...p} /></Drift>,
+  deck: DeckShot, tracks: (p) => <Drift s={p.s}><TracksShot {...p} /></Drift>, steps: (p) => <Drift s={p.s}><StepsShot {...p} /></Drift>,
+  figure: FigureShot, bars: (p) => <Drift s={p.s}><BarsShot {...p} /></Drift>, ad: ({ s }) => <AdShot s={s} />, pages: (p) => <Drift s={p.s}><PagesShot s={p.s} /></Drift>,
 };
 const SPLICE = 0.7;
 const ShotView: React.FC<{ s: Shot; idx: number }> = ({ s, idx }) => {
@@ -413,7 +423,7 @@ const ShotView: React.FC<{ s: Shot; idx: number }> = ({ s, idx }) => {
 /** music-only end screen: the empty spring lab, reels at rest — no title, no promise */
 const EndScreen: React.FC = () => (
   <AbsoluteFill>
-    <PhotoBed image={fileOf("R23")} dur={15} light={0.4} seed="end" />
+    <Drift s={{ ...SHOTS[SHOTS.length - 1], dur: 15, i: 1 }}><PhotoBed image={fileOf("R23")} dur={15} light={0.4} seed="end" /></Drift>
     <DustMotes seed="endm" count={30} opacity={0.4} beam />
   </AbsoluteFill>
 );
