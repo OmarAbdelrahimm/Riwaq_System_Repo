@@ -75,7 +75,7 @@ FX | B11+R15+R24 | [compare] The empty booth / ordinary men | - | وحوشٌ؟ /
 FX | R24 | [fp x=.4 y=.5] Focus pull onto one ordinary man's back | - | -
 PX | R24 | [px dir=r] Ordinary men on a corridor bench, from behind | - | -
 L18
-TL | B02 | [tl hi=1961] Timeline glides across the ocean: القدس → نيو هيفن | whoosh_deep_01 | -
+TL | B02 | [tl hi=1961 n=2] Timeline glides across the ocean: القدس → نيو هيفن | whoosh_deep_01 | -
 PX | R02 | [px dir=l] Yale-like hall at dusk; FG arch slides | - | -
 FX | R03 | [fp x=.5 y=.6] Down into the basement room: the chair waits | - | ستانلي ميلغرام — ٢٧ عامًا
 L19
@@ -132,7 +132,7 @@ KT | B01 | [kt] The last prod in Amiri, heavy | impact_soft_low | ليس لدي�
 L30
 STOCK | P08 | [prints] Pocket stopwatch print on laid paper — before the experiment | - | -
 MG | M01 | [shock lit=10 focus=10] Prediction: lamps stop at 150 V | - | توقعوا التوقف عند ١٥٠
-MG | M02 | [dots total=1000 lit=1 cols=40] 1000 tiny figures, one lit red | - | واحد من كل ألف
+MG | M02 | [dots total=1000 lit=1 cols=50] 1000 tiny figures, one lit red | - | واحد من كل ألف
 FX | R02 | [fp x=.5 y=.4] The university at dusk — the experts' confidence | - | -
 L31
 TL | B02 | [tl hi=1963] Timeline: 1963, the paper | typewriter_short | ١٩٦٣
@@ -175,7 +175,7 @@ FX | R07+R02+R01 | [deal] Three rooms dealt: office · campus · lab | paper_rus
 KB | R01 | [kb fx=.5 fy=.5 z=1.1] The room itself: lights, table, the arrangement | - | -
 HL | R01 | [hand x=1400 y=880] Hand note | quill_scratch_01 | غرفة معيّنة
 L40
-TL | B02 | [tl hi=1962] Timeline: 1962 | typewriter_short | ١٩٦٢
+TL | B02 | [tl hi=1962 n=2] Timeline: 1962 | typewriter_short | ١٩٦٢
 KB | R10 | [kb fx=.5 fy=.45 z=1.15] The typed unpublished report on the desk | - | -
 FX | R10 | [lift x=.3 y=.25 w=.4 h=.3] A paragraph lifts off the page (unreadable) | paper_rustle_short | تقرير موراتا
 KT | B01 | [kt] Murata's question typed | typewriter_line_bell | هل صدّقوا أن الصعقات حقيقية؟
@@ -184,7 +184,7 @@ MG | M02 | [dots total=23 lit=18 cols=23] 18 of 23 versions light up | - | ١٨ 
 HL | R10 | [hand x=1450 y=900] Hand note under the report | quill_scratch_01 | مَن صدّق توقّف أبكر
 L42
 PX | R08 | [px dir=l] Boxes in the archive dark — sixty years | - | -
-TL | B02 | [tl hi=2019] Timeline glides 1962 → 2019 | whoosh_air_03 | -
+TL | B02 | [tl hi=2020 n=2] Timeline glides 1962 → 2020 | whoosh_air_03 | -
 FX | R22 | [fp x=.5 y=.5] The researcher's desk lit: piles, boxes, lamp | - | جينا بيري
 L43
 KB | R22 | [kb fx=.38 fy=.55 z=1.18] Push onto one box | - | -
@@ -208,7 +208,7 @@ L47
 KT | B07 | [section] Section card | page_flip_01 | الأشرطة
 FX | R14 | [fp x=.4 y=.55] 2026 listening desk | headphones_on_01 | -
 FX | B11+P02+P06 | [compare] Reels and headphones — 1961 tape / 2026 ear | - | -
-MG | M03 | [radial] 136 ticks draw around the circle | reel_spin_loop | ١٣٦ جلسة
+MG | M03 | [radial arcs=0] 136 ticks draw around the circle | reel_spin_loop | ١٣٦ جلسة
 L48
 HL | R18 | [hand x=1450 y=280] The old question written over the switches | quill_scratch_02 | هل ضغط؟
 KT | B01 | [kt] - on laid paper (gold) | - | هل نفّذ التعليمات كلَّها؟
@@ -274,7 +274,7 @@ L62
 FX | R15 | [fp x=.6 y=.48 splice] Back to the empty glass booth | splice_cut_01 | -
 KT | B01 | [kt] - on photo bed (R15) | - | كنتُ أنفّذ الأوامر
 L63
-TL | B02 | [tl hi=1957] Timeline rewinds to 1957 | whoosh_air_03 | بوينس آيرس ١٩٥٧
+TL | B02 | [tl hi=1957 n=2] Timeline rewinds to 1957 | whoosh_air_03 | بوينس آيرس ١٩٥٧
 PX | R09 | [px dir=l] The living room in Buenos Aires, a reel recorder on the table | - | -
 FX | R09 | [fp x=.5 y=.6] Focus pull onto the recorder | - | -
 MG | M04 | [deck] The deck turns — the tape is rolling | reel_spin_loop | -
@@ -311,7 +311,7 @@ FX | R18 | [fp x=.75 y=.45] Focus pull down the lit switch row — still true | 
 FX | R01+R18+R03 | [deal] Prints dealt: the hand · the switches · the chair | paper_rustle_short | -
 FX | R01 | [loupe x=.3 y=.6 x2=.45 y2=.62] Loupe on the teacher's hand at the switch | - | -
 L72
-TL | B02 | [tl hi=2017] Timeline: Poland, a few years ago | whoosh_air_02 | بولندا
+KT | B01 | [kt] Poland — on laid paper (no year on screen) | whoosh_air_02 | بولندا — نسخة مخففة
 MG | M01 | [shock lit=10 focus=10 cap=150] Board capped at 150 V — the rest greyed out | - | يتوقف عند ١٥٠ فولت
 MG | M02 | [dots total=10 lit=9 cols=10] 9 of 10 | - | ٩ من ١٠
 KT | B01 | [kt] - on laid paper | - | حتى آخرِ مفتاحٍ مسموح

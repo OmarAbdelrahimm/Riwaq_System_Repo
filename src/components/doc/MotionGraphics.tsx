@@ -30,7 +30,9 @@ export const ShockBoard: React.FC<{
   focus?: number;          // 1-based switch to ring in gold (optional)
   x?: number; y?: number; w?: number;
   showLabels?: boolean;
-}> = ({ lit = 30, at = 0.3, dur = 3, focus, x = 160, y = 330, w = 1600, showLabels = true }) => {
+  /** lite replications (Burger 2009 / Grzyb 2017): switches above this count are greyed out */
+  cap?: number;
+}> = ({ lit = 30, at = 0.3, dur = 3, focus, x = 160, y = 330, w = 1600, showLabels = true, cap }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { color, bodyFont, monoFont, headlineFont } = useTheme();
@@ -56,8 +58,9 @@ export const ShockBoard: React.FC<{
         const on = i < litNow;
         const isFocus = focus === i + 1;
         const flick = on && i === litNow - 1 ? 0.75 + 0.25 * Math.sin(frame * 1.7) : 1;
+        const capped = cap !== undefined && i >= cap;
         return (
-          <g key={i}>
+          <g key={i} opacity={capped ? 0.22 : 1}>
             <circle cx={cx} cy={y + 40} r={11} fill={on ? color("seal_red") : "#2a2d2b"} opacity={on ? flick : 1} />
             {on && <circle cx={cx} cy={y + 40} r={22} fill={color("seal_red")} opacity={0.18 * flick} />}
             <rect x={cx - step * 0.32} y={y + 80} width={step * 0.64} height={34} rx={3} fill="#e9e4d4" />
@@ -70,6 +73,10 @@ export const ShockBoard: React.FC<{
           </g>
         );
       })}
+      {cap !== undefined && (
+        <line x1={x + step * cap} x2={x + step * cap} y1={y - 40} y2={y + 220} stroke={color("seal_red")} strokeWidth={5}
+          strokeDasharray={300} strokeDashoffset={300 * (1 - prog(frame, fps, at, at + 0.6, DRAW_EASE))} />
+      )}
       {showLabels && groups.map((g, k) => {
         const i0 = k * 4, i1 = Math.min(k * 4 + 3, 27);
         const x0 = x + step * i0 + 6, x1 = x + step * (i1 + 1) - 6;
@@ -178,9 +185,18 @@ export const RadialSessions: React.FC<{
         )}
       </svg>
       <div style={{ position: "absolute", left: cx - 220, width: 440, top: cy - 120, textAlign: "center", direction: "rtl", color: color("parchment") }}>
-        <div style={{ fontFamily: headlineFont, fontSize: 104, lineHeight: 1 }}>{AR(Math.round(shareA * 1000 * pA) / 10)}٪</div>
-        <div style={{ fontFamily: bodyFont, fontSize: 30, opacity: 0.9, marginTop: 8 }}>{labelA}</div>
-        <div style={{ fontFamily: bodyFont, fontSize: 30, opacity: 0.65 * pB, marginTop: 10 }}>{labelB}: {AR(Math.round(shareB * 1000 * pB) / 10)}٪</div>
+        {showArcs ? (
+          <>
+            <div style={{ fontFamily: headlineFont, fontSize: 104, lineHeight: 1 }}>{AR(Math.round(shareA * 1000 * pA) / 10)}٪</div>
+            <div style={{ fontFamily: bodyFont, fontSize: 30, opacity: 0.9, marginTop: 8 }}>{labelA}</div>
+            <div style={{ fontFamily: bodyFont, fontSize: 30, opacity: 0.65 * pB, marginTop: 10 }}>{labelB}: {AR(Math.round(shareB * 1000 * pB) / 10)}٪</div>
+          </>
+        ) : (
+          <>
+            <div style={{ fontFamily: headlineFont, fontSize: 120, lineHeight: 1 }}>{AR(Math.round(total * prog(frame, fps, at, at + 2.0, DOC_EASE)))}</div>
+            <div style={{ fontFamily: bodyFont, fontSize: 32, opacity: 0.9, marginTop: 8 }}>جلسة كاملة</div>
+          </>
+        )}
       </div>
     </AbsoluteFill>
   );
