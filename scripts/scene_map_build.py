@@ -37,12 +37,16 @@ def _strip(t):
     return _HARAKAT.sub("", t)
 # E2 additions: direct-address pivots and pay-offs («توقّف عند», «لاحظ», «فكّر في», «لكنه نسي», «لم تنسَ», «أما المؤكد», «هل تسمع», «برأيك»…)
 HOOK_RE = re.compile(_strip(r"؟|تخيّل|تذكُر|سنصل إليه|لكن أولًا|ربما سمعتَ|انتظرْ|المفارقة|الوعدُ|خطأٌ واحد|وللأمانة"
-                            r"|توقّف عند|لاحظ ما|فكّر في|لكنه نسي|لم تنسَ|أما المؤكد|هل تسمع|برأيك|ابقَ معي|يومًا واحدًا|بطريقةٍ مختلفة|تأمّل"))
+                            r"|توقّف عند|لاحظ ما|فكّر في|لكنه نسي|لم تنسَ|أما المؤكد|هل تسمع|برأيك|ابقَ معي|يومًا واحدًا|بطريقةٍ مختلفة|تأمّل"
+                            # E3: memory plant / pay-off, «لكن» pivots into a reveal, «والمفارقة», «ولا واحد»
+                            r"|احفظ هذه|ستعود إليها|ولا واحد|لكن خلف|لكن هذا كلُّه|وبقي تفصيلٌ|لنعُد"))
 TECH_NAMES = {
     "KB": "Forensic Ken Burns", "PX": "Parallax 2.5D", "MAP": "Map (Vox/antique/3D)",
     "TL": "Timeline", "ARC": "Archive insert / evidence desk", "KT": "Kinetic type",
     "HL": "Highlight / annotation", "LOG": "Typewriter log", "PC": "Paper cut-out",
-    "STOCK": "Licensed live footage",
+    "STOCK": "Licensed stock still / footage",
+    # E3 (2026-12-13): original motion graphics + Focus FX v2 beats get their own share
+    "MG": "Motion graphic (data / device)", "FX": "Focus FX (pull / loupe / lift / deal)",
 }
 
 
