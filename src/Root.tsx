@@ -7,6 +7,7 @@ import { FocusFXBench, FOCUS_BENCH_DURATION_S } from "./compositions/FocusFXBenc
 import { E1StyleBible } from "./compositions/E1StyleBible";
 import { CoffeeStyleBible } from "./compositions/CoffeeStyleBible";
 import { ObedienceStyleBible } from "./compositions/ObedienceStyleBible";
+import { E3MGBench } from "./compositions/E3MGBench";
 import { E1RoughCut, E1_RC_DURATION_S } from "./compositions/E1RoughCut";
 import { E1Final, E1_FINAL_DURATION_S } from "./compositions/E1Final";
 import { E2Final, E2_DURATION_S } from "./compositions/E2Final";
@@ -99,6 +100,15 @@ export const RemotionRoot: React.FC = () => {
       width={1920}
       height={1080}
       defaultProps={{ v2: true, brand }}
+    />
+    <Composition
+      id="E3MGBench"
+      component={E3MGBench as React.ComponentType<any>}
+      durationInFrames={150 * 7}
+      fps={30}
+      width={1920}
+      height={1080}
+      defaultProps={{ brand }}
     />
     <Composition
       id="ObedienceStyleBible"

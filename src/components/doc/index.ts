@@ -15,3 +15,5 @@ export { DOC_EASE, DRAW_EASE, prog, src, handLoopPath, tornClip, jit } from "./u
 export { FocusPull, Loupe, DetailLift, PencilFrame, LightSweep, DustMotes } from "./Focus";
 export type { FocusStop } from "./Focus";
 export { LaidPaper, PhotoBed, TapeStrip, PinHead, PhotoPrint, PhotoDeal, PortraitArch, FigureCard, QuoteSlip, CompareCards, toArabicDigits } from "./Cards";
+export { ShockBoard, DotGrid, RadialSessions, ReelDeck, BigStat, PhotoAnnotate } from "./MotionGraphics";
+export type { AnnotPoint } from "./MotionGraphics";
