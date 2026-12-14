@@ -34,15 +34,15 @@ amb_wind_mountain_loop.wav,ambience,"mountain fortress, cold",Original procedura
 amb_river_loop.wav,ambience,"Tigris/Nile banks, gardens",Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::amb_river_loop,IN_PACK
 amb_night_crickets_loop.wav,ambience,"night camp, palace gardens",Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::amb_night_crickets_loop,IN_PACK
 drone_tension_low.wav,drone,"sustained tension bed (instrumental, no melody)",Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::drone_tension_low,IN_PACK
-switch_click_01.wav,foley,heavy lever switch thrown (generator) — the one sound of step ④,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::switch_click_01,TO_FORGE
-switch_click_02.wav,foley,lighter switch variant,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::switch_click_02,TO_FORGE
-relay_clunk_01.wav,foley,relay clunk + short electrical buzz of the device (never a body/scream),Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::relay_clunk_01,TO_FORGE
-tape_start_01.wav,foley,reel-to-reel start: transport clunk + motor spin-up,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::tape_start_01,TO_FORGE
-tape_stop_01.wav,foley,reel-to-reel stop / slow-down,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::tape_stop_01,TO_FORGE
-reel_spin_loop.wav,ambience,"reels turning + soft hiss (bed under tape shots, −40 LUFS)",Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::reel_spin_loop,TO_FORGE
-splice_cut_01.wav,transition,tape splice: blade snip + tape slap (signature TapeSplice),Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::splice_cut_01,TO_FORGE
-room_drop_01.wav,tension,room tone cuts to silence (learner falls silent / reveals),Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::room_drop_01,TO_FORGE
-fluorescent_hum_loop.wav,ambience,1961 lab fluorescent hum,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::fluorescent_hum_loop,TO_FORGE
-stopwatch_tick_loop.wav,foley,mechanical stopwatch ticking,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::stopwatch_tick_loop,TO_FORGE
-courtroom_tone_loop.wav,ambience,large hall room tone + distant murmur (wordless),Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::courtroom_tone_loop,TO_FORGE
-headphones_on_01.wav,foley,headphones placed on / cable rustle (2026 listening),Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::headphones_on_01,TO_FORGE
+switch_click_01.wav,foley,heavy lever switch thrown (generator) — the one sound of step ④,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::switch_click_01,READY
+switch_click_02.wav,foley,lighter switch variant,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::switch_click_02,READY
+relay_clunk_01.wav,foley,relay clunk + short electrical buzz of the device (never a body/scream),Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::relay_clunk_01,READY
+tape_start_01.wav,foley,reel-to-reel start: transport clunk + motor spin-up,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::tape_start_01,READY
+tape_stop_01.wav,foley,reel-to-reel stop / slow-down,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::tape_stop_01,READY
+reel_spin_loop.wav,ambience,"reels turning + soft hiss (bed under tape shots, −40 LUFS)",Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::reel_spin_loop,READY
+splice_cut_01.wav,transition,tape splice: blade snip + tape slap (signature TapeSplice),Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::splice_cut_01,READY
+room_drop_01.wav,tension,room tone cuts to silence (learner falls silent / reveals),Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::room_drop_01,READY
+fluorescent_hum_loop.wav,ambience,1961 lab fluorescent hum,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::fluorescent_hum_loop,READY
+stopwatch_tick_loop.wav,foley,mechanical stopwatch ticking,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::stopwatch_tick_loop,READY
+courtroom_tone_loop.wav,ambience,large hall room tone + distant murmur (wordless),Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::courtroom_tone_loop,READY
+headphones_on_01.wav,foley,headphones placed on / cable rustle (2026 listening),Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::headphones_on_01,READY
