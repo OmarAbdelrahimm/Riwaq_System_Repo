@@ -1,9 +1,9 @@
-# Pacing QC — E3_ROUGHCUT_v2_mix_0.5x.mp4
+# Pacing QC — E3_ROUGHCUT_v2_0.5x.mp4
 
 - Duration: 840.90 s · hard cuts: 238 · soft events: 409 · avg interval: 1.44 s
 - Cuts in first 3 s: 1
-- **RED (>5 s without visual change): 1** · WARN (4–5 s): 28 · frozen ≥1.5 s: 1
-- Audio: I = -14.6 LUFS (target −14 ±0.5) → FAIL; TP = -1.0 dBTP (≤ −1.0) → PASS; sample rate 48000 Hz → PASS
+- **RED (>5 s without visual change): 1** · WARN (4–5 s): 28 · frozen ≥1.5 s: 0
+- Audio: I = -14.1 LUFS (target −14 ±0.5) → PASS; TP = -1.8 dBTP (≤ −1.0) → PASS; sample rate 48000 Hz → PASS
 
 ## RED gaps
 | from | to | length |
@@ -41,10 +41,6 @@
 | 748.1 | 752.2 | 4.1 s |
 | 767.5 | 771.6 | 4.1 s |
 | 811.13 | 815.2 | 4.07 s |
-
-## Frozen stretches (no motion)
-
-- 730.7–732.4 s
 
 ## Scene-map checks
 | technique | share | status |
