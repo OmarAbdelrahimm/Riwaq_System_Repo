@@ -1,0 +1,13 @@
+file,category,duration_s,peak_dbfs,use,format,license,generator
+switch_click_01.wav,foley,0.7,-3.0,"heavy lever switch thrown (generator), the one sound of step ④",48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::switch_click_01
+switch_click_02.wav,foley,0.7,-3.1,lighter switch variant,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::switch_click_02
+relay_clunk_01.wav,foley,1.1,-4.6,relay clunk + short electrical buzz of the device,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::relay_clunk_01
+tape_start_01.wav,foley,2.2,-7.6,reel-to-reel start: transport clunk + motor spin-up,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::tape_start_01
+tape_stop_01.wav,foley,1.8,-4.4,reel-to-reel stop / slow-down,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::tape_stop_01
+reel_spin_loop.wav,ambience,18.0,-22.8,"reels turning + soft hiss (bed under tape shots, −40 LUFS)",48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::reel_spin_loop
+splice_cut_01.wav,transition,0.75,-3.0,tape splice: blade snip + tape slap (signature TapeSplice),48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::splice_cut_01
+room_drop_01.wav,tension,3.0,-6.8,room tone cuts to silence (learner falls silent / reveals),48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::room_drop_01
+fluorescent_hum_loop.wav,ambience,22.0,-15.2,1961 lab fluorescent hum,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::fluorescent_hum_loop
+stopwatch_tick_loop.wav,foley,11.95,-9.0,mechanical stopwatch ticking,48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::stopwatch_tick_loop
+courtroom_tone_loop.wav,ambience,28.0,-13.0,large hall room tone + distant murmur (wordless),48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::courtroom_tone_loop
+headphones_on_01.wav,foley,1.4,-3.0,headphones placed on / cable rustle (2026 listening),48kHz/24-bit/stereo,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::headphones_on_01

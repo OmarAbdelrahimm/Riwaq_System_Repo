@@ -429,7 +429,7 @@ const PagesShot: React.FC<{ s: Shot }> = ({ s }) => (
 const KIND: Record<string, React.FC<{ s: Shot; d: Dir }>> = {
   kb: KBShot, px: PXShot, fp: FPShot, loupe: LoupeShot, lift: LiftShot, hand: HandShot, circle: CircleShot,
   deal: ({ s }) => <DealShot s={s} />, prints: ({ s }) => <PrintsShot s={s} />, compare: ({ s }) => <CompareShot s={s} />,
-  kt: ({ s }) => <KTShot s={s} />, quote: QuoteShot, section: ({ s }) => <SectionShot s={s} />, tl: TLShot,
+  kt: ({ s }) => <Drift s={s}><KTShot s={s} /></Drift>, quote: QuoteShot, section: ({ s }) => <SectionShot s={s} />, tl: TLShot,
   shock: (p) => <Drift s={p.s}><ShockShot {...p} /></Drift>, dots: (p) => <Drift s={p.s}><DotsShot {...p} /></Drift>,
   stat: (p) => <Drift s={p.s}><StatShot {...p} /></Drift>, radial: (p) => <Drift s={p.s}><RadialShot {...p} /></Drift>,
   deck: DeckShot, tracks: (p) => <Drift s={p.s}><TracksShot {...p} /></Drift>, steps: (p) => <Drift s={p.s}><StepsShot {...p} /></Drift>,
