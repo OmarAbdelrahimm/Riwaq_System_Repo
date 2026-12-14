@@ -187,7 +187,7 @@ PX | R08 | [px dir=l] Boxes in the archive dark — sixty years | - | -
 TL | B02 | [tl hi=2020 n=2] Timeline glides 1962 → 2020 | whoosh_air_03 | -
 FX | R22 | [fp x=.5 y=.5] The researcher's desk lit: piles, boxes, lamp | - | جينا بيري
 L43
-KB | R22 | [kb fx=.38 fy=.55 z=1.18] Push onto one box | - | -
+PC | B13 | [book author=Gina_Perry title=Behind_the_Shock_Machine pub=Scribe year=2012] Catalogue card for Perry's book — typography only, no cover art | typewriter_short | بيري — ٢٠١٢
 MG | B05 | [tracks mode=plain] Two tracks drawn close together — friends or relatives | - | صديقان أو قريبان
 MG | M02 | [dots total=20 lit=3 cols=10] 3 of 20 (attributed to Perry) | - | ٣ / ٢٠ — بحسب بيري
 KT | B01 | [kt] - on laid paper | - | نسخة لم تُنشر

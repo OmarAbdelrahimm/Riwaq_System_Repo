@@ -21,3 +21,7 @@ Rules: no faces (keep them in shadow, from behind or out of frame), no readable 
 
 Until generated, E3Final renders fallbacks: R25→R15 · R26→R16 · R27→R01 · R28→R01 · R29→R10 · R30→R14 · R31→R21 · R32→R19 · R33→R08 · R34→R07.
 Note: with fallbacks the distinct-image count is lower than the 8.0/min plan figure; the 8.0 is reached only after generation.
+
+## Status 2026-12-14 — GENERATED
+All 10 generated, upscaled to 2560 and set `ready: true`; the fallbacks are no longer used.
+Post-fix (the per-turn limit ruled out re-generation): **R27** had readable bottle labels ("HCl/BUFFER"), and **R28** had pseudo-text on the sheet plus a panel plate. Both were blurred locally with a feathered mask (PIL GaussianBlur), and the rest of the frame is untouched.

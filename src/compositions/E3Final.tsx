@@ -43,8 +43,8 @@ const AI: Record<string, { f: string; ready: boolean; fb?: string }> = {
   R19: { f: "R19_experimenter_clipboard_stopwatch", ready: true }, R20: { f: "R20_newspaper_classifieds_pen_1961", ready: true },
   R21: { f: "R21_wall_intercom_speaker_lab", ready: true }, R22: { f: "R22_historian_desk_transcripts_2011", ready: true },
   R23: { f: "R23_empty_lab_spring_1962_covered_machine", ready: true }, R24: { f: "R24_waiting_corridor_volunteers_1961", ready: true },
-  // batch 2 (density) — flip ready:true once generated + upscaled
-  R25: { f: "R25_nuremberg_dock_headphones_1945", ready: false, fb: "R15" }, R26: { f: "R26_interpreters_booth_1961", ready: false, fb: "R16" }, R27: { f: "R27_lab_greeting_hands_1961", ready: false, fb: "R01" }, R28: { f: "R28_teacher_reading_word_list_mic", ready: false, fb: "R01" }, R29: { f: "R29_psychiatrists_questionnaires_table_1960s", ready: false, fb: "R10" }, R30: { f: "R30_coding_sheet_headphones_2026", ready: false, fb: "R14" }, R31: { f: "R31_learner_room_door_window_light", ready: false, fb: "R21" }, R32: { f: "R32_hand_gripping_desk_tension", ready: false, fb: "R19" }, R33: { f: "R33_box_of_tape_reels_1957", ready: false, fb: "R08" }, R34: { f: "R34_modern_lab_replica_box", ready: false, fb: "R07" },
+  // batch 2 (density) — generated 2026-12-14
+  R25: { f: "R25_nuremberg_dock_headphones_1945", ready: true }, R26: { f: "R26_interpreters_booth_1961", ready: true }, R27: { f: "R27_lab_greeting_hands_1961", ready: true }, R28: { f: "R28_teacher_reading_word_list_mic", ready: true }, R29: { f: "R29_psychiatrists_questionnaires_table_1960s", ready: true }, R30: { f: "R30_coding_sheet_headphones_2026", ready: true }, R31: { f: "R31_learner_room_door_window_light", ready: true }, R32: { f: "R32_hand_gripping_desk_tension", ready: true }, R33: { f: "R33_box_of_tape_reels_1957", ready: true }, R34: { f: "R34_modern_lab_replica_box", ready: true },
 };
 /** Pexels thumbnails (≈500–1125 px): prints / deal / compare only — never full-frame, never under a Loupe */
 const STOCK: Record<string, { f: string; aspect: number }> = {
@@ -384,6 +384,29 @@ const StepsShot: React.FC<{ s: Shot; d: Dir }> = ({ s, d }) => {
 const FigureShot: React.FC<{ s: Shot; d: Dir }> = ({ s, d }) => (
   <FigureCard dur={s.dur} value={num(d, "v", 0)} unit={d.a.unit} note={clean(s.on_screen) || undefined} seed={"fc" + s.shot_id} ground={<Bed s={s} />} />
 );
+/** source card for a book: a library catalogue card on laid paper — typography only, never the publisher's cover art (cover = third-party copyright) */
+const BookShot: React.FC<{ s: Shot; d: Dir }> = ({ s, d }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const { color, monoFont } = useTheme();
+  const a = prog(frame, fps, 0.15, 0.7, DOC_EASE);
+  const lines = [(d.a.author ?? "").replace(/_/g, " "), (d.a.title ?? "").replace(/_/g, " "), d.a.pub ? `${d.a.pub.replace(/_/g, " ")} \u00b7 ${d.a.year ?? ""}` : d.a.year ?? ""];
+  return (
+    <Paper s={s} tone={0.3}>
+      <div style={{ position: "absolute", left: 960 - 520, top: 300, width: 1040, height: 420, transform: `rotate(-1.2deg) translateY(${(1 - a) * 40}px)`, opacity: a,
+        background: "linear-gradient(178deg,#fbf6ea,#efe5cf)", boxShadow: "0 18px 40px rgba(0,0,0,.35)", borderRadius: 6, overflow: "hidden" }}>
+        <div style={{ position: "absolute", left: 0, right: 0, top: 96, height: 2, background: color("seal_red"), opacity: 0.55 }} />
+        {Array.from({ length: 7 }).map((_, i) => <div key={i} style={{ position: "absolute", left: 0, right: 0, top: 150 + i * 40, height: 1, background: "rgba(60,90,140,.22)" }} />)}
+        <div style={{ position: "absolute", left: 512, top: 382, width: 16, height: 16, borderRadius: 8, background: "#d8ccb2", boxShadow: "inset 0 2px 3px rgba(0,0,0,.35)" }} />
+        {lines.map((t, i) => (
+          <div key={i} style={{ position: "absolute", left: 70, top: i === 0 ? 40 : 112 + (i - 1) * 80, direction: "ltr", fontFamily: monoFont, color: color("ink_deep"), fontSize: i === 1 ? 58 : 36, letterSpacing: 0.5,
+            opacity: prog(frame, fps, 0.5 + i * 0.35, 0.8 + i * 0.35) }}>{t}</div>
+        ))}
+      </div>
+      <PaperSlip text={clean(s.on_screen)} y={790} at={1.4} />
+    </Paper>
+  );
+};
 const BarsShot: React.FC<{ s: Shot; d: Dir }> = ({ s, d }) => (
   <Paper s={s}>
     <VersionsBars hi={d.a.hi} dur={s.dur} />
@@ -410,7 +433,7 @@ const KIND: Record<string, React.FC<{ s: Shot; d: Dir }>> = {
   shock: (p) => <Drift s={p.s}><ShockShot {...p} /></Drift>, dots: (p) => <Drift s={p.s}><DotsShot {...p} /></Drift>,
   stat: (p) => <Drift s={p.s}><StatShot {...p} /></Drift>, radial: (p) => <Drift s={p.s}><RadialShot {...p} /></Drift>,
   deck: DeckShot, tracks: (p) => <Drift s={p.s}><TracksShot {...p} /></Drift>, steps: (p) => <Drift s={p.s}><StepsShot {...p} /></Drift>,
-  figure: FigureShot, bars: (p) => <Drift s={p.s}><BarsShot {...p} /></Drift>, ad: ({ s }) => <AdShot s={s} />, pages: (p) => <Drift s={p.s}><PagesShot s={p.s} /></Drift>,
+  book: (p) => <Drift s={p.s}><BookShot {...p} /></Drift>, figure: FigureShot, bars: (p) => <Drift s={p.s}><BarsShot {...p} /></Drift>, ad: ({ s }) => <AdShot s={s} />, pages: (p) => <Drift s={p.s}><PagesShot s={p.s} /></Drift>,
 };
 const SPLICE = 0.7;
 const ShotView: React.FC<{ s: Shot; idx: number }> = ({ s, idx }) => {
