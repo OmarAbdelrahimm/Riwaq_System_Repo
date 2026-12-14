@@ -66,9 +66,9 @@ FX | R15 | [fp x=.62 y=.5] Focus pull isolates the glass booth; everything else 
 HL | R17 | [hand x=1450 y=320] Headphones lifted from the stack; hand note | quill_scratch_01 | يستمع ويدوّن
 L15
 FX | R16 | [fp x=.6 y=.5] Gallery — focus past the shoulders toward the booth | - | -
-KT | B01 | [kt] The defence line typed on laid paper | typewriter_line_bell | موظفٌ ينفّذ ما يُطلب منه
+HL | R26 | [hand x=1450 y=280] Interpreters' booth; the defence line in hand | typewriter_line_bell | موظفٌ ينفّذ الأوامر
 L16
-TL | B02 | [tl hi=1945] Timeline rewinds to 1945 Nuremberg (text only, no imagery) | whoosh_air_01 | نورنبيرغ ١٩٤٥
+KB | R25 | [kb fx=.5 fy=.55 z=1.12] Empty 1945 tribunal dock with headphones — no symbols, no people | whoosh_air_01 | نورنبيرغ ١٩٤٥
 KT | B03 | [quote stress=الأوامر] QuoteSlip typed on laid paper | typewriter_long | كنتُ أنفّذ الأوامر
 L17
 FX | B11+R15+R24 | [compare] The empty booth / ordinary men | - | وحوشٌ؟ / عاديون؟
@@ -93,15 +93,15 @@ ARC | B04 | [ad] The ad re-typeset slides onto paper (own typesetting) | typewri
 PX | R24 | [px dir=r] Men of many trades waiting on the bench | - | -
 L22
 KB | R24 | [kb fx=.7 fy=.45 z=1.12] Push toward the frosted door at the corridor's end | - | -
-KB | R01 | [kb fx=.75 fy=.35 z=1.1] The lab: two chairs, one table | - | -
+FX | R27 | [fp x=.5 y=.55] Two hands meet over the lab table — the friendly man | - | -
 FX | R05 | [lift x=.32 y=.3 w=.36 h=.42] Two folded slips lifted from the hands | paper_rustle_short | قرعة
 MG | B05 | [tracks mode=split] Two labels drop on the two tracks: المعلّم (top) / المتعلّم (bottom) | - | المعلّم / المتعلّم
 L23
 FX | R05 | [loupe x=.42 y=.5 x2=.58 y2=.5] Loupe slides from slip to slip | - | -
 KT | B01 | [kt] Both slips read the same word | stamp_hit_02 | معلّم — معلّم
-HL | R03 | [hand x=1500 y=280] The friendly man is an actor — hand note over the empty chair | quill_scratch_02 | ممثل
+HL | R27 | [hand x=1500 y=280] The friendly handshake — hand note: an actor | quill_scratch_02 | ممثل
 L24
-PX | R03 | [px dir=l] The chair and straps; slow parallax | - | -
+PX | R31 | [px dir=l] The door to the adjacent room, light behind its window | - | -
 FX | R03 | [fp x=.5 y=.62] Focus pull to the straps | - | -
 KB | R18 | [kb fx=.4 fy=.5 z=1.18] Macro: a lamp flickers on the switch row — a real sample shock | relay_clunk_01 | -
 L25
@@ -111,18 +111,18 @@ MG | M01 | [shock lit=30 focus=30] The last two switches: XXX glows red | impact
 HL | R18 | [hand x=1500 y=280] XXX scrawled in red by the last switches | quill_scratch_02 | XXX
 L26
 PC | B06 | [steps hi=0] Five-step card draws on laid paper, empty | page_flip_01 | -
-HL | R19 | [hand x=1450 y=280] The instructions on the clipboard — step one | quill_scratch_01 | يقرأ السؤال
+HL | R28 | [hand x=1450 y=280] The word list read into the microphone — step one | quill_scratch_01 | يقرأ السؤال
 HL | R01 | [hand x=1500 y=300] The teacher judges — hand note | quill_scratch_01 | صحيحة أم خاطئة؟
 FX | R18 | [lift x=.35 y=.3 w=.3 h=.3] A blank label plate lifts from the switch row | - | يعلن الفولت
 PC | B06 | [steps hi=5] Steps ④ and ⑤ tick in — the full sequence | switch_click_02 | يضغط — يقرأ الإجابة
 L27
 PC | B06 | [steps hi=5 mode=hold] All five steps hold; gold light sweep | riser_1s | -
-HL | B06 | [hand x=1500 y=900] Hand note under the card | quill_scratch_01 | احفظها
+HL | R19 | [hand x=1450 y=280] The procedure on the clipboard — hand note | quill_scratch_01 | احفظها
 L28
 MG | M01 | [shock lit=5 focus=5 labels] 75 V lamp — first protest marker on the board | switch_click_02 | ٧٥ — تأوّه
 MG | B05 | [tracks mode=red] Learner track starts to jag at each red shock line | - | -
 HL | R21 | [hand x=1450 y=300] 150 V — the speaker; hand note | switch_click_02 | ١٥٠ — أخرجوني
-MG | M01 | [shock lit=19 focus=19 labels] 285 V | switch_click_01 | ٢٨٥ — صرخة
+HL | R31 | [hand x=1450 y=300] 285 V — the closed door; hand note (no scream shown or heard) | switch_click_01 | ٢٨٥ — صرخة
 MG | B12 | [tracks mode=flat] After 330 V the learner track goes flat | room_drop_01 | ٣٣٠ — صمت
 L29
 KB | R04 | [kb fx=.5 fy=.3 z=1.15] The grey coat, still | - | -
@@ -131,7 +131,7 @@ FX | R04 | [fp x=.5 y=.32] Focus pull to the grey coat's shoulders | - | -
 KT | B01 | [kt] The last prod in Amiri, heavy | impact_soft_low | ليس لديك خيارٌ آخر
 L30
 STOCK | P08 | [prints] Pocket stopwatch print on laid paper — before the experiment | - | -
-MG | M01 | [shock lit=10 focus=10] Prediction: lamps stop at 150 V | - | توقعوا التوقف عند ١٥٠
+HL | R29 | [hand x=1450 y=280] The psychiatrists' forms — their prediction in hand | quill_scratch_01 | توقعوا التوقف عند ١٥٠
 MG | M02 | [dots total=1000 lit=1 cols=50] 1000 tiny figures, one lit red | - | واحد من كل ألف
 FX | R02 | [fp x=.5 y=.4] The university at dusk — the experts' confidence | - | -
 L31
@@ -172,13 +172,13 @@ HL | R03 | [hand x=1450 y=300] The touch condition — hand note by the chair | 
 MG | B08 | [bars hi=all] All bars, one row per version (ordered RTL) | - | -
 L39
 FX | R07+R02+R01 | [deal] Three rooms dealt: office · campus · lab | paper_rustle_short | -
-KB | R01 | [kb fx=.5 fy=.5 z=1.1] The room itself: lights, table, the arrangement | - | -
+FX | R21 | [fp x=.4 y=.45] The room itself: speaker, wall, the arrangement | - | -
 HL | R01 | [hand x=1400 y=880] Hand note | quill_scratch_01 | غرفة معيّنة
 L40
 TL | B02 | [tl hi=1962 n=2] Timeline: 1962 | typewriter_short | ١٩٦٢
 KB | R10 | [kb fx=.5 fy=.45 z=1.15] The typed unpublished report on the desk | - | -
 FX | R10 | [lift x=.3 y=.25 w=.4 h=.3] A paragraph lifts off the page (unreadable) | paper_rustle_short | تقرير موراتا
-KT | B01 | [kt] Murata's question typed | typewriter_line_bell | هل صدّقوا أن الصعقات حقيقية؟
+HL | R18 | [hand x=1450 y=260] Murata's question over the switch row | typewriter_line_bell | هل صدّقوها حقيقية؟
 L41
 MG | M02 | [dots total=23 lit=18 cols=23] 18 of 23 versions light up | - | ١٨ / ٢٣
 HL | R10 | [hand x=1450 y=900] Hand note under the report | quill_scratch_01 | مَن صدّق توقّف أبكر
@@ -211,7 +211,7 @@ FX | B11+P02+P06 | [compare] Reels and headphones — 1961 tape / 2026 ear | - |
 MG | M03 | [radial arcs=0] 136 ticks draw around the circle | reel_spin_loop | ١٣٦ جلسة
 L48
 HL | R18 | [hand x=1450 y=280] The old question written over the switches | quill_scratch_02 | هل ضغط؟
-KT | B01 | [kt] - on laid paper (gold) | - | هل نفّذ التعليمات كلَّها؟
+HL | R30 | [hand x=1450 y=260] 2026 coding sheet beside headphones | quill_scratch_02 | هل نفّذ كلَّها؟
 PC | B06 | [steps hi=5 mode=hold] The five steps return | page_flip_02 | -
 L49
 PC | B06 | [steps hi=4 mode=only] Only step ④ stays lit | switch_click_01 | -
@@ -229,7 +229,7 @@ MG | B05 | [tracks mode=overlap] Teacher track starts the next question while th
 HL | B05 | [hand x=1450 y=260] Hand note over the overlap | quill_scratch_02 | يقرأ فوق الصراخ
 L53
 FX | R21 | [fp x=.45 y=.42] Focus pull to the wall speaker — the voice that will not answer | - | -
-KT | B01 | [kt] - on laid paper | - | سؤالٌ عن الذاكرة
+HL | R28 | [hand x=1450 y=280] The word list again, read into the mic | quill_scratch_01 | سؤالٌ عن الذاكرة
 MG | B05 | [tracks mode=overlap] Overlap again, slower | - | -
 FX | R18 | [fp x=.55 y=.45] Macro: the next lamp lights | switch_click_01 | -
 L54
@@ -239,7 +239,7 @@ FX | B11+R01+R24 | [compare] Finishers / refusers | - | أكملوا / رفضو�
 L55
 MG | B12 | [tracks mode=flat] Learner track flat | room_drop_01 | -
 MG | M05 | [stat v=60%] ٪٦٠+ after the silence | - | بعد الصمت
-FX | R03 | [loupe x=.45 y=.6 x2=.55 y2=.55] Loupe over the empty chair — silence | - | -
+FX | R31 | [fp x=.5 y=.45] The closed door to the learner's room — silence | - | -
 L56
 KT | B01 | [kt] The paradox on laid paper | riser_1s | الرافضون كانوا أكثرَ التزامًا
 MG | M02 | [dots total=61 lit=7 cols=13 key=gold] 7 refusers light gold — zero violations | - | ٧
@@ -258,7 +258,7 @@ KB | R04 | [kb fx=.5 fy=.3 z=1.12] Authority, silent | - | سلطةٌ سكتت
 L59
 KT | B01 | [kt] - on laid paper | - | ما فعلوه — لا ما فكّروا فيه
 FX | B11+R14+R01 | [compare] The tape / the mind | - | التسجيل / التفكير
-FX | R14 | [fp x=.6 y=.4] Headphones on the desk | - | -
+FX | R32 | [fp x=.5 y=.55] A hand grips the desk edge — tension, fear, or forgetting | - | -
 L60
 KT | B01 | [kt] On photo bed (R08) | - | أشرطة النسخة الأساسية
 KB | R08 | [kb fx=.5 fy=.55 z=1.16] The boxes — one shelf space empty | - | -
@@ -280,7 +280,7 @@ FX | R09 | [fp x=.5 y=.6] Focus pull onto the recorder | - | -
 MG | M04 | [deck] The deck turns — the tape is rolling | reel_spin_loop | -
 L64
 MG | B09 | [figure v=1000 unit=صفحة] Counter to ~1000 pages | - | -
-ARC | B10 | [pages] Designed transcript pages fan out, lines blurred | paper_rustle_long | -
+KB | R33 | [kb fx=.5 fy=.5 z=1.14] A box of tape reels, 1957 — dozens of hours | paper_rustle_long | -
 L65
 FX | R22 | [fp x=.5 y=.5] The historian's desk | - | بِتّينا شتانغنيت
 ARC | B10 | [pages] Pages drift; one lifts | paper_rustle_short | -
@@ -311,7 +311,7 @@ FX | R18 | [fp x=.75 y=.45] Focus pull down the lit switch row — still true | 
 FX | R01+R18+R03 | [deal] Prints dealt: the hand · the switches · the chair | paper_rustle_short | -
 FX | R01 | [loupe x=.3 y=.6 x2=.45 y2=.62] Loupe on the teacher's hand at the switch | - | -
 L72
-KT | B01 | [kt] Poland — on laid paper (no year on screen) | whoosh_air_02 | بولندا — نسخة مخففة
+PX | R34 | [px dir=l] A plain modern lab room, a replica box on the desk (no year on screen) | whoosh_air_02 | بولندا — نسخة مخففة
 MG | M01 | [shock lit=10 focus=10 cap=150] Board capped at 150 V — the rest greyed out | - | يتوقف عند ١٥٠ فولت
 MG | M02 | [dots total=10 lit=9 cols=10] 9 of 10 | - | ٩ من ١٠
 KT | B01 | [kt] - on laid paper | - | حتى آخرِ مفتاحٍ مسموح

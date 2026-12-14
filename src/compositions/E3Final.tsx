@@ -38,11 +38,13 @@ const AI: Record<string, { f: string; ready: boolean; fb?: string }> = {
   R08: { f: "R08_archive_boxes_tape_reels", ready: true }, R09: { f: "R09_buenos_aires_1957_living_room_recorder", ready: true },
   R10: { f: "R10_typed_report_1962_desk", ready: true }, R11: { f: "R11_participant_letters_pile", ready: true },
   R14: { f: "R14_2026_listening_desk", ready: true },
-  R15: { f: "R15_empty_glass_booth_courtroom_1961", ready: false, fb: "R02" }, R16: { f: "R16_courtroom_press_gallery_1961", ready: false, fb: "R04" },
-  R17: { f: "R17_trial_transcripts_headphones", ready: false, fb: "R10" }, R18: { f: "R18_shock_generator_switch_row_macro", ready: false, fb: "R01" },
-  R19: { f: "R19_experimenter_clipboard_stopwatch", ready: false, fb: "R04" }, R20: { f: "R20_newspaper_classifieds_pen_1961", ready: false, fb: "R11" },
-  R21: { f: "R21_wall_intercom_speaker_lab", ready: false, fb: "R03" }, R22: { f: "R22_historian_desk_transcripts_2011", ready: false, fb: "R08" },
-  R23: { f: "R23_empty_lab_spring_1962_covered_machine", ready: false, fb: "R07" }, R24: { f: "R24_waiting_corridor_volunteers_1961", ready: false, fb: "R07" },
+  R15: { f: "R15_empty_glass_booth_courtroom_1961", ready: true }, R16: { f: "R16_courtroom_press_gallery_1961", ready: true },
+  R17: { f: "R17_trial_transcripts_headphones", ready: true }, R18: { f: "R18_shock_generator_switch_row_macro", ready: true },
+  R19: { f: "R19_experimenter_clipboard_stopwatch", ready: true }, R20: { f: "R20_newspaper_classifieds_pen_1961", ready: true },
+  R21: { f: "R21_wall_intercom_speaker_lab", ready: true }, R22: { f: "R22_historian_desk_transcripts_2011", ready: true },
+  R23: { f: "R23_empty_lab_spring_1962_covered_machine", ready: true }, R24: { f: "R24_waiting_corridor_volunteers_1961", ready: true },
+  // batch 2 (density) — flip ready:true once generated + upscaled
+  R25: { f: "R25_nuremberg_dock_headphones_1945", ready: false, fb: "R15" }, R26: { f: "R26_interpreters_booth_1961", ready: false, fb: "R16" }, R27: { f: "R27_lab_greeting_hands_1961", ready: false, fb: "R01" }, R28: { f: "R28_teacher_reading_word_list_mic", ready: false, fb: "R01" }, R29: { f: "R29_psychiatrists_questionnaires_table_1960s", ready: false, fb: "R10" }, R30: { f: "R30_coding_sheet_headphones_2026", ready: false, fb: "R14" }, R31: { f: "R31_learner_room_door_window_light", ready: false, fb: "R21" }, R32: { f: "R32_hand_gripping_desk_tension", ready: false, fb: "R19" }, R33: { f: "R33_box_of_tape_reels_1957", ready: false, fb: "R08" }, R34: { f: "R34_modern_lab_replica_box", ready: false, fb: "R07" },
 };
 /** Pexels thumbnails (≈500–1125 px): prints / deal / compare only — never full-frame, never under a Loupe */
 const STOCK: Record<string, { f: string; aspect: number }> = {
