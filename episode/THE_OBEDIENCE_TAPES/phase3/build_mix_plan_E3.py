@@ -7,6 +7,10 @@ Usage (repo root):
   /tmp/venv/bin/python scripts/score_forge.py  episode/THE_OBEDIENCE_TAPES/phase3/score_plan_E3.json
   /tmp/venv/bin/python episode/THE_OBEDIENCE_TAPES/phase3/build_mix_plan_E3.py
   FFMPEG=/tmp/ffmpeg /tmp/venv/bin/python scripts/mix_doc.py episode/THE_OBEDIENCE_TAPES/phase3/mix_plan_E3.json
+  # mastering: mix_doc stops at ≈ −14.5 (two-pass loudnorm is peak-bound), so a light limiter brings it to −14.1 / TP −1.6:
+  /tmp/ffmpeg -i /tmp/e3/mix/mix_master_48k.wav -af "volume=1.8dB,alimiter=limit=0.70:attack=1:release=80:level=disabled" \
+      -c:a pcm_s24le /tmp/e3/mix/mix_master_lim.wav
+  # mux: -itsoffset -0.021333 (AAC priming) + apad -t <picture length>
 Owner rules: no chapter-level music (scene-level segments only); the end screen is music only; no screams/voices in SFX.
 """
 import json
