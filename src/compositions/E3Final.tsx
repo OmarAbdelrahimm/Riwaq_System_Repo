@@ -344,7 +344,7 @@ const DotsShot: React.FC<{ s: Shot; d: Dir }> = ({ s, d }) => {
 const StatShot: React.FC<{ s: Shot; d: Dir }> = ({ s, d }) => (
   <AbsoluteFill>
     <Bed s={s} light={0.38} />
-    <BigStat value={d.a.v ?? "0"} label={clean(s.on_screen) || undefined} size={190} accent />
+    <BigStat value={d.a.v ?? "0"} label={clean(s.on_screen) || undefined} size={300} accent />
   </AbsoluteFill>
 );
 const RadialShot: React.FC<{ s: Shot; d: Dir }> = ({ s, d }) => (
