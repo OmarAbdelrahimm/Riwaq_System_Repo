@@ -1,4 +1,4 @@
-# UPLOAD INVENTORY: Dropbox `/Riwaq` (snapshot 2026-12-15 ~13:15 UTC; FINAL_v3 added)
+# UPLOAD INVENTORY: Dropbox `/Riwaq` (snapshot 2026-12-15 ~16:32 UTC; E3 v3 REVIEW, complete)
 
 > Rule from SKILL.md §11: every delivery reply includes this list (path · size · link). Source: Dropbox `list_folder` + `get_space_usage`.
 
@@ -16,23 +16,30 @@
 - Total Dropbox account usage: **1,564.9 MB of 2,147.5 MB (72.9 %)**, about **582 MB free**.
 - 💡 E2 `ARCHIVE_v1_SUPERSEDED` (730.4 MB) is v1, which has been replaced. Deleting it would free about 47 % of what is used; not done without your approval.
 
-## E3 FINAL v3: director pass (2026-12-15 ~13:15 UTC)
+## E3 v3: REVIEW cut, director pass (2026-12-15, completed 16:32 UTC)
+
+> **Status:** review version, **not approved final**. Waiting for the owner's full viewing. The Dropbox folder keeps its old name `FINAL_v3/` (renaming would break the links already sent). v2 and all assets are kept; nothing deleted.
 
 Folder: [FINAL_v3](https://www.dropbox.com/scl/fo/fyyrps6ujo3uuf3309bb9/ADaagTq2nnRpE9vTK5s0Ke4?rlkey=rti5g0xxxs8r10f7b46mjaooj&dl=0)
 
-| ✓ | File | Size | Note | Link |
-|---|---|---|---|---|
-| ☑ | `DIRECTOR_PASS_skill.md` | 9.9 KB | the new skill (picture + sound) | [open](https://www.dropbox.com/scl/fi/af4if8lslvfwb9hcpx6jb/DIRECTOR_PASS_skill.md?rlkey=t87y1ug33vbic9b0rkn9xg6xr&dl=0) |
-| ☑ | `E3_FINAL_v3_MIX_master.m4a` | 28.3 MB | final mix: −13.9 LUFS / −2.1 dBTP | [open](https://www.dropbox.com/scl/fi/vsk0qwa9btmudpxo5cl04/E3_FINAL_v3_MIX_master.m4a?rlkey=joz68ojixmfdun8r8ojugat5n&dl=0) |
-| ☑ | `E3_subtitles_ar_v3.srt` | 20.8 KB | 218 cards, on the v3 clock | [open](https://www.dropbox.com/scl/fi/n5vd47bqpw5hnq975s3kk/E3_subtitles_ar_v3.srt?rlkey=3jksk7nry0dlzfhz1sjpzyr7i&dl=0) |
-| ☑ | `REVIEW_v3/E3_0225_before_v2_after_v3.jpg` | 124.6 KB | 02:25: red circle (v2) → cut-in on the report (v3) | [open](https://www.dropbox.com/scl/fi/dt3lmunl095pviupju8wk/E3_0225_before_v2_after_v3.jpg?rlkey=nlxn95mfg6gf7stuwjr97aw4v&dl=0) |
-| ☑ | `REVIEW_v3/E3_v3_0225_cutin_report.jpg` | 112.1 KB | 02:25 v3 | [open](https://www.dropbox.com/scl/fi/ife3ozlujbia8gn4qr094/E3_v3_0225_cutin_report.jpg?rlkey=2msodbd0zoegcvdl8k1m8e8rg&dl=0) |
-| ☑ | `REVIEW_v3/E3_v3_0412_cutin_door_285V.jpg` | 138.5 KB | 04:12: cut-in to the door at 285 V | [open](https://www.dropbox.com/scl/fi/i7vrn7h4l050a5mlrbeh0/E3_v3_0412_cutin_door_285V.jpg?rlkey=5kmqsuxaklb0at53033lrf4wg&dl=0) |
-| ☐ | `E3_FINAL_v3_0.5x.mp4` | 64.7 MB | 14:01.57 · −14.0 LUFS / −2.0 dBTP | next upload (upload rate limit) |
-| ☐ | `DIRECTOR_QC_E3.md` + `PACING_QC_FINAL_E3_v3.md` | — | QC report | next upload |
-| ☐ | `REVIEW_v3/E3_v3_0202_compare_slips.jpg` · `E3_v3_0920_stat60.jpg` · `fr_501.8.jpg` | — | stills | next upload |
+| ✓ | File | Size | Duration · resolution | Note | Link |
+|---|---|---|---|---|---|
+| ☑ | `E3_v3_REVIEW_0.5x.mp4` | 64.7 MB (64,658,569 B) | 14:01.57 · 960×540 · 30 fps · H.264 + AAC 48 kHz | −14.0 LUFS / −2.0 dBTP. A/V offset 0 ms (re-mux of the 13:15 file without the −21 ms itsoffset; same picture) | [open](https://www.dropbox.com/scl/fi/e5fmfiqb5e1yt1y3nizep/E3_v3_REVIEW_0.5x.mp4?rlkey=t0r08n7s135hrqdxlw6a1wskx&dl=0) |
+| ☑ | `E3_FINAL_v3_MIX_master.m4a` | 28.3 MB | 14:01.57 · AAC 256k 48 kHz stereo | mix: −13.9 LUFS / −2.1 dBTP | [open](https://www.dropbox.com/scl/fi/vsk0qwa9btmudpxo5cl04/E3_FINAL_v3_MIX_master.m4a?rlkey=joz68ojixmfdun8r8ojugat5n&dl=0) |
+| ☑ | `E3_subtitles_ar_v3.srt` | 20.8 KB | 218 cards · v3 clock | | [open](https://www.dropbox.com/scl/fi/n5vd47bqpw5hnq975s3kk/E3_subtitles_ar_v3.srt?rlkey=3jksk7nry0dlzfhz1sjpzyr7i&dl=0) |
+| ☑ | `DIRECTOR_QC_E3.md` | 9.5 KB | — | self-QC with corrections (P3 ⚠️, D1, S01, sync, numbers) | [open](https://www.dropbox.com/scl/fi/arwo8a0fve5g2jlukswin/DIRECTOR_QC_E3.md?rlkey=6dn095dzrjop0ygi1bnwdzag1&dl=0) |
+| ☑ | `PACING_QC_FINAL_E3_v3.md` | 2.8 KB | — | 285 cuts, WARN 6, frozen 0 | [open](https://www.dropbox.com/scl/fi/d255rlc8ugyuua4rczahf/PACING_QC_FINAL_E3_v3.md?rlkey=7ef3vuvpy5px3e09r2ojxi623&dl=0) |
+| ☑ | `DIRECTOR_PASS_skill.md` | 10.1 KB | — | skill, **PROVISIONAL** until the owner approves | [open](https://www.dropbox.com/scl/fi/af4if8lslvfwb9hcpx6jb/DIRECTOR_PASS_skill.md?rlkey=t87y1ug33vbic9b0rkn9xg6xr&dl=0) |
+| ☑ | `REVIEW_v3/E3_0225_before_v2_after_v3.jpg` | 124.6 KB | still | 02:25 red circle (v2) → cut-in (v3) | [open](https://www.dropbox.com/scl/fi/dt3lmunl095pviupju8wk/E3_0225_before_v2_after_v3.jpg?rlkey=nlxn95mfg6gf7stuwjr97aw4v&dl=0) |
+| ☑ | `REVIEW_v3/E3_v3_0225_cutin_report.jpg` | 112.1 KB | still | 02:25 v3 | [open](https://www.dropbox.com/scl/fi/ife3ozlujbia8gn4qr094/E3_v3_0225_cutin_report.jpg?rlkey=2msodbd0zoegcvdl8k1m8e8rg&dl=0) |
+| ☑ | `REVIEW_v3/E3_v3_0412_cutin_door_285V.jpg` | 138.5 KB | still | 04:12 cut-in, door at 285 V | [open](https://www.dropbox.com/scl/fi/i7vrn7h4l050a5mlrbeh0/E3_v3_0412_cutin_door_285V.jpg?rlkey=5kmqsuxaklb0at53033lrf4wg&dl=0) |
+| ☑ | `REVIEW_v3/E3_v3_0202_compare_slips.jpg` | 75.0 KB | 960×540 | 02:02 compare notes on paper slips | [open](https://www.dropbox.com/scl/fi/imr0ncqrclxm8j1rdnnmm/E3_v3_0202_compare_slips.jpg?rlkey=8ap8tyd9g2srpi9tctqrbb5d4&dl=0) |
+| ☑ | `REVIEW_v3/E3_v3_0822_KT_wala_marra.jpg` | 25.2 KB | 960×540 | 08:22 «ولا مرةً واحدة» on R18 (no person) | [open](https://www.dropbox.com/scl/fi/mut09rd5oh5qeyccg6xdy/E3_v3_0822_KT_wala_marra.jpg?rlkey=2ccc5ehiuzn37349oqdp5wa2i&dl=0) |
+| ☑ | `REVIEW_v3/E3_v3_0920_stat60.jpg` | 47.7 KB | 960×540 | 09:20 «٪٦٠ — أو أكثر» | [open](https://www.dropbox.com/scl/fi/yaca8ufibm3x81xgbak57/E3_v3_0920_stat60.jpg?rlkey=2wlrk2l4plujzlk11ht6rrqk3&dl=0) |
+| ☑ | `REVIEW_v3/E3_v3_handnote_labels_7.jpg` | 194.7 KB | 1920×1440 sheet | the 7 handwritten labels still in v3 (pending owner's call) | [open](https://www.dropbox.com/scl/fi/5wkx1bppxdyljbnn50w1m/E3_v3_handnote_labels_7.jpg?rlkey=duccahhkebl4zmfrtxxr9lm9z&dl=0) |
+| ☐ | 1080p master (`E3_v3_REVIEW_1080p`, in <100 MB parts) | — | 14:01.57 · 1920×1080 | rendering in resumable chunks (13 × 70 s) | after render |
 
-## E3: «ماذا تقول الأشرطة؟» (Rough Cut v2, superseded by FINAL_v3)
+## E3: «ماذا تقول الأشرطة؟» (Rough Cut v2: kept, superseded by v3 review)
 
 | ✓ | File | Size | Timecode | Link |
 |---|---|---|---|---|

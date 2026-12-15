@@ -1,4 +1,6 @@
-# DIRECTOR QC — E3 «ماذا تقول الأشرطة؟» — Final v3
+# DIRECTOR QC — E3 «ماذا تقول الأشرطة؟» — Review cut v3 (NOT approved final)
+
+> **Status (owner, 2026-12-15 ~16:20).** v3 is a **review cut** until the owner has watched the whole video and given a verdict. This report is my self-check, not an approval.
 
 > **When.** 2026-12-15, after the owner's notes on Rough Cut v2.
 > **Method.** `docs/skills/riwaq-documentary/DIRECTOR_PASS.md`, §7 template.
@@ -23,7 +25,7 @@
 |---|---|---|---|
 | P1 | Mean shot length | **2.91 s** (target 2.6–3.0); max 4.89 s; 3 shots < 1.6 s (E3-013 board sweep 1.37, E3-026 title splice 1.13, E3-095 coat 1.28). These are inherited quick beats from v2, not flashes. | ✅ |
 | P2 | Density | focus move max gap 18.7 s (≤ 20) · card 35.5 s (≤ 40) · 8.4 img/min · max technique CUT 24.3 % (≤ 25 %) | ✅ |
-| P3 | Marks | 0 circles / hands / freehand notes. Every cut-in frames a listed subject; no faces; no cut-ins on Pexels. | ✅ |
+| P3 | Marks | **Correction:** the 32 v2 HL overlays (29 hand notes + 3 circles) are gone, but **7 handwritten HandNote labels are still rendered** by the Prints/Steps/Switchboard/Tracks shot types: E3-027 «لا يشبه الحكاية» 01:13 · E3-084 «يضغط — يقرأ الإجابة» 03:50 · E3-087 «٧٥ — تأوّه» 03:58 · E3-091 «٣٣٠ — صمت» 04:14 · E3-151 «صديقان أو قريبان» 07:08 · E3-206 «أرجو أن تستمر» 09:53 · E3-261 «يتوقف عند ١٥٠ فولت» 12:31 (sheet `review/E3_v3_handnote_labels_7.jpg`). Two more "hand" items are image content, not overlays: E3-027 red line in the print, E3-057 a hand circling an ad. Pending the owner's call: keep, convert to typeset captions, or delete. Every cut-in frames a listed subject; no faces; no cut-ins on Pexels. | ⚠️ |
 | P4 | Text over people | «ولا مرةً واحدة» moved onto R18 (the switch row) and «الطاعة حقيقية» onto R34 (an empty lab). Every KT bed was reviewed. | ✅ |
 | P5 | Frozen frames (pacing_qc) | 0; RED only on the end screen (deliberate); WARN 28 → 6 | ✅ |
 | A1 | Loudness (final AAC) | **−13.9 LUFS** · LRA 3.1 | ✅ |
@@ -33,7 +35,7 @@
 | A5 | Silences | 2 held (L50 the finding, L67 after the Sassen quote). Level inside a held silence ≈ −45 dBFS (room tone). Longest span below −60 dBFS = 0.0 s. None longer than 1.6 s. | ✅ |
 | A6 | L30 splice | ±0.9 LU against neighbours; edges click-free | ✅ |
 | E1 | Ethics and facts | No screams, Yale audio, Eichmann's face or voice, symbols, or AI images of real people. 26 of 40 throughout. 48.4 % stated with its definition. Poland: the 150 V cap is shown. C06 fixed. | ✅ |
-| D1 | Delivery | Dropbox `/Riwaq/E3_THE_OBEDIENCE_TAPES/FINAL_v3/` + `UPLOAD_INVENTORY_E3.md` (every link) | ✅ |
+| D1 | Delivery | Dropbox `/Riwaq/E3_THE_OBEDIENCE_TAPES/FINAL_v3/` + `UPLOAD_INVENTORY_E3.md` (every link). **Correction:** marked ✅ at 13:15 while the mp4 and this report were still not uploaded; uploaded in the 16:30 delivery. | ✅ (16:30) |
 
 ## 3. Pacing QC (render)
 
@@ -64,4 +66,6 @@ The protest ladder (75 → 150 → 285 V) is a **declared sequence**: clicks ris
 ## 5. Known limits (open, not hidden)
 
 - **Delivery resolution.** The file is 960×540 (0.5×). Sandbox upload is capped at 100 MB, and a 1080p render takes about 3–4 h on 2 CPUs. The full-resolution master render is the same command without `--scale=0.5`; it is a publish step and changes no content.
-- S01 (MIT PDF): chunks 3–4 were not read. C06 was decided on S01 pp. 1–3 plus S02.
+- ~~S01 (MIT PDF): chunks 3–4 were not read.~~ **Closed 16:30:** S01 read in full (chunks 0–4). Table 2 confirms 300 V ×5, 315 ×4, 330 ×2, 345/360/375 ×1, 450 ×26 → C05 (26/40, "nobody stopped before 300 V") ✅. The intro names the 1933–45 mass killings "on command" → C33 now fully verified on S01 (the Eichmann link itself is S02/1974; the 1963 paper doesn't name him). Discussion/tension pages (sweating, nervous laughter, observers behind one-way mirrors, the 13 explanatory features) contain no number the script uses and **don't contradict any script line**. No change to VO or picture.
+- **A/V sync (16:30).** Audio vs the VO master, envelope cross-correlation at 9 points 5…805 s: the 13:15 mux had a constant **−20 ms** (audio early; caused by an unneeded `-itsoffset -0.021333`, the AAC priming was already compensated). Re-muxed without it → **0 ms at every point (r 0.94–0.96), no drift** after the silences and the L30 splice. Picture side: all 79 line-first shots start exactly on their cue onset (max |Δ| = 0.000 s); SRT cards are on cue boundaries (31 of 218 are intra-cue splits of long cues, by design). VO length is 826.57 s vs v2 825.90 s (+0.67 s from the L30 re-voice and silence redesign); picture was rebuilt on the v3 cue sheet, so this does not shift sync.
+- **Numbers reconciled.** Marks: v2 had 32 HL rows (the "35" in my earlier note also counted 3 descriptive rows whose hand marks are part of the image). SFX: 107 v2 spots − 28 that disappeared together with the 32 deleted HL rows (quill_scratch ×26, typewriter bell ×2, never logged as drops) = 79 − 29 documented drops = **50**.

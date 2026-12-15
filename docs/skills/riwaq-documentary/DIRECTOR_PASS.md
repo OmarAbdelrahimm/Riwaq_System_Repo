@@ -1,5 +1,7 @@
 # DIRECTOR_PASS — the finishing pass, picture + sound (Riwaq house skill)
 
+> ⚠️ **PROVISIONAL (owner, 2026-12-15 ~16:20).** Not a fixed standard for future episodes until the owner has watched E3 v3 in full and approved the result. Rules here may change with that verdict.
+
 > Written 2026-12-15 after the owner's notes on E3 Rough Cut v2: «المزيكا ممتازة… الـSFX محتاجة حس مخرج…
 > السكتات كمان… الدايرة الحمرا ملهاش معنى… سرّع إيقاع المونتاج». Sources: pro post-production practice
 > (dialogue-first mixing, documentary sound design, annotation conventions) and the opendubstage
