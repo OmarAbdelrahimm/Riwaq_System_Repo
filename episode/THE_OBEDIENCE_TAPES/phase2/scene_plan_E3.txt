@@ -51,7 +51,7 @@ MG | M02 | [dots total=136 lit=136 cols=17] 136 small reels fill RTL on paper | 
 TL | B02 | [tl hi=2026] Timeline jumps 1961 → 2026 | whoosh_air_03 | -
 L10
 MG | B05 | [tracks mode=plain splice] Signature «المساران» draws: two tracks, teacher above, learner below | splice_cut_01 | -
-STOCK | P02+P06 | [prints] Reel + headphones prints, a red hand line across | room_drop_01 | لا يشبه الحكاية
+STOCK | P02+P06 | [prints] Reel + headphones prints, a red hand line across | room_drop_01 | -
 L11
 FX | R16+R17+R15 | [deal] Courtroom prints dealt: gallery · transcripts · the booth | courtroom_tone_loop | -
 FX | R15 | [fp x=.6 y=.45] The empty glass booth emerges from the dark | - | -
@@ -87,7 +87,7 @@ CUT | R02 | [cut fx=0.58 fy=0.6 z=1.32] Cut-in (rhythm): the lit doorway | - | -
 FX | R03 | [fp x=.5 y=.6] Down into the basement room: the chair waits | - | ستانلي ميلغرام — ٢٧ عامًا
 L19
 ARC | R10 | [kb fx=.45 fy=.45 z=1.12] Typed pages on a desk (unreadable) — the link he would draw | - | -
-CUT | R10 | [cut fx=0.45 fy=0.75 z=1.32] Cut-in: the typed report | - | -
+CUT | R10 | [cut fx=0.5 fy=0.7 z=1.7] Cut-in: the typed report (v4: reframed — the typewriter's brand plate stays out of frame) | - | -
 L20
 KB | R01 | [kb fx=.62 fy=.45 z=1.14] The teacher's face turned away, hand on the panel | - | -
 CUT | R01 | [cut fx=0.58 fy=0.32 z=1.32] Cut-in (rhythm): the grey coat and clipboard | - | -
@@ -123,21 +123,21 @@ CUT | R18 | [cut fx=0.4 fy=0.4 z=1.26] Cut-in (rhythm): the lit lamps | - | -
 MG | M01 | [shock lit=30 focus=30] The last two switches: XXX glows red | impact_soft_low | -
 KT | B01 | [kt] XXX, the last two switches — on photo bed (R18) | - | XXX
 L26
-PC | B06 | [steps hi=0] Five-step card draws on laid paper, empty | page_flip_01 | -
+PC | B06 | [steps hi=0 mode=slots] Five numbered slots appear one by one on «خمسُ خطوات بالترتيب» — the labels come with the narration | page_flip_01 | -
 CUT | R28 | [cut fx=0.27 fy=0.25 z=1.32] Cut-in: the microphone — step one | - | -
 CUT | R01 | [cut fx=0.3 fy=0.66 z=1.32] Cut-in: the switch row — the teacher judges | - | -
 FX | R18 | [lift x=.35 y=.3 w=.3 h=.3] A blank label plate lifts from the switch row | - | يعلن الفولت
 CUT | R18 | [cut fx=0.4 fy=0.4 z=1.26] Cut-in (rhythm): the lit lamps | - | -
-PC | B06 | [steps hi=5] Steps ④ and ⑤ tick in — the full sequence | switch_click_02 | يضغط — يقرأ الإجابة
+PC | B06 | [steps hi=5] Steps ④ and ⑤ tick in — the full sequence | switch_click_02 | -
 L27
 PC | B06 | [steps hi=5 mode=hold] All five steps hold; gold light sweep | riser_1s | -
 CUT | R19 | [cut fx=0.48 fy=0.35 z=1.32] Cut-in: the procedure on the clipboard | - | -
 L28
-MG | M01 | [shock lit=5 focus=5 labels] 75 V lamp — first protest marker on the board | switch_click_02 | ٧٥ — تأوّه
-MG | B05 | [tracks mode=red] Learner track starts to jag at each red shock line | - | -
-CUT | R21 | [cut fx=0.52 fy=0.37 z=1.32] Cut-in: the wall speaker — 150 V | switch_click_02 | -
-CUT | R31 | [cut fx=0.52 fy=0.4 z=1.32] Cut-in: the closed door — 285 V (nothing shown, nothing heard) | switch_click_01 | -
-MG | B12 | [tracks mode=flat] After 330 V the learner track goes flat | room_drop_01 | ٣٣٠ — صمت
+MG | M01 | [shock lit=5 focus=5 labels ver=voice] 75 V lamp — first protest marker on the board | switch_click_02 | ٧٥ — تأوّه
+MG | B05 | [tracks mode=red ver=voice] Learner track starts to jag at each red shock line | - | -
+CUT | R21 | [cut fx=0.52 fy=0.37 z=1.32 ver=voice] Cut-in: the wall speaker — 150 V | switch_click_02 | -
+CUT | R31 | [cut fx=0.52 fy=0.4 z=1.32 ver=voice] Cut-in: the closed door — 285 V (nothing shown, nothing heard) | switch_click_01 | -
+MG | B12 | [tracks mode=flat ver=voice] After 330 V the learner track goes flat | room_drop_01 | ٣٣٠ — صمت
 L29
 KB | R04 | [kb fx=.5 fy=.3 z=1.15] The grey coat, still | - | -
 CUT | R04 | [cut fx=0.4 fy=0.5 z=1.32] Cut-in (rhythm): the coat and clipboard | - | -
@@ -147,19 +147,19 @@ KT | B01 | [kt] The last prod in Amiri, heavy | impact_soft_low | ليس لدي�
 L30
 STOCK | P08 | [prints] Pocket stopwatch print on laid paper — before the experiment | - | -
 CUT | R29 | [cut fx=0.6 fy=0.55 z=1.32] Cut-in: the forms and pens — the predictions | - | -
-MG | M02 | [dots total=1000 lit=1 cols=50] 1000 tiny figures, one lit red | - | واحد من كل ألف
 FX | R02 | [fp x=.5 y=.4] The university at dusk — the experts' confidence | - | -
 CUT | R02 | [cut fx=0.58 fy=0.6 z=1.32] Cut-in (rhythm): the lit doorway | - | -
+MG | M02 | [dots total=1000 lit=1 cols=50] 1000 tiny figures, one lit red | - | واحد من كل ألف
 L31
 TL | B02 | [tl hi=1963] Timeline: 1963, the paper | typewriter_short | ١٩٦٣
-MG | M02 | [dots total=40 lit=26 cols=10] 26 of 40 fill RTL | - | ٢٦ / ٤٠
+MG | M02 | [dots total=40 lit=26 cols=10 ver=wall] 26 of 40 fill RTL | - | ٢٦ / ٤٠
 FX | R01 | [loupe x=.3 y=.62 x2=.42 y2=.6] Loupe crosses the panel to the far end (AI upscale) | switch_click_01 | -
 CUT | R01 | [cut fx=0.3 fy=0.66 z=1.32] Cut-in (rhythm): the switch row | - | -
-MG | M05 | [stat v=65%] Split-flap ٪٦٥ | impact_soft_bright | -
+MG | M05 | [versus show=1] Versions card, row 1: the wall-pounding version (Milgram 1963) — ٢٦ من ٤٠ · ٦٥٪ | impact_soft_bright | -
 L32
-MG | B05 | [tracks mode=red] Learner track audible through the wall (voice-feedback) | - | -
-MG | M02 | [dots total=40 lit=25 cols=10] 25 of 40 | - | ٢٥ / ٤٠
-FX | R21 | [lift x=.38 y=.25 w=.25 h=.35] The wall speaker lifts off the wall | - | -
+MG | B05 | [tracks mode=red ver=voice] Learner track audible through the wall (voice-feedback) | - | -
+MG | M05 | [versus show=2] Row 2 joins under row 1: the audible-protest version (Milgram 1974, Cond. 2) — ٢٥ من ٤٠ · ٦٢٫٥٪ | - | -
+MG | M05 | [versus show=2 cont] The two rows hold — reading time on a phone (continuation of the previous shot, no re-animation) | - | -
 CUT | R21 | [cut fx=0.52 fy=0.37 z=1.32] Cut-in (rhythm): the wall speaker | - | -
 L33
 STOCK | P09 | [prints] Newspapers — the number enters books and films | paper_rustle_short | -
@@ -177,7 +177,7 @@ KT | B01 | [kt] - on photo bed (R04) | - | المسؤول دائمًا شخصٌ 
 PX | R24 | [px dir=l] The ordinary men again — comfort in the explanation | - | -
 CUT | R24 | [cut fx=0.62 fy=0.55 z=1.32] Cut-in (rhythm): the waiting men | - | -
 L36
-MG | M05 | [stat v=65%] The ٪٦٥ tiles hold, then a light sweep passes behind | - | -
+MG | M05 | [stat v=65%] The ٪٦٥ tiles hold, then a light sweep passes behind | - | نسخة الطرق على الحائط — ١٩٦٣
 FX | R08 | [fp x=.5 y=.6 splice] Behind the number: archive boxes | splice_cut_01 | -
 CUT | R08 | [cut fx=0.62 fy=0.45 z=1.32] Cut-in (rhythm): the shelved boxes | - | -
 
@@ -202,19 +202,19 @@ TL | B02 | [tl hi=1962 n=2] Timeline: 1962 | typewriter_short | ١٩٦٢
 KB | R10 | [kb fx=.5 fy=.45 z=1.15] The typed unpublished report on the desk | - | -
 CUT | R10 | [cut fx=0.3 fy=0.38 z=1.32] Cut-in (rhythm): the typewriter | - | -
 FX | R10 | [lift x=.3 y=.25 w=.4 h=.3] A paragraph lifts off the page (unreadable) | paper_rustle_short | تقرير موراتا
-CUT | R10 | [cut fx=0.45 fy=0.75 z=1.32] Cut-in (rhythm): the typed pages | - | -
+CUT | R10 | [cut fx=0.5 fy=0.7 z=1.7] Cut-in (rhythm): the typed pages (v4 reframe, no brand plate) | - | -
 CUT | R18 | [cut fx=0.4 fy=0.4 z=1.26] Cut-in: the lit lamps — did they believe it? | - | -
 L41
 MG | M02 | [dots total=23 lit=18 cols=23] 18 of 23 versions light up | - | ١٨ / ٢٣
 KB | R22 | [kb fx=.5 fy=.6 z=1.12] The historian's desk — variation after variation (dp3) | - | -
-CUT | R10 | [cut fx=0.45 fy=0.75 z=1.32] Cut-in: the report pages | - | -
+CUT | R10 | [cut fx=0.5 fy=0.7 z=1.7] Cut-in: the report pages (v4 reframe, no brand plate) | - | -
 L42
 PX | R08 | [px dir=l] Boxes in the archive dark — sixty years | - | -
 TL | B02 | [tl hi=2020 n=2] Timeline glides 1962 → 2020 | whoosh_air_03 | -
 FX | R22 | [fp x=.5 y=.5] The researcher's desk lit: piles, boxes, lamp | - | جينا بيري
 L43
 PC | B13 | [book author=Gina_Perry title=Behind_the_Shock_Machine pub=Scribe year=2012] Catalogue card for Perry's book — typography only, no cover art | typewriter_short | بيري — ٢٠١٢
-MG | B05 | [tracks mode=plain] Two tracks drawn close together — friends or relatives | - | صديقان أو قريبان
+MG | B05 | [tracks mode=plain] Two tracks drawn close together — friends or relatives | - | -
 KB | R27 | [kb fx=.43 fy=.43 z=1.14] Two hands meet — people who knew each other (dp3) | - | -
 CUT | R27 | [cut fx=0.43 fy=0.43 z=1.32] Cut-in (rhythm): the handshake | - | -
 MG | M02 | [dots total=20 lit=3 cols=10] 3 of 20 (attributed to Perry) | - | ٣ / ٢٠ — بحسب بيري
@@ -256,9 +256,9 @@ MG | M05 | [stat v=48.4%] Split-flap ٪٤٨٫٤ | impact_soft_bright | من ال
 FX | R14 | [loupe x=.4 y=.55 x2=.6 y2=.5] Loupe along the waveform on the laptop | - | -
 CUT | R14 | [cut fx=0.27 fy=0.62 z=1.32] Cut-in (rhythm): the headphones | - | -
 L52
+MG | B05 | [tracks mode=overlap] v4 (re-voiced line, 7.1 s): the overlap opens the line — teacher track starts the next question while the learner track still jags | - | -
+CUT | R28 | [cut fx=0.27 fy=0.25 z=1.32] Cut-in: the microphone — the next question being read | - | -
 STOCK | P04+P05 | [prints] Two reel-deck prints on paper — what the tape kept | tape_start_01 | -
-MG | B05 | [tracks mode=overlap] Teacher track starts the next question while the learner track still jags — red overlap | riser_1s | -
-CUT | R21 | [cut fx=0.52 fy=0.37 z=1.32] Cut-in: the speaker — the protest still coming through | - | -
 L53
 FX | R21 | [fp x=.45 y=.42] Focus pull to the wall speaker — the voice that will not answer | - | -
 CUT | R21 | [cut fx=0.52 fy=0.37 z=1.32] Cut-in (rhythm): the wall speaker | - | -
@@ -266,14 +266,14 @@ CUT | R28 | [cut fx=0.27 fy=0.25 z=1.32] Cut-in: the microphone again — a memo
 MG | B05 | [tracks mode=overlap] Overlap again, slower | - | -
 FX | R18 | [fp x=.55 y=.45] Macro: the next lamp lights | switch_click_01 | -
 L54
-MG | M05 | [stat v=29%] ٪٢٩ — the finishers | - | من دورات الاحتجاج
 KB | R30 | [kb fx=.66 fy=.75 z=1.12] The coding sheet — counted cycle by cycle (dp3) | - | -
+MG | M05 | [stat v=29%] ٪٢٩ — the finishers (Table 4: .287; the paper's text says 28.4 % → «نحو», as the VO) | - | نحو — من دورات الاحتجاج
 KT | B01 | [kt] The refusers — on photo bed (R24) | - | الرافضون: أقلّ من ١٠٪
 FX | B11+R01+R24 | [compare] Finishers / refusers | - | أكملوا / رفضوا
 L55
 MG | B12 | [tracks mode=flat] Learner track flat | room_drop_01 | -
-MG | M05 | [stat v=60%] ٪٦٠ or more, after the silence | - | أو أكثر — بعد صمت المتعلّم
 FX | R31 | [fp x=.5 y=.45] The closed door to the learner's room — silence | - | -
+MG | M05 | [stat v=60%] ٪٦٠ or more, after the silence | - | أو أكثر — بعد صمت المتعلّم
 CUT | R31 | [cut fx=0.52 fy=0.4 z=1.32] Cut-in (rhythm): the lit door window | - | -
 L56
 KT | B01 | [kt] The paradox on laid paper | riser_1s | الرافضون كانوا أكثرَ التزامًا
@@ -285,7 +285,7 @@ L57
 KB | R04 | [kb fx=.5 fy=.32 z=1.16] The grey coat — does nothing | - | -
 KB | R19 | [kb fx=.5 fy=.5 z=1.18] Clipboard, stopwatch — no correction written | stopwatch_tick_loop | -
 CUT | R19 | [cut fx=0.68 fy=0.42 z=1.32] Cut-in: the stopwatch — nobody corrected it | - | -
-STOCK | P01+P06 | [prints] Recorder and headphones prints — the phrase, again and again | - | أرجو أن تستمر
+STOCK | P01+P06 | [prints] Recorder and headphones prints — the phrase, again and again | - | -
 L58
 KT | B03 | [quote stress=علمية] The researchers' reading as a quote slip | - | لم يعد تجربةً علمية
 KB | R01 | [kb fx=.4 fy=.55 z=1.15] The room, cold light | fluorescent_hum_loop | -
@@ -350,7 +350,7 @@ KT | B01 | [kt] - on laid paper | - | الحكاية أبسط من التسجي�
 
 ## ───────── الحكم (06_verdict) ─────────
 L70
-KT | B01 | [kt] The question, then a red «لا» | impact_soft_low | كذبة؟ لا
+KT | B01 | [kt reveal=vo] The question, then a red «لا» on the spoken «لا» (no hit: the beat before it is the emphasis) | impact_soft_low | كذبة؟ لا
 L71
 FX | R18 | [fp x=.75 y=.45] Focus pull down the lit switch row — still true | switch_click_01 | -
 CUT | R18 | [cut fx=0.4 fy=0.4 z=1.26] Cut-in (rhythm): the lit lamps | - | -
@@ -368,8 +368,8 @@ MG | B05 | [tracks mode=overlap] The overlap — the shape | - | -
 L74
 PC | B06 | [steps hi=5 skip=1 mode=check] One step falls | - | -
 PC | B06 | [steps hi=5 skip=1,3,5 mode=check] Then another, then another | - | -
-KB | R04 | [kb fx=.5 fy=.3 z=1.14] Authority silent | - | -
-CUT | R21 | [cut fx=0.52 fy=0.37 z=1.28] Cut-in: the speaker — attention wearing away | - | -
+MG | M04 | [deck] The deck turns — «هذا ما سجّلته الأشرطة» (what was recorded) | - | -
+KB | R01 | [kb fx=.62 fy=.45 z=1.14] The teacher's face turned away — the tape cannot show why | - | -
 L75
 FX | R24 | [fp x=.3 y=.5] The men who said no — authority still legitimate | - | -
 KB | R01 | [kb fx=.6 fy=.5 z=1.12] The men who went on | - | -

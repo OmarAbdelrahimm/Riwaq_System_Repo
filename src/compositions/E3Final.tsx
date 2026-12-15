@@ -8,7 +8,8 @@ import {
   ShockBoard, DotGrid, RadialSessions, ReelDeck, BigStat,
 } from "../components/doc";
 import { TwoTracks, StepsCard, VersionsBars, TranscriptPages, AdSlip, TapeSplice, type TrackMode } from "../components/doc/Tape";
-import shotsJson from "../../episode/THE_OBEDIENCE_TAPES/phase2/scene_map.json";
+// v3 is frozen (2026-12-15): it reads the v3 snapshot; v4 lives in E3FinalV4.tsx on phase2/scene_map.json
+import shotsJson from "../../episode/THE_OBEDIENCE_TAPES/v3_snapshot/scene_map.json";
 
 /**
  * E3 «ماذا تقول الأشرطة؟ ميلغرام بعد 65 عامًا» — rough cut → final composition.

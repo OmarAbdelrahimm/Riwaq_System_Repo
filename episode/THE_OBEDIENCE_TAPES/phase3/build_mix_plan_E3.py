@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""E3 mix plan v3 (director pass, 2026-12-15): VO + scene-level score (unchanged levels; owner: «المزيكا ممتازة»)
+"""E3 mix plan v4 (premium review, 2026-12-15; v3 copy frozen in v3_snapshot/) — was: v3 (director pass): VO + scene-level score (unchanged levels; owner: «المزيكا ممتازة»)
 + tiered, placed, faded SFX + typed silences + room-tone floor, all from scene_map.json + phase1/silence_plan.json.
 
 Rules applied here (docs/skills/riwaq-documentary/DIRECTOR_PASS.md §3–§5):
@@ -34,7 +34,7 @@ EP = os.path.dirname(HERE)
 ROOT = os.path.dirname(os.path.dirname(EP))
 SFX = os.path.join(ROOT, "public/projects/THE_OBEDIENCE_TAPES/sfx")
 VO = os.path.join(ROOT, "public/projects/THE_OBEDIENCE_TAPES/vo/E3_VO_MASTER.mp3")
-OUT_DIR = "/tmp/e3/mix"
+OUT_DIR = "/tmp/e3/mix_v4"  # v4: never overwrite the v3 stems (/tmp/e3/mix_v3)
 SIL = json.load(open(os.path.join(EP, "phase1", "silence_plan.json"), encoding="utf-8"))
 VO_END = SIL["vo_end"]
 PICTURE_END = round(VO_END + 15, 3)
@@ -53,6 +53,9 @@ CLASS = {  # name prefix → (class, default tier)
     "splice_cut": ("splice", "transition"), "room_drop": ("tension", "tension"),
     "paper": ("paper", "texture"), "page_flip": ("page", "texture"), "typewriter": ("type", "texture"), "quill": ("pen", "texture"),
 }
+# v4 sync overrides (absolute v4 seconds, measured on the VO envelope): the sound sits where the word/event is
+AT = {"E3-174": 497.65,   # step ④: in the comma pause «الخطوة الرابعة، | الصعقة» (was 497.369, inside «الرابعة»)
+      "E3-175": 501.95}   # «ولا مرةً واحدة.» ends 501.91 → the hit closes the phrase and opens the 1.4 s held silence (was 501.444, mid-word)
 CUT_SFX = ("whoosh", "riser", "reverse_swell", "stamp")  # stingers + stamps with no visible stamp: removed
 # director decisions per shot (shot_id → tier or None = drop). Reason in the comment = the test "why is it there?"
 DECIDE = {
@@ -60,18 +63,19 @@ DECIDE = {
     "E3-055": None,          # same — «حتى ضدّ ضميره؟» lands on the voice
     "E3-077": "spot",        # XXX: the last two switches — a dry click, not a boom
     "E3-096": None,          # «ليس لديك خيارٌ آخر»: the climax score carries it; a hit would cheapen the prod
-    "E3-174": "hero",        # step ④ — the episode's one hard sound (the switch)
+    # E3-174: v4 → declared SEQUENCE (quiet dry switch in the comma pause), see SEQUENCE + AT
     "E3-175": "hero",        # «ولا مرةً واحدة» — the one hero impact, then the held silence
     "E3-202": "hero",        # «ثم قالوا: لا.» — the refusers' no
     "E3-239": None,          # Eichmann's conviction: the silence is the comment
-    "E3-254": "hero",        # «كذبة؟ لا» — the verdict
+    "E3-254": None,          # v4: «كذبة؟ لا» — the 0.8 s beat + the red «لا» on the spoken word are the emphasis; a hit 2.5 s early stacked a third
     "E3-104": None,          # loupe over switches 40 s after the ladder — redundant
     "E3-281": None,          # comment prompt: no pen on screen
     "E3-027": None, "E3-177": None,   # tension swells too close to a hero / a held silence
-    "E3-106": "spot", "E3-179": "spot",  # split-flap numbers settle: a dry mechanical hit (visible source)
+    "E3-106": None,          # v4: versions card has no mechanical event — no sound without a visible source
+    "E3-179": "spot",        # split-flap ٪٤٨٫٤ settles: a dry mechanical hit (visible source)
 }
 # declared sequences: the protest ladder (one click per protest step, rising) — exempt from spacing/class rules
-SEQUENCE = {"E3-087": -21, "E3-089": -18, "E3-090": -15, "E3-091": None,
+SEQUENCE = {"E3-174": -19, "E3-087": -21, "E3-089": -18, "E3-090": -15, "E3-091": None,
             "E3-179": -19}  # + ٪٤٨٫٤ split-flap settling: the finding's number gets its dry click, quieter than ٪٦٥  # E3-091 → tension swell (learner falls silent)
 AMB_LUFS = {"fluorescent_hum_loop": -40, "courtroom_tone_loop": -38, "reel_spin_loop": -42, "stopwatch_tick_loop": -39,
             "drone_tension_low": -36}
@@ -153,6 +157,8 @@ for i, s in enumerate(shots):
     off = event_offset(s)
     lo, hi = s["start"] + (0.0 if tier == "transition" else 0.4), s["end"] - 0.4
     at = s["start"] + off if tier == "transition" else min(max(s["start"] + off, lo), max(lo, hi))
+    if sid in AT:
+        at = AT[sid]
     o = near_onset(at)
     if o is not None and tier not in ("hero", "transition") and not seq:
         earlier = o - 0.55
@@ -213,7 +219,7 @@ end_screen = dict(o, start=VO_END, src_offset=round(VO_END - o["start"], 3), fad
                   label=o["label"] + " [end screen lift]")
 o.update(end=VO_END + 0.25, fade_out=0.25)
 plan["music"].append(end_screen)
-plan["note"] = ("E3 FINAL v3 MIX — VO voice-03 (L30 re-voiced) + original scene-level score + tiered forged SFX + typed "
+plan["note"] = ("E3 v4 PREMIUM REVIEW MIX — VO voice-03 (L30 + L52 + L74 re-voiced) + original scene-level score + tiered forged SFX + typed "
                 "silences + room tone. −14 LUFS (WAV −13.8 → AAC ≈ −14) / limiter −2 dBTP / 48 kHz. 100 % original audio.")
 plan["dropped_sfx"] = [{"shot": a, "sfx": b, "why": c} for a, b, c in sorted(dropped)]
 dst = os.path.join(HERE, "mix_plan_E3.json")

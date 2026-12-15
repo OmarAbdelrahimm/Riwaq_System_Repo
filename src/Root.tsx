@@ -9,6 +9,7 @@ import { CoffeeStyleBible } from "./compositions/CoffeeStyleBible";
 import { ObedienceStyleBible } from "./compositions/ObedienceStyleBible";
 import { E3MGBench } from "./compositions/E3MGBench";
 import { E3Final, E3_DURATION_S } from "./compositions/E3Final";
+import { E3FinalV4, E3V4_DURATION_S } from "./compositions/E3FinalV4";
 import { E1RoughCut, E1_RC_DURATION_S } from "./compositions/E1RoughCut";
 import { E1Final, E1_FINAL_DURATION_S } from "./compositions/E1Final";
 import { E2Final, E2_DURATION_S } from "./compositions/E2Final";
@@ -106,6 +107,15 @@ export const RemotionRoot: React.FC = () => {
       id="E3Final"
       component={E3Final as React.ComponentType<any>}
       durationInFrames={Math.round(30 * E3_DURATION_S)}
+      fps={30}
+      width={1920}
+      height={1080}
+      defaultProps={{ brand }}
+    />
+    <Composition
+      id="E3FinalV4"
+      component={E3FinalV4 as React.ComponentType<any>}
+      durationInFrames={Math.round(30 * E3V4_DURATION_S)}
       fps={30}
       width={1920}
       height={1080}

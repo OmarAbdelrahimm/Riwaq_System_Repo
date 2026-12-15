@@ -111,7 +111,8 @@ export const TwoTracks: React.FC<{ mode?: TrackMode; dur?: number; labels?: [str
 
 export const STEP_LABELS = ["يقرأ السؤال", "يحكم على الإجابة", "يعلن الفولت", "يضغط المفتاح", "يقرأ الإجابة الصحيحة"];
 /** hi = steps lit (progressive) · skip = 1-based steps that drop out (struck in red) · mode list|hold|only|check */
-export const StepsCard: React.FC<{ hi?: number; skip?: number[]; mode?: "list" | "hold" | "only" | "check"; dur?: number }> = ({ hi = 5, skip = [], mode = "list", dur = 4 }) => {
+/** v4: mode "slots" = five numbered slots appear one by one (RTL) from `slotsAt` s, labels hidden until the VO names them */
+export const StepsCard: React.FC<{ hi?: number; skip?: number[]; mode?: "list" | "hold" | "only" | "check" | "slots"; dur?: number; slotsAt?: number }> = ({ hi = 5, skip = [], mode = "list", dur = 4, slotsAt }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { color, headlineFont, bodyFont } = useTheme();
@@ -127,6 +128,15 @@ export const StepsCard: React.FC<{ hi?: number; skip?: number[]; mode?: "list" |
           const k = skip.includes(n) ? prog(frame, fps, 0.6 + skip.indexOf(n) * Math.min(0.7, dur / 6), 1.0 + skip.indexOf(n) * Math.min(0.7, dur / 6), DRAW_EASE) : 0;
           const key = n === 4;
           const sweep = mode === "hold" ? Math.max(0, 1 - Math.abs(prog(frame, fps, 0.4, Math.min(2.4, dur * 0.7)) * 6 - (i + 0.5)) / 1.2) : 0;
+          if (mode === "slots") {
+            const t0 = (slotsAt ?? dur * 0.5) + i * 0.22;
+            const sa = prog(frame, fps, t0, t0 + 0.35, DOC_EASE);
+            return (
+              <div key={l} style={{ position: "relative", width: 300, height: 320, background: "linear-gradient(175deg,#f7efdd,#eadcbf)", boxShadow: "0 14px 28px rgba(0,0,0,.22)", borderRadius: 6, opacity: 0.25 + 0.75 * sa, transform: `translateY(${(1 - sa) * 30}px)`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <div style={{ width: 120, height: 120, borderRadius: 60, border: `4px solid ${key ? color("seal_red") : color("sepia_archive")}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: headlineFont, fontSize: 80, color: key ? color("seal_red") : color("ink_deep") }}>{D[i]}</div>
+              </div>
+            );
+          }
           return (
             <div key={l} style={{ position: "relative", width: 300, height: 320, background: lit ? "linear-gradient(175deg,#f7efdd,#eadcbf)" : "rgba(247,239,221,.35)", boxShadow: lit ? `0 14px 28px rgba(0,0,0,.28), 0 0 0 ${key ? 4 : 0}px ${color("seal_red")}` : "none", borderRadius: 6, opacity: (lit ? 1 : 0.45) * (isNew ? a : 1) * (1 - 0.55 * k), transform: `translateY(${isNew ? (1 - a) * 40 : 0}px)`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 18, filter: `brightness(${1 + 0.18 * sweep})` }}>
               <div style={{ width: 92, height: 92, borderRadius: 46, border: `3px solid ${key ? color("seal_red") : color("sepia_archive")}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: headlineFont, fontSize: 60, color: key ? color("seal_red") : color("ink_deep") }}>{D[i]}</div>
@@ -147,7 +157,8 @@ export const VERSIONS = [
   { id: "touch", label: "اللمس", v: 30 },
   { id: "perry", label: "أقارب — بحسب بيري", v: 15 },
 ];
-export const VersionsBars: React.FC<{ hi?: string; dur?: number }> = ({ hi, dur = 4 }) => {
+/** v4 options: `fast` = all rows drawn within ~1.3 s (phone reading time); `labels` = per-id label override */
+export const VersionsBars: React.FC<{ hi?: string; dur?: number; fast?: boolean; labels?: Record<string, string> }> = ({ hi, dur = 4, fast = false, labels }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { color, bodyFont, headlineFont } = useTheme();
@@ -156,12 +167,13 @@ export const VersionsBars: React.FC<{ hi?: string; dur?: number }> = ({ hi, dur 
   return (
     <AbsoluteFill>
       {rows.map((r, i) => {
-        const k = prog(frame, fps, 0.2 + i * Math.min(0.35, dur / 12), 1.0 + i * Math.min(0.35, dur / 12), DOC_EASE);
+        const st = fast ? 0.12 : Math.min(0.35, dur / 12);
+        const k = prog(frame, fps, (fast ? 0.12 : 0.2) + i * st, (fast ? 0.72 : 1.0) + i * st, DOC_EASE);
         const y = 540 - (rows.length - 1) * 70 + i * 140;
         const focus = hi && hi !== "all" ? r.id === hi : true;
         return (
           <div key={r.id} style={{ position: "absolute", top: y - 34, left: 0, width: 1920, height: 68, opacity: focus ? 1 : 0.45 }}>
-            <div style={{ position: "absolute", left: X1 + 30, top: 8, fontFamily: bodyFont, fontSize: 36, color: color("ink_deep"), direction: "rtl", whiteSpace: "nowrap" }}>{r.label}</div>
+            <div style={{ position: "absolute", left: X1 + 30, top: 8, fontFamily: bodyFont, fontSize: 36, color: color("ink_deep"), direction: "rtl", whiteSpace: "nowrap" }}>{labels?.[r.id] ?? r.label}</div>
             <div style={{ position: "absolute", left: X1 - MAXW * (r.v / 100) * k, width: MAXW * (r.v / 100) * k, top: 6, height: 56, background: r.id === hi ? color("seal_red") : color("sepia_archive"), borderRadius: 3 }} />
             <div style={{ position: "absolute", left: X1 - MAXW * (r.v / 100) * k - 190, width: 170, textAlign: "right", top: 0, fontFamily: headlineFont, fontSize: 52, color: color("ink_deep"), opacity: k, direction: "rtl" }}>{AR(String(r.v) + "%")}</div>
           </div>

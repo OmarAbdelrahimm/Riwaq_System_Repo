@@ -60,8 +60,14 @@ SILENCE_PLAN = {
 }
 # v3: re-recorded lines spliced into their stem (voice-03). ORIG_TEXT = the words actually spoken in the v1 stem,
 # used only for the first alignment pass that locates the old take.
-REPLACE = {30: os.path.join(ROOT, "public", "projects", "THE_OBEDIENCE_TAPES", "vo", "fix", "E3_VO_L30_v2.mp3")}
-ORIG_TEXT = {30: "قبل التجربة، سأل ميلغرام أطباءَ نفسيين: كم شخصًا سيصل إلى النهاية؟ توقعوا أن يتوقف أغلبُهم عند مئةٍ وخمسين… وأن يصل إلى المفتاح الأخير واحدٌ من كل ألف."}
+FIX = os.path.join(ROOT, "public", "projects", "THE_OBEDIENCE_TAPES", "vo", "fix")
+REPLACE = {30: os.path.join(FIX, "E3_VO_L30_v2.mp3"),
+           52: os.path.join(FIX, "E3_VO_L52_v4_takeB.mp3"),   # v4: take B (pauses on the comma + «…», like the script)
+           74: os.path.join(FIX, "E3_VO_L74_v4_takeB.mp3")}   # v4: take B (same reason; take A paused mid-clause)
+ORIG_TEXT = {30: "قبل التجربة، سأل ميلغرام أطباءَ نفسيين: كم شخصًا سيصل إلى النهاية؟ توقعوا أن يتوقف أغلبُهم عند مئةٍ وخمسين… وأن يصل إلى المفتاح الأخير واحدٌ من كل ألف.",
+             52: "وأكثرُ المخالفات إزعاجًا لم تكن نسيانًا. كان المعلّم يقرأ السؤالَ التالي… والمتعلّم ما زال يصرخ.",
+             74: "لم تكن طاعةً واعية لعالِمٍ محترم. كانت شيئًا أصغر وأخطر: انتباهٌ يتآكل. خطوةٌ تسقط، ثم أخرى… والسلطة تسكت."}
+SPLICE_FADE_S = 0.008  # v4: equal-power micro-fades at every splice edge (no clicks at the joins)
 
 LINE = re.compile(r"^(\d+)\.\s+(.*)$")
 HARAKAT = re.compile(r"[\u064B-\u0652\u0670]")
@@ -183,7 +189,12 @@ def main():
                 new = new[int(EDGE_S * SR * 0.5):len(new) - int(EDGE_S * SR * 0.5)]  # keep the old take's own air
                 rms = lambda y: float(np.sqrt(np.mean(y[np.abs(y).max(1) > 0.02] ** 2)) + 1e-9)
                 new = (new * (rms(old) / rms(new))).astype(np.float32)
-                x = np.vstack([x[:int(a_s * SR)], new, x[int(b_s * SR):]])
+                fn = int(SPLICE_FADE_S * SR)
+                head, tail = x[:int(a_s * SR)].copy(), x[int(b_s * SR):].copy()
+                ramp = np.sin(np.linspace(0, np.pi / 2, fn))[:, None].astype(np.float32)
+                head[-fn:] *= ramp[::-1]; tail[:fn] *= ramp
+                new[:fn] *= ramp; new[-fn:] *= ramp[::-1]
+                x = np.vstack([head, new, tail])
                 print(f"  spliced L{l['n']}: old {b_s - a_s:.2f}s → new {len(new) / SR:.2f}s")
             open(txt, "w", encoding="utf-8").write("\n".join(l["text"] for l in sec["lines"]) + "\n")
             sf.write(wav, x, SR, subtype="PCM_24")

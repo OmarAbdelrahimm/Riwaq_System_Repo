@@ -1,5 +1,5 @@
 {
- "vo_end": 826.571,
+ "vo_end": 821.933,
  "silences": [
   {
    "line": 9,
@@ -69,48 +69,48 @@
    "line": 60,
    "kind": "beat",
    "why": "the baseline tapes are missing",
-   "gap_start": 620.487,
-   "at": 621.387,
+   "gap_start": 617.622,
+   "at": 618.522,
    "dur": 0.9
   },
   {
    "line": 66,
    "kind": "breath",
    "why": "into the Sassen quote",
-   "gap_start": 688.138,
-   "at": 688.738,
+   "gap_start": 685.274,
+   "at": 685.874,
    "dur": 0.6
   },
   {
    "line": 67,
    "kind": "held",
    "why": "after the Sassen quote — let it sit",
-   "gap_start": 697.577,
-   "at": 699.077,
+   "gap_start": 694.713,
+   "at": 696.213,
    "dur": 1.5
   },
   {
    "line": 69,
    "kind": "beat",
    "why": "«رجلان، وشريطان»",
-   "gap_start": 719.31,
-   "at": 720.11,
+   "gap_start": 716.446,
+   "at": 717.246,
    "dur": 0.8
   },
   {
    "line": 78,
    "kind": "beat",
    "why": "after the viewer question",
-   "gap_start": 814.623,
-   "at": 815.784,
-   "dur": 1.161
+   "gap_start": 809.985,
+   "at": 811.147,
+   "dur": 1.162
   },
   {
    "line": 79,
    "kind": "breath",
    "why": "the last line",
-   "gap_start": 819.171,
-   "at": 819.871,
+   "gap_start": 814.534,
+   "at": 815.234,
    "dur": 0.7
   }
  ]
