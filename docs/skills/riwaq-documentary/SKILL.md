@@ -364,6 +364,12 @@ $FFMPEG -i out.mp4 -i mix/mix_master_48k.wav -map 0:v -map 1:a -c:v copy -c:a aa
 8. `mix_report.json` + `pacing_qc.md`.
 9. Music and SFX licence log.
 
+**Delivery rule (owner, 2026-12-14):** every reply that hands over work must, in the **same reply**:
+- upload the deliverables to Dropbox (`/Riwaq/<EP>/…`) or Drive;
+- list **every uploaded file with its link** as an inventory/checklist (path · size · link), plus a storage summary, so the owner knows what is in his space;
+- name what is shown in the reply (stills, clips, sources) by link, not just by repo path.
+Keep an `UPLOAD_INVENTORY` file in the episode folder up to date and upload it too.
+
 **Reject if:**
 - any shot is static for more than 5 s;
 - a logo or title comes first;
