@@ -1,0 +1,94 @@
+# E3 v4 PREMIUM REVIEW: review and fix log (2026-12-15)
+
+**Starting point:** `E3_v3_REVIEW_0.5x.mp4` plus the editable files. No newer version exists: the v3 cut is commit 4053961, and the scene-map rebuild was identical to the repo.
+**v3 protection:**
+- `v3_snapshot/` holds 17 frozen files.
+- `E3Final.tsx` now reads the snapshot.
+- `E3_VO_MASTER_v3.mp3` is frozen.
+- The v3 stems are in `/tmp/e3/mix_v3` and `/tmp/e3/score_v3`.
+
+**v4 isolation:** a separate composition `E3FinalV4`, outputs in `exports/E3_v4/`, mix in `/tmp/e3/mix_v4`, score in `/tmp/e3/score_v4`.
+
+> ⚠️ **What I cannot do:** I cannot listen. Everything under "listening" below is a **measurement that stands in for listening**, not a listening approval. LUFS / true peak / ratios ≠ speech clarity. The mix needs your ear at 1× on a phone speaker and on headphones before approval.
+
+Severity: **C** critical · **S** significant · **K** cosmetic. Times are v4 (identical to v3 before 08:41; after it, v4 = v3 − 2.87 s, and after 12:49, v3 − 4.64 s).
+
+## 1) Visual (contact sheets of all of v3 at one frame every 2 s, plus frame-accurate stills of the flagged spots)
+
+| Time | What I saw | Likely cause | Fix in v4 | Severity |
+|---|---|---|---|---|
+| 05:00–05:10 | ٪٦٥ split-flap, then 25/40 dots. Nothing says which version each number belongs to, so it reads as one sample. | The design treated the number as the "famous number" | **One comparison card:** «نسخة الطرق على الحائط · ميلغرام ١٩٦٣ — ٢٦ من ٤٠ · ٦٥٪» then «نسخة الاحتجاجات المسموعة · ميلغرام ١٩٧٤ — ٢٥ من ٤٠ · ٦٢٫٥٪» + «كلُّ نسخة: ٤٠ رجلًا مختلفين». It holds 4.8 s (two shots, no re-animation). The 26/40 dots carry the 1963 label. | C |
+| 03:58–04:17 | The 75 → 330 V ladder has no label. These protests exist only in the voice-feedback version. | — | Fixed paper slip «نسخة الاحتجاجات المسموعة — ١٩٧٤» across all 5 shots (enters once, then holds) | S |
+| 05:43 | ٪٦٥ again («behind the number») | — | Label under it: «نسخة الطرق على الحائط — ١٩٦٣» | S |
+| 06:18 | Versions bars: 5 rows staggered over 3.35 s; the last row is not drawn until +2.1 s | Stagger tied to shot length | All rows drawn in 1.3 s; names unified with the 05:01 card | S |
+| 04:36–04:48 | The «واحد من كل ألف» card shows **5–8 s before** the narration says it, over the "150" sentence | Row order inside L30 | Reordered: experts → doorway → card at 04:44.6, 0.7 s before the word | S |
+| 09:02 / 09:16 | ٪٢٩ shows 3.6 s early and ٪٦٠ 4.5 s early | Row order inside L54/L55 | Reordered: the number now lands on the word, with the count-up as anticipation | S |
+| 12:10 | The red «لا» appears **2.5 s before** it's spoken, with a hero hit on the question → triple emphasis | Words animated in by order, not by voice | «لا» appears on the spoken word (1 frame early); hero hit removed; the 0.8 s beat before it is the emphasis | S |
+| 02:25 (+ 2 other R10 cut-ins) | The **ROYAL** logo on the typewriter is legible (trademark), and the frame is cut-in into empty space | The cut-in coordinates were too wide | Reframed onto the papers (z 1.7); the logo is out of frame. Checked with a still. | S |
+| 03:32 | Empty steps card (5 faint slots, labels before the narration names them) | `hi=0` | Numbered slots appear one by one (RTL) on «خمس خطوات»; labels come with the narration | K |
+| 12:31 | Hand note «يتوقف عند ١٥٠ فولت» floats away from the board | Fixed position | Arrow to the 150 V switch | K |
+| 03:58 | «٧٥ — تأوّه» floats in a corner | Fixed position | Arrow to the 75 V switch (kept: it anchors the number to the board) | K |
+| Illustrative waveforms / AI scenes | Could be read as an original recording / archive photo | — | Small top-left tag: «رسم توضيحي — ليس التسجيل» on the first waveform of each chapter, and «مشهد تمثيلي — ليس من الأرشيف» on the first re-enactment of each chapter (re-armed after 120 s). ⚠️ This reverses your 12-06 rule ("no AI labels on screen") because the v4 brief asked for it. It's a single flag in the composition if you want it removed. | S |
+| 01:08, 01:16, 04:30, 04:50, 06:10, 07:16, 09:30, 09:52, 12:32 | Nearly empty parchment in the 2-s contact sheets | Most likely the entry frames of the animation (paper first, then content), not a held still. **Not checked at 1×.** | **Unchanged.** Needs your eye. | K? |
+| 12:34 | 3 outline + 7 red figures, while the narration says 9 of 10 | The sample caught the dots filling (the fill is 2.2 s, then 9/10) | No change; **verified**: the final file at 12:32.9 shows «٩ من ١٠» complete | — |
+
+### The 7 hand notes (decisions)
+| Shot | Text | Decision |
+|---|---|---|
+| E3-027 01:13 | «لا يشبه الحكاية» | **Deleted.** It repeats L10. |
+| E3-084 03:50 | «يضغط — يقرأ الإجابة» | **Deleted.** It repeats L26; the steps card shows it. |
+| E3-151 07:08 | «صديقان أو قريبان» | **Deleted.** It repeats L43. |
+| E3-206 09:53 | «أرجو أن تستمر» | **Deleted.** It repeats L57. |
+| E3-087 03:58 | «٧٥ — تأوّه» | **Kept, with an arrow to the switch.** It's a voltage number, verified (Milgram 1974 / Harper's). |
+| E3-091 04:14 | «٣٣٠ — صمت» | **Kept.** Verified. It's on the flat track. |
+| E3-261 12:31 | «يتوقف عند ١٥٠ فولت» | **Kept, with an arrow.** Doliński 2017 / Grzyb (150 V cap). |
+
+## 2) Listening (measurement only, see the warning at the top)
+
+| Time | What I measured | Cause | Fix | Severity |
+|---|---|---|---|---|
+| 08:41 L52 | The old line «وأكثر المخالفات إزعاجًا… والمتعلّم ما زال يصرخ» claims "most disturbing" and "screaming" | Interpretation and exaggeration | **Re-voiced** with voice-03: «وفي بعضِ الجلسات، قرأ المعلّمُ السؤالَ التالي… بينما كان المتعلّمُ لا يزالُ يحتجّ.» Take B of 2. | C |
+| 12:49 L74 | «لم تكن طاعةً واعية… انتباهٌ يتآكل… والسلطة تسكت» states an interpretation as fact | — | **Re-voiced:** «استمرَّ بعضُ المشاركين في الضغطِ على المفتاح… حتى عندما تخطَّوا خطواتٍ أخرى. هذا ما سجّلَتْه الأشرطة… لكنها لا تخبرُنا لماذا.» The interpretation is **removed entirely**. L75 that follows attributes the interpretation to the researchers («ويرى الباحثان…»). | C |
+| Matching the new takes (re-measured on the v4 VO master: active-speech level / spectral centroid / median F0) | L52: −20.8 dB / 1737 Hz / 85.6 Hz vs neighbours L51 −20.4/1733/92.0 and L53 −21.0/1705/94.9. L74: −20.9 dB / **1855 Hz** / 96.2 Hz vs L73 −21.6/1624/93.6 and L75 −20.6/1451/102.8 | Level is within range. L52's pitch is a bit lower (darker); L74 is brighter than its neighbours. ⚠️ Pace across the whole line: **10.4 and 9.5 chars/s** vs 7.3–8.6 for the neighbours. **The narration is not sped up**; this is the natural pace of the generated take. These are the two points that need your ear first. | S? |
+| Splices | Click scan of the whole VO: **0** candidates; 8 ms micro-fades at each splice edge | — | — | ✓ measured |
+| Music under the narration | Before the ride: VO−music median 14.0 LU, **min 5.7**, 8 sentences < 10 LU (title hit 01:11, 03:53 accent, 04:27, 07:38, 09:37, 11:57, 13:15…) | Score accents under speech | **Per-sentence ride:** 15 music dips (0.1–5.3 dB, 0.25 s ramps, merged when < 0.9 s apart = no pumping) + 4 VO lifts (+1…+2 dB for very quiet sentences). After: **min 11.0 LU, 0 sentences < 10** | S |
+| Sibilance | 5–9 kHz/full band ratio per sentence: median −4.0 dB, no outliers (> +4 dB above the median); the new takes are within range | — | No de-esser applied (no measured reason) | ✓ measured, not listened |
+| Score edits | s14 (around L52) and s20 (around L74) shortened by **cutting whole beats** (3 and 2) at the most spectrally similar point (0.985 / 0.979) with a 60 ms crossfade; the music around the cut point measures the same as an untouched beat. Everything else is sample-identical to v3. | — | Omar's music was not regenerated | ✓ measured, not listened |
+| 08:17–08:24 | The step-④ switch fell inside «الرابعة» (497.37); the hero hit fell mid «واحدة» (501.44) | Default cut + 0.8 s | Switch moved into the comma pause «الرابعة، ‖ الصعقة» (497.65, quieter, −19 dB); hit moved to the **end of the sentence** (501.95), opening the held 1.4 s silence (room tone only) | S |
+
+## 3) Measurement
+| Item | v3 | v4 |
+|---|---|---|
+| Integrated loudness (AAC) | −14.0 LUFS | **−13.9 LUFS** |
+| True peak (AAC) | −2.0 | **−1.2 dBTP** (≤ −1 ✓) |
+| LRA | 3.1 LU | 3.3 LU |
+| Limiter | — | GR > 1 dB on 10% of 10-ms blocks, > 3 dB on 3.2%, max 5.3 dB (ceiling −1.8 dBFS instead of −2.6, i.e. less limiting) |
+| Mono fold-down | −17.0 (= −3.0 LU, fully correlated narration) | −16.9 (= −3.0 LU) ✓; correlation measured, **not heard** |
+| Sync word ↔ card (median per third) | — | start −0.54 s · middle −0.14 s · end −0.36 s → **no growing drift**; the early cards above were real errors and were fixed |
+| SFX after the cut | — | median 0.8 / 0.55 / 0.8 s, no SFX in the 0.5 s before a word (except designed hits) |
+| SRT | 218 cards | 217 cards; 31 short cards extended to ≥ 1.0 s without overlap; 3 one-word cards stay < 1 s because the next line follows immediately («لا.» 0.57 s) |
+
+## 4) Numbers verified (Kaposi & Sumeghy 2026, doi:10.1111/pops.70112, Tables 1, 3, 4)
+- 48.4% vs 30.6% (Table 3) ✓
+- 0 of 75 ✓
+- Step 4 never omitted ✓
+- 7 refusers committed no violation ✓
+- Reading over a protest: .287 vs .094 (Table 4) → «نحو ٢٩٪» and «أقلّ من ١٠٪» ✓. ⚠️ The body text of the paper says 28.4%, so I added «نحو» to the card, as in the narration.
+- Phase 3: "never below 60%" → card «٦٠٪ أو أكثر» ✓. The narration says «أكثر من ستين», which is slightly stronger than "never below 60" (K, unchanged).
+- 62.5% = 25/40 (Table 1, Cond. 2) ✓
+- 26/40 (Milgram 1963) ✓
+
+## 5) Delivery and decode test (on the final file)
+- `E3_v4_PREMIUM_REVIEW.mp4`: 960×540, 30 fps, 13:56.93, 97.8 MB, AAC 192k. Full decode with `-xerror`: **no errors**.
+- Short test render first: `TEST_0440-0550.mp4` (L30 + the 05:01 card + 05:43), checked with stills before the full render.
+- A/V: the plain mux (no `-itsoffset`) gives an audio offset of **0.00 ms** vs the master at 15 points (first 30 s, all 6 chapter boundaries, the click at 08:17, the hit at 08:21, both VO splices, both score cuts, the end and the end screen). Gain 1.00; AAC/master match 19–35 dB.
+- Stills from the final file: first 30 s, chapter cards 01:22 / 02:34 / 05:50 / 07:50 / 10:43 / 12:06, the edits, and the end screen. All checked.
+- Dropbox: the file's content hash matches the local copy.
+- Two comparisons: `E3_v4_compare_1_0501_versions_card.jpg`, `E3_v4_compare_2_1210_la_on_the_word.jpg`.
+
+## 6) Not done / your decision
+- No real 1× listening by a human. Ear approval is yours.
+- The empty-parchment moments in the list above were not changed.
+- Disclosure tags: keep them or remove them (one flag).
+- The «لم تكن طاعةً واعية» sentence was removed entirely. If you want an interpretation there, it has to be attributed («يرى الباحثان…»), and L75 already does that.
+- **Stop:** no 1080p, no publishing, v3 not deleted.
