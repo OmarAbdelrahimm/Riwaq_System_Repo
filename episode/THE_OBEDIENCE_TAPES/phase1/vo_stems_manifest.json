@@ -2,7 +2,7 @@
  {
   "stem": "00_intro",
   "offset": 0.0,
-  "end": 80.882,
+  "end": 81.009,
   "tempo": 1.0,
   "cue_dir": "/tmp/e3/cue/00_intro",
   "lines": [
@@ -12,7 +12,11 @@
   "pauses_added": [
    {
     "line": 9,
-    "pad_s": 0.476
+    "pad_s": 0.176
+   },
+   {
+    "line": 10,
+    "pad_s": 0.427
    }
   ],
   "confidence": {
@@ -21,8 +25,8 @@
  },
  {
   "stem": "01_jerusalem",
-  "offset": 81.682,
-  "end": 153.211,
+  "offset": 81.809,
+  "end": 153.338,
   "tempo": 1.0,
   "cue_dir": "/tmp/e3/cue/01_jerusalem",
   "lines": [
@@ -36,8 +40,8 @@
  },
  {
   "stem": "02_yale",
-  "offset": 154.011,
-  "end": 350.07,
+  "offset": 154.138,
+  "end": 349.095,
   "tempo": 1.0,
   "cue_dir": "/tmp/e3/cue/02_yale",
   "lines": [
@@ -47,11 +51,11 @@
   "pauses_added": [
    {
     "line": 23,
-    "pad_s": 0.236
+    "pad_s": 0.0
    },
    {
     "line": 31,
-    "pad_s": 0.34
+    "pad_s": 0.095
    }
   ],
   "confidence": {
@@ -60,8 +64,8 @@
  },
  {
   "stem": "03_archive",
-  "offset": 350.87,
-  "end": 470.093,
+  "offset": 349.895,
+  "end": 469.005,
   "tempo": 1.0,
   "cue_dir": "/tmp/e3/cue/03_archive",
   "lines": [
@@ -71,7 +75,7 @@
   "pauses_added": [
    {
     "line": 41,
-    "pad_s": 0.114
+    "pad_s": 0.0
    }
   ],
   "confidence": {
@@ -80,8 +84,8 @@
  },
  {
   "stem": "04_tapes",
-  "offset": 470.893,
-  "end": 645.483,
+  "offset": 469.805,
+  "end": 645.457,
   "tempo": 1.0,
   "cue_dir": "/tmp/e3/cue/04_tapes",
   "lines": [
@@ -90,8 +94,16 @@
   ],
   "pauses_added": [
    {
+    "line": 49,
+    "pad_s": 0.404
+   },
+   {
     "line": 50,
-    "pad_s": 0.47
+    "pad_s": 0.97
+   },
+   {
+    "line": 51,
+    "pad_s": 0.159
    },
    {
     "line": 60,
@@ -104,8 +116,8 @@
  },
  {
   "stem": "05_sassen",
-  "offset": 646.283,
-  "end": 727.893,
+  "offset": 646.257,
+  "end": 728.488,
   "tempo": 1.0,
   "cue_dir": "/tmp/e3/cue/05_sassen",
   "lines": [
@@ -115,7 +127,15 @@
   "pauses_added": [
    {
     "line": 66,
-    "pad_s": 0.455
+    "pad_s": 0.155
+   },
+   {
+    "line": 67,
+    "pad_s": 0.52
+   },
+   {
+    "line": 69,
+    "pad_s": 0.401
    }
   ],
   "confidence": {
@@ -124,8 +144,8 @@
  },
  {
   "stem": "06_verdict",
-  "offset": 728.693,
-  "end": 825.901,
+  "offset": 729.288,
+  "end": 826.571,
   "tempo": 1.0,
   "cue_dir": "/tmp/e3/cue/06_verdict",
   "lines": [
@@ -136,6 +156,10 @@
    {
     "line": 78,
     "pad_s": 0.0
+   },
+   {
+    "line": 79,
+    "pad_s": 0.074
    }
   ],
   "confidence": {

@@ -1,5 +1,17 @@
 #!/usr/bin/env python3
-"""E3 mix plan: VO + scene-level original score + forged SFX/ambience + pre-reveal silences, all from scene_map.json.
+"""E3 mix plan v3 (director pass, 2026-12-15): VO + scene-level score (unchanged levels; owner: «المزيكا ممتازة»)
++ tiered, placed, faded SFX + typed silences + room-tone floor, all from scene_map.json + phase1/silence_plan.json.
+
+Rules applied here (docs/skills/riwaq-documentary/DIRECTOR_PASS.md §3–§5):
+  * every SFX has a reason and a visible source (or is a designed beat); no whooshes, risers or stingers
+  * tiers (peak dBFS before master, VO at −16 LUFS): HERO −10 · SPOT −17 · TEXTURE −25 · TENSION swell −21
+    each tier has its own fade-in/out (a hero hits clean; a texture breathes in; a swell is faded in over 0.4 s)
+  * placement: synced to the on-screen event of the shot (≥ cut + 0.4 s, ≤ next cut − 0.4 s), default cut + 0.8 s
+  * no SFX in the 0.5 s before a VO onset (texture/spot: moved earlier or dropped; hero is designed around it)
+  * spots: ≥ 5 s apart, same class ≥ 30 s, ≤ 4 per minute · textures: ≥ 3 s from any sound, same class ≥ 12 s
+    (declared SEQUENCES excepted)
+  * typed silences from silence_plan.json (breath / beat / held), eased return; held = room tone only
+  * master: one gain stage + limiter at −2 dBTP (no loudnorm on the bus)
 
 Usage (repo root):
   /tmp/venv/bin/python scripts/sfx_forge.py    public/projects/THE_OBEDIENCE_TAPES/sfx
@@ -7,14 +19,12 @@ Usage (repo root):
   /tmp/venv/bin/python scripts/score_forge.py  episode/THE_OBEDIENCE_TAPES/phase3/score_plan_E3.json
   /tmp/venv/bin/python episode/THE_OBEDIENCE_TAPES/phase3/build_mix_plan_E3.py
   FFMPEG=/tmp/ffmpeg /tmp/venv/bin/python scripts/mix_doc.py episode/THE_OBEDIENCE_TAPES/phase3/mix_plan_E3.json
-  # mastering: mix_doc stops at ≈ −14.5 (two-pass loudnorm is peak-bound), so a light limiter brings it to −14.1 / TP −1.6:
-  /tmp/ffmpeg -i /tmp/e3/mix/mix_master_48k.wav -af "volume=1.8dB,alimiter=limit=0.70:attack=1:release=80:level=disabled" \
-      -c:a pcm_s24le /tmp/e3/mix/mix_master_lim.wav
   # mux: -itsoffset -0.021333 (AAC priming) + apad -t <picture length>
 Owner rules: no chapter-level music (scene-level segments only); the end screen is music only; no screams/voices in SFX.
 """
 import json
 import os
+import re
 
 import numpy as np
 import soundfile as sf
@@ -25,22 +35,46 @@ ROOT = os.path.dirname(os.path.dirname(EP))
 SFX = os.path.join(ROOT, "public/projects/THE_OBEDIENCE_TAPES/sfx")
 VO = os.path.join(ROOT, "public/projects/THE_OBEDIENCE_TAPES/vo/E3_VO_MASTER.mp3")
 OUT_DIR = "/tmp/e3/mix"
-VO_END = 825.9
-PICTURE_END = 840.9
+SIL = json.load(open(os.path.join(EP, "phase1", "silence_plan.json"), encoding="utf-8"))
+VO_END = SIL["vo_end"]
+PICTURE_END = round(VO_END + 15, 3)
 shots = json.load(open(os.path.join(EP, "phase2", "scene_map.json"), encoding="utf-8"))
+cues = json.load(open(os.path.join(EP, "phase1", "cue_sheet.json"), encoding="utf-8"))
 SCORE = json.load(open(os.path.join(HERE, "score_plan_E3.json"), encoding="utf-8"))
 
-KIND = {  # name prefix → (kind, peak dBFS)
-    "whoosh": ("whoosh", -16), "riser": ("riser", -16), "reverse_swell": ("riser", -15), "impact": ("impact", -12),
-    "stamp": ("stamp", -14), "paper": ("paper", -19), "page_flip": ("paper", -18), "typewriter": ("typewriter", -19),
-    "quill": ("ink", -21),
-    # E3 device / tape sounds: the switch is the episode's one hard sound (step ④), so it stays clear but under the VO
-    "switch_click_01": ("foley", -12), "switch_click_02": ("foley", -14), "relay_clunk": ("foley", -15),
-    "tape_start": ("foley", -16), "tape_stop": ("foley", -16), "splice_cut": ("transition", -14),
-    "room_drop": ("tension", -15), "headphones_on": ("foley", -18),
+# ── tiers ──
+TIER = {  # tier → (peak dBFS, fade_in s, fade_out s, priority)
+    "hero": (-10, 0.0, 0.35, 0), "spot": (-17, 0.01, 0.30, 1), "tension": (-21, 0.40, 0.80, 1), "texture": (-25, 0.08, 0.40, 2),
+    "transition": (-18, 0.0, 0.25, 1),
 }
-AMB_LUFS = {"fluorescent_hum_loop": -38, "courtroom_tone_loop": -36, "reel_spin_loop": -40, "stopwatch_tick_loop": -37,
-            "drone_tension_low": -34}
+CLASS = {  # name prefix → (class, default tier)
+    "switch_click": ("switch", "spot"), "relay_clunk": ("switch", "spot"), "impact": ("impact", "spot"),
+    "tape_start": ("tape", "spot"), "tape_stop": ("tape", "spot"), "headphones_on": ("headphones", "spot"),
+    "splice_cut": ("splice", "transition"), "room_drop": ("tension", "tension"),
+    "paper": ("paper", "texture"), "page_flip": ("page", "texture"), "typewriter": ("type", "texture"), "quill": ("pen", "texture"),
+}
+CUT_SFX = ("whoosh", "riser", "reverse_swell", "stamp")  # stingers + stamps with no visible stamp: removed
+# director decisions per shot (shot_id → tier or None = drop). Reason in the comment = the test "why is it there?"
+DECIDE = {
+    "E3-014": None,          # question to the viewer: the question is enough, a hit makes it a quiz show
+    "E3-055": None,          # same — «حتى ضدّ ضميره؟» lands on the voice
+    "E3-077": "spot",        # XXX: the last two switches — a dry click, not a boom
+    "E3-096": None,          # «ليس لديك خيارٌ آخر»: the climax score carries it; a hit would cheapen the prod
+    "E3-174": "hero",        # step ④ — the episode's one hard sound (the switch)
+    "E3-175": "hero",        # «ولا مرةً واحدة» — the one hero impact, then the held silence
+    "E3-202": "hero",        # «ثم قالوا: لا.» — the refusers' no
+    "E3-239": None,          # Eichmann's conviction: the silence is the comment
+    "E3-254": "hero",        # «كذبة؟ لا» — the verdict
+    "E3-104": None,          # loupe over switches 40 s after the ladder — redundant
+    "E3-281": None,          # comment prompt: no pen on screen
+    "E3-027": None, "E3-177": None,   # tension swells too close to a hero / a held silence
+    "E3-106": "spot", "E3-179": "spot",  # split-flap numbers settle: a dry mechanical hit (visible source)
+}
+# declared sequences: the protest ladder (one click per protest step, rising) — exempt from spacing/class rules
+SEQUENCE = {"E3-087": -21, "E3-089": -18, "E3-090": -15, "E3-091": None,
+            "E3-179": -19}  # + ٪٤٨٫٤ split-flap settling: the finding's number gets its dry click, quieter than ٪٦٥  # E3-091 → tension swell (learner falls silent)
+AMB_LUFS = {"fluorescent_hum_loop": -40, "courtroom_tone_loop": -38, "reel_spin_loop": -42, "stopwatch_tick_loop": -39,
+            "drone_tension_low": -36}
 os.makedirs(OUT_DIR, exist_ok=True)
 loops_dir = os.path.join(OUT_DIR, "loops")
 os.makedirs(loops_dir, exist_ok=True)
@@ -55,10 +89,36 @@ def tiled(name, secs):
     return p
 
 
-plan = {"vo": VO, "out_dir": OUT_DIR, "bed_lufs": -27, "duck_db": 8, "gap_min_s": 0.8,
-        "music": [], "ambience": [], "sfx": [], "silences": [], "target_lufs": -13.8, "true_peak": -1.7,  # AAC encode costs ≈0.1 LU and lifts TP ≈0.5 dB
-       
+def event_offset(s):
+    """when the visible event happens inside the shot (s after the cut)."""
+    v = s["visual"]
+    k = (re.match(r"^\[(\w+)", v) or [None, ""])[1]
+    if k in ("deal", "prints", "lift"):
+        return 0.55
+    if k in ("section", "tl", "quote", "ad", "book"):
+        return 0.5
+    if k == "stat":
+        m = re.search(r"v=([^\]\s]+)", v)
+        n = len(m.group(1).replace(".", "")) if m else 3
+        return 0.2 + 0.5 + (n - 1) * 0.22  # BigStat: last tile settles
+    if k == "splice" or "splice" in v.split("]")[0]:
+        return 0.0
+    return 0.8
+
+
+# VO onsets (a cue that starts after ≥ 0.25 s of silence)
+onsets = [c["start"] for i, c in enumerate(cues) if i == 0 or c["start"] - cues[i - 1]["end"] >= 0.25]
+
+
+def near_onset(t):
+    return next((o for o in onsets if o - 0.5 <= t < o), None)
+
+
+plan = {"vo": VO, "out_dir": OUT_DIR, "bed_lufs": -27, "duck_db": 8, "gap_min_s": 0.8,  # music: unchanged (owner)
+        "music": [], "ambience": [], "sfx": [], "silences": [], "target_lufs": -13.8, "true_peak": -1.7,
+        "master": "limiter", "limit_dbtp": -2.0, "room_tone": {"lufs": -46, "seed": 3}, "ret_frames": 6,
         "tail_s": round(PICTURE_END - VO_END, 3)}
+cands, dropped = [], []
 for i, s in enumerate(shots):
     name = s["sfx"]
     if name in ("-", ""):
@@ -72,19 +132,72 @@ for i, s in enumerate(shots):
         plan["ambience"].append({"file": tiled(name, end - s["start"] + 2), "start": round(s["start"], 3), "end": round(end, 3),
                                  "lufs": AMB_LUFS[name], "fade": 1.2, "label": s["shot_id"]})
         continue
-    kind, peak = next(((k, p) for pre, (k, p) in KIND.items() if name.startswith(pre)), ("misc", -18))
-    # TapeSplice shots: the splice sound lands on the cut; foley/ink a beat into the shot
-    at = s["start"] + (0.35 if kind in ("foley", "ink", "stamp") else 0.0)
-    plan["sfx"].append({"file": os.path.join(SFX, name + ".wav"), "at": round(at, 3), "kind": kind, "peak_db": peak,
-                        "lead_ms": 15 if kind in ("whoosh", "transition") else 0, "label": s["shot_id"]})
+    sid = s["shot_id"]
+    if name.startswith(CUT_SFX):
+        dropped.append((sid, name, "no stingers/whooshes/risers; no visible stamp"))
+        continue
+    cls, tier = next(((c, t) for pre, (c, t) in CLASS.items() if name.startswith(pre)), ("misc", "texture"))
+    seq = sid in SEQUENCE
+    if sid in DECIDE:
+        if DECIDE[sid] is None:
+            dropped.append((sid, name, "director: no reason to be there"))
+            continue
+        tier = DECIDE[sid]
+    peak, fi, fo, prio = TIER[tier]
+    if seq:
+        if SEQUENCE[sid] is None:
+            tier, (peak, fi, fo, prio) = "tension", TIER["tension"]
+        else:
+            peak = SEQUENCE[sid]
+        prio = 0
+    off = event_offset(s)
+    lo, hi = s["start"] + (0.0 if tier == "transition" else 0.4), s["end"] - 0.4
+    at = s["start"] + off if tier == "transition" else min(max(s["start"] + off, lo), max(lo, hi))
+    o = near_onset(at)
+    if o is not None and tier not in ("hero", "transition") and not seq:
+        earlier = o - 0.55
+        if earlier >= lo:
+            at = earlier
+        else:
+            dropped.append((sid, name, f"lands {o - at:.2f}s before a VO onset"))
+            continue
+    cands.append({"file": os.path.join(SFX, name + ".wav"), "at": round(at, 3), "kind": cls, "tier": tier, "peak_db": peak,
+                  "fade_in": fi, "fade_out": fo, "lead_ms": 0, "label": sid, "prio": prio, "seq": seq,
+                  **({"duck_amb_db": 4} if tier == "hero" else {})})
 
-# pre-reveal silences: music + ambience drop out just before the turning lines
-REVEALS = {71.8: "L10 «وما سمعاه…»", 497.3: "L49 step ④ never skipped", 511.9: "L51 ٪٤٨٫٤",
-           621.4: "L60 baseline tapes missing", 719.5: "L69 «رجلان، وشريطان»", 819.2: "L79 last line"}
-for at, why in REVEALS.items():
-    plan["silences"].append({"at": at, "dur": 0.8, "label": why})
+# spacing: hero/sequence first, then spots, then textures (greedy)
+kept = []
+for c in sorted(cands, key=lambda c: (c["prio"], c["at"])):
+    if c["tier"] == "texture":  # Foley texture (prints landing, pages, type): quieter rules — it sits under the room
+        if any(abs(c["at"] - k["at"]) < 3.0 for k in kept) or any(k["kind"] == c["kind"] and abs(c["at"] - k["at"]) < 12.0 for k in kept):
+            dropped.append((c["label"], os.path.basename(c["file"]), "texture: < 3 s from a sound / same class < 12 s"))
+            continue
+    elif not c["seq"] and c["tier"] != "hero":
+        spots = [k for k in kept if k["tier"] != "texture"]
+        if any(abs(c["at"] - k["at"]) < 5.0 for k in spots):
+            dropped.append((c["label"], os.path.basename(c["file"]), "< 5 s from another spot"))
+            continue
+        if any(k["kind"] == c["kind"] and abs(c["at"] - k["at"]) < 30.0 and not k["seq"] for k in spots):
+            dropped.append((c["label"], os.path.basename(c["file"]), "same class < 30 s"))
+            continue
+        if sum(1 for k in spots if abs(c["at"] - k["at"]) < 30.0) >= 3:  # ≤ 4 in any 60 s window (±30 s → 2 others)
+            dropped.append((c["label"], os.path.basename(c["file"]), "> 4 per minute"))
+            continue
+    kept.append(c)
+kept.sort(key=lambda c: c["at"])
+for c in kept:
+    c.pop("prio"), c.pop("seq")
+plan["sfx"] = kept
 
-# scene-level score
+# typed silences: return fast (1 frame) when a score accent / transition hit lands on the reveal
+accents = [a for s in SCORE["segments"] for a in s.get("accents", [])]
+for s in SIL["silences"]:
+    e = {"at": s["at"], "dur": s["dur"], "kind": s["kind"], "label": f"L{s['line']} {s['kind']} — {s['why']}"}
+    if any(abs(a - s["at"]) < 0.25 for a in accents) or any(abs(c["at"] - s["at"]) < 0.15 and c["tier"] in ("hero", "transition") for c in kept):
+        e["ret_frames"] = 1
+    plan["silences"].append(e)
+
+# scene-level score (levels untouched from v2 — owner approved)
 HIT_START = {"build_to_title", "analyst_build"}
 TRIM = {"hook_mystery": 0.0, "night": -0.5, "suspense": -1.0, "memorial": -1.0, "curious_pluck": -1.5,
         "climax_build": -0.5, "signal_pulse": -1.0, "dawn": -0.5, "outro_theme": 0.0}
@@ -95,15 +208,18 @@ for s in SCORE["segments"]:
         "start": s["start"], "end": round(s["end"] + tail, 3), "src_offset": 0.0,
         "fade_in": 0.05 if s["mood"] in HIT_START else 0.6, "fade_out": max(0.1, min(1.5, tail)),
         "trim_db": TRIM.get(s["mood"], 0.0), "label": f"{s['id']} {s['mood']} — {s.get('scene', '')}"})
-# end screen: same outro file, split at the last VO word so only the music-only end screen is lifted
 o = next(c for c in plan["music"] if "outro_theme" in c["label"])
 end_screen = dict(o, start=VO_END, src_offset=round(VO_END - o["start"], 3), fade_in=0.25, trim_db=2.5,
                   label=o["label"] + " [end screen lift]")
 o.update(end=VO_END + 0.25, fade_out=0.25)
 plan["music"].append(end_screen)
-plan["note"] = ("E3 ROUGH CUT v2 MIX — VO voice-03 + original scene-level score (score_forge) + forged SFX/ambience "
-                "(sfx_forge + sfx_forge_e3). −14 LUFS (WAV −13.8 → AAC ≈ −14) / TP ≤ −1 after AAC / 48 kHz. 100 % original audio.")
+plan["note"] = ("E3 FINAL v3 MIX — VO voice-03 (L30 re-voiced) + original scene-level score + tiered forged SFX + typed "
+                "silences + room tone. −14 LUFS (WAV −13.8 → AAC ≈ −14) / limiter −2 dBTP / 48 kHz. 100 % original audio.")
+plan["dropped_sfx"] = [{"shot": a, "sfx": b, "why": c} for a, b, c in sorted(dropped)]
 dst = os.path.join(HERE, "mix_plan_E3.json")
 json.dump(plan, open(dst, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-print(f"plan → {dst}: {len(plan['music'])} music cues, {len(plan['sfx'])} sfx, {len(plan['ambience'])} ambience, "
-      f"{len(plan['silences'])} silences")
+tiers = {}
+for c in kept:
+    tiers[c["tier"]] = tiers.get(c["tier"], 0) + 1
+print(f"plan → {dst}: {len(plan['music'])} music cues, {len(kept)} sfx {tiers}, dropped {len(dropped)}, "
+      f"{len(plan['ambience'])} ambience, {len(plan['silences'])} silences")

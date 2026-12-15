@@ -15,6 +15,14 @@ Rules implemented (Riwaq documentary spec):
   * SFX: whoosh cues start `lead_ms` (10–20 ms) BEFORE the cut time; each SFX is
     peak-normalised to its `peak_db` (whoosh -18…-12 dBFS). One SFX per event.
   * Final: two-pass loudnorm to -14 LUFS integrated, true peak -1.5 dBTP, 48 kHz.
+  v3 director pass (2026-12-15, DIRECTOR_PASS.md §3–§5) — all opt-in, old plans render unchanged:
+  * typed silences  {"at", "dur", "kind": breath|beat|held}: breath = music −6 dB; beat = music + ambience + spots
+    out, room tone stays; held = everything out but the room-tone floor. Eased (raised-cosine) exit before the
+    gap and an eased return over `ret_frames` (4–8 frames @30) back to — never above — the previous level.
+  * "room_tone": {"lufs": −44} — a continuous synthetic room floor (band-limited pink noise, 60–2.5 kHz), so a
+    designed silence never drops to digital black (no span < −60 dBFS for > 3 s).
+  * SFX "fade_in" (s) as well as "fade_out"; "duck_amb_db" on a hit ducks the ambience under it for 0.6 s.
+  * "master": "limiter" → one gain stage + alimiter (−2 dBTP ceiling), no loudnorm/dynaudnorm on the bus.
   * Writes stems (vo/music/sfx/amb) for the editable project + mix_report.json.
 
 Plan schema (JSON):
@@ -128,9 +136,42 @@ def main():
     duck_env = env_from_segments(n, speech)  # 1 = voice present
     music_gain_env = db(-duck) * duck_env + 1.0 * (1 - duck_env)  # in gaps → +duck relative
 
-    # pre-reveal silences (music + ambience)
+    # pre-reveal silences (music + ambience); typed silences (v3) get their own envelopes
     hole = np.ones(n, dtype=np.float32)
-    for s in plan.get("silences", []):
+    hole_amb = np.ones(n, dtype=np.float32)
+    hole_sfx = np.ones(n, dtype=np.float32)
+    fps_ret = plan.get("ret_frames", 6) / 30.0
+
+    def ease_gap(env, a, b, floor, exit_s=0.18, ret_s=None):
+        ret_s = fps_ret if ret_s is None else ret_s
+        """env := min(env, curve) — eased dip to `floor` over [a, b], raised-cosine in and out."""
+        i0, i1 = max(0, int(a * SR)), min(n, int(b * SR))
+        e0, r1 = max(0, i0 - int(exit_s * SR)), min(n, i1 + int(ret_s * SR))
+        cur = np.ones(r1 - e0, dtype=np.float32)
+        k_in = i0 - e0
+        if k_in > 0:
+            cur[:k_in] = floor + (1 - floor) * 0.5 * (1 + np.cos(np.linspace(0, np.pi, k_in)))
+        cur[k_in:k_in + (i1 - i0)] = floor
+        k_out = r1 - i1
+        if k_out > 0:
+            cur[-k_out:] = floor + (1 - floor) * 0.5 * (1 - np.cos(np.linspace(0, np.pi, k_out)))
+        env[e0:r1] = np.minimum(env[e0:r1], cur)
+
+    typed = [s for s in plan.get("silences", []) if s.get("kind")]
+    for s in typed:
+        a, b = s["at"] - s["dur"], s["at"]
+        r = s["ret_frames"] / 30.0 if "ret_frames" in s else None
+        if s["kind"] == "breath":
+            ease_gap(hole, a, b, db(-6.0), ret_s=r)
+        elif s["kind"] == "beat":
+            ease_gap(hole, a, b, 0.0, ret_s=r)
+            ease_gap(hole_amb, a, b, 0.0, ret_s=r)
+            ease_gap(hole_sfx, a, b, 0.0, exit_s=0.05, ret_s=r)
+        elif s["kind"] == "held":
+            ease_gap(hole, a, b, 0.0, exit_s=0.35, ret_s=r)
+            ease_gap(hole_amb, a, b, 0.0, exit_s=0.35, ret_s=r)
+            ease_gap(hole_sfx, a, b, 0.0, exit_s=0.05, ret_s=r)
+    for s in [s for s in plan.get("silences", []) if not s.get("kind")]:
         a, d = s["at"] - s.get("dur", 0.8), s.get("dur", 0.8)
         i0, i1 = int(a * SR), int(s["at"] * SR)
         f = min(int(0.08 * SR), max(1, (i1 - i0) // 3))
@@ -167,7 +208,37 @@ def main():
         clip = fade(clip * db(g), c.get("fade", 1.5), c.get("fade", 1.5))
         place(amb, clip, c["start"])
         report["cues"].append({"type": "ambience", "file": os.path.basename(c["file"]), "start": c["start"], "gain_db": round(g, 2)})
-    amb *= hole[:, None]
+    if typed:
+        amb *= hole_amb[:, None]
+    else:
+        amb *= hole[:, None]
+    # ambience ducks under designated hits (the hit reads, the room doesn't pump)
+    for c in plan.get("sfx", []):
+        if c.get("duck_amb_db"):
+            ease_gap(hole_amb2 := np.ones(n, dtype=np.float32), c["at"] - 0.05, c["at"] + 0.6, db(-abs(c["duck_amb_db"])), exit_s=0.08, ret_s=0.5)
+            amb *= hole_amb2[:, None]
+
+    # room-tone floor (continuous, under everything; stays inside designed silences)
+    room = np.zeros((n, 2), np.float32)
+    if plan.get("room_tone"):
+        from scipy.signal import butter, sosfilt
+        rng = np.random.default_rng(plan["room_tone"].get("seed", 7))
+        L = 37 * SR  # a 37-s loop, tiled (memory: a full-length float64 noise bus OOMs a 3 GB box)
+        w = rng.standard_normal((L + SR, 2)).astype(np.float32)
+        # pink-ish: −3 dB/oct via a cascade of one-pole lowpasses, then band-limit 60 Hz–2.5 kHz
+        sos = butter(2, [60, 2500], btype="band", fs=SR, output="sos")
+        b = sosfilt(butter(1, 400, fs=SR, output="sos"), w, axis=0) * 0.6 + w * 0.15
+        loop = sosfilt(sos, b, axis=0).astype(np.float32)[SR:]  # drop the filter settle
+        loop[:, 1] = 0.7 * loop[:, 1] + 0.3 * loop[:, 0]  # mostly-correlated, like a real room mic pair
+        x = int(0.5 * SR)  # 0.5-s equal-power crossfade tail→head so the loop seam is invisible
+        r = np.linspace(0, np.pi / 2, x, dtype=np.float32)[:, None]
+        loop[:x] = loop[:x] * np.sin(r) + loop[-x:] * np.cos(r)
+        loop = loop[:-x]
+        rl = loudness(data=loop)["I"] or -40.0
+        loop *= db(plan["room_tone"].get("lufs", -44.0) - rl)
+        del w, b
+        room = np.tile(loop, (n // len(loop) + 1, 1))[:n].copy()
+        room = fade(room, 1.5, 1.5)
 
     # ── SFX ─────────────────────────────────────────────────────────────
     sfx = np.zeros((n, 2), np.float32)
@@ -181,27 +252,55 @@ def main():
         pk = float(np.max(np.abs(clip))) or 1.0
         clip = clip / pk * db(c.get("peak_db", -15.0))
         lead = c.get("lead_ms", 15 if c.get("kind") == "whoosh" else 0) / 1000.0
-        if c.get("fade_out"):
-            clip = fade(clip, 0, c["fade_out"])
+        if c.get("fade_in") or c.get("fade_out"):
+            clip = fade(clip, c.get("fade_in", 0.0), c.get("fade_out", 0.0))
         place(sfx, clip, c["at"] - lead)
         report["cues"].append({"type": "sfx", "kind": c.get("kind"), "file": os.path.basename(c["file"]), "at": c["at"], "lead_ms": lead * 1000})
 
     # ── SUM + MASTER ────────────────────────────────────────────────────
-    for name, bus in (("vo", vo), ("music", music), ("sfx", sfx), ("amb", amb)):
+    if typed:
+        sfx *= hole_sfx[:, None]
+    for name, bus in (("vo", vo), ("music", music), ("sfx", sfx), ("amb", amb), ("room", room)):
         write_wav(os.path.join(out, f"stem_{name}.wav"), bus, SR, 24)
-    mix = vo + music + sfx + amb
+    mix = vo + music + sfx + amb + room
     pre = os.path.join(out, "_premaster.wav")
     write_wav(pre, mix, SR, 32)
     tl, tp = plan.get("target_lufs", -14.0), plan.get("true_peak", -1.5)
-    r1 = run(["-nostats", "-i", pre, "-af", f"loudnorm=I={tl}:TP={tp}:LRA=11:print_format=json", "-f", "null", "-"]).stderr
-    js = json.loads(r1[r1.rfind("{"): r1.rfind("}") + 1])
     final = os.path.join(out, "mix_master_48k.wav")
+    if plan.get("master") == "limiter":
+        # one gain stage + a true-peak-safe limiter; second pass corrects the limiter's loudness loss
+        ceiling = db(plan.get("limit_dbtp", -2.0) - 0.6)  # alimiter is sample-peak: keep 0.6 dB for inter-sample overs
+        g = tl - (loudness(data=mix)["I"] or tl)
+        for _ in range(5):
+            af = f"volume={g:.2f}dB,alimiter=limit={ceiling:.3f}:attack=5:release=50:level=false:latency=true"
+            r2 = run(["-v", "error", "-y", "-i", pre, "-af", af, "-ar", str(SR), "-c:a", "pcm_s24le", final])
+            if r2.returncode:
+                raise RuntimeError(r2.stderr[-500:])
+            got = loudness(final)["I"] or tl
+            if abs(got - tl) <= 0.15:
+                break
+            g += tl - got
+        report["master_chain"] = af
+    else:
+        final = None
+    r1 = None if final else run(["-nostats", "-i", pre, "-af", f"loudnorm=I={tl}:TP={tp}:LRA=11:print_format=json", "-f", "null", "-"]).stderr
+    if final is None:
+        final = os.path.join(out, "mix_master_48k.wav")
+        _loudnorm(pre, final, r1, tl, tp)
+    os.remove(pre)
+    _finish(plan, report, out, final, mix, music, duck_env, T, n, tl)
+
+
+def _loudnorm(pre, final, r1, tl, tp):
+    js = json.loads(r1[r1.rfind("{"): r1.rfind("}") + 1])
     af = (f"loudnorm=I={tl}:TP={tp}:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:"
           f"measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true")
     r2 = run(["-v", "error", "-y", "-i", pre, "-af", af, "-ar", str(SR), "-c:a", "pcm_s24le", final])
     if r2.returncode:
         raise RuntimeError(r2.stderr[-500:])
-    os.remove(pre)
+
+
+def _finish(plan, report, out, final, mix, music, duck_env, T, n, tl):
     fin = loudness(final)
     gain_applied = (fin["I"] or tl) - (loudness(data=mix)["I"] or tl)
     # bed level actually achieved UNDER THE VOICE: music stem, VO-active samples only, 30-s windows

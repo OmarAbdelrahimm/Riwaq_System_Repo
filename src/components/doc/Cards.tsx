@@ -316,7 +316,9 @@ export const CompareCards: React.FC<{
   /** beats: focus goes to "a" (right) / "b" (left) at these seconds */
   beats?: { at: number; on: "a" | "b" }[];
   seed?: string;
-}> = ({ a, b, dur, ground, beats = [], seed = "cc" }) => {
+  /** v3 (E3 director pass): notes on a parchment slip in ink — legible on any ground; defocused card's note dims to 80 % only */
+  slip?: boolean;
+}> = ({ a, b, dur, ground, beats = [], seed = "cc", slip = false }) => {
   const frame = useCurrentFrame();
   const { fps, width: W, height: H } = useVideoConfig();
   const { color, handFont } = useTheme();
@@ -334,7 +336,13 @@ export const CompareCards: React.FC<{
   const card = (c: typeof a, x: number, rot: number, defocus: number, lift: number, at: number, from: "right" | "left", s: string) => (
     <>
       <PhotoPrint image={c.image} x={x} y={H * 0.47} w={pw} h={ph} rot={rot} at={at} from={from} fastener="tape" filter={c.filter ?? "sepia(.2)"} defocus={defocus} lift={lift} focal={c.focal} seed={seed + s} />
-      {c.note && <div style={{ position: "absolute", left: x - pw / 2, width: pw, top: H * 0.47 + ph / 2 + 44, textAlign: "center", fontFamily: handFont, fontSize: 56, color: color("parchment"), direction: "rtl", opacity: notes * (1 - 0.6 * defocus), textShadow: "0 2px 10px rgba(0,0,0,.8)" }}>{c.note}</div>}
+      {c.note && !slip && <div style={{ position: "absolute", left: x - pw / 2, width: pw, top: H * 0.47 + ph / 2 + 44, textAlign: "center", fontFamily: handFont, fontSize: 56, color: color("parchment"), direction: "rtl", opacity: notes * (1 - 0.6 * defocus), textShadow: "0 2px 10px rgba(0,0,0,.8)" }}>{c.note}</div>}
+      {c.note && slip && (
+        <div style={{ position: "absolute", left: x - pw / 2, width: pw, top: H * 0.47 + ph / 2 + 34, display: "flex", justifyContent: "center", opacity: notes * (1 - 0.2 * defocus) }}>
+          <div style={{ padding: "8px 34px 12px", background: "linear-gradient(175deg,#f5ecd8,#e6d6b6)", boxShadow: "0 10px 22px rgba(0,0,0,.5)", transform: `rotate(${rot * -0.6}deg) translateY(${(1 - notes) * 18}px)`,
+            fontFamily: handFont, fontSize: 60, lineHeight: 1.15, color: color("ink_deep"), direction: "rtl" }}>{c.note}</div>
+        </div>
+      )}
     </>
   );
   return (

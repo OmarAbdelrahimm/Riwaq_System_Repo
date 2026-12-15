@@ -47,6 +47,8 @@ TECH_NAMES = {
     "STOCK": "Licensed stock still / footage",
     # E3 (2026-12-13): original motion graphics + Focus FX v2 beats get their own share
     "MG": "Motion graphic (data / device)", "FX": "Focus FX (pull / loupe / lift / deal)",
+    # E3 v3 director pass (2026-12-15): a cut to a tighter frame on the subject the VO names (replaces freehand marks)
+    "CUT": "Cut-in (subject punch-in / reveal pull-out)",
 }
 
 

@@ -1,3 +1,3 @@
-OK  focus move: 79 · max gap 19.7 s at 740 s (cap 20)
-OK  card: 86 · max gap 34.1 s at 82 s (cap 40)
-OK  images/min: avg 8.0 · min 7 in minute 7 · 9 8 9 8 8 8 8 7 8 8 9 7 7
+OK  focus move: 120 · max gap 18.7 s at 715 s (cap 20)
+OK  card: 86 · max gap 35.5 s at 82 s (cap 40)
+OK  images/min: avg 8.4 · min 6 in minute 11 · 9 8 9 8 8 8 9 8 7 9 10 6 10

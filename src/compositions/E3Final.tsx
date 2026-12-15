@@ -26,7 +26,7 @@ export interface Shot {
   i?: number;
 }
 const SHOTS_RAW = shotsJson as unknown as Shot[];
-export const E3_VO_END_S = 825.9;
+export const E3_VO_END_S = 826.57; // VO v3 (L30 re-voiced + director silence plan)
 export const E3_DURATION_S = E3_VO_END_S + 15; // + music-only end screen
 
 const P = "projects/THE_OBEDIENCE_TAPES/";
@@ -226,10 +226,27 @@ const CompareShot: React.FC<{ s: Shot }> = ({ s }) => {
   const ids = imgsOf(s);
   const [na, nb] = clean(s.on_screen).split("/").map((x) => x.trim());
   return (
-    <CompareCards dur={s.dur} seed={"cc" + s.shot_id} beats={[{ at: 0.6, on: "a" }, { at: Math.max(1.5, s.dur * 0.55), on: "b" }]}
+    <CompareCards slip dur={s.dur} seed={"cc" + s.shot_id} beats={[{ at: 0.6, on: "a" }, { at: Math.max(1.5, s.dur * 0.55), on: "b" }]}
       a={{ image: fileOf(ids[0] ?? "R01"), note: na || undefined, filter: "sepia(.15)" }}
       b={{ image: fileOf(ids[1] ?? "R14"), note: nb || undefined, filter: "sepia(.15)" }}
       ground={<Bed s={s} />} />
+  );
+};
+
+/** v3 director pass: a CUT-IN to the subject the VO names (tighter frame, slow creep) — or, with to<z, a pull-out
+ *  that reveals the room. Coordinates come from the per-image subject table (phase3/subject_points_E3.json).
+ *  Never on Pexels prints (low-res). Replaces every freehand circle / floating hand note of v2. */
+const CutShot: React.FC<{ s: Shot; d: Dir }> = ({ s, d }) => {
+  const id = imgsOf(s)[0] ?? "R01";
+  const f = { x: num(d, "fx", 0.5), y: num(d, "fy", 0.5) };
+  const z = num(d, "z", 1.32), to = num(d, "to", 0);
+  return (
+    <AbsoluteFill>
+      {to > 0 && to < z
+        ? <ForensicKenBurns image={fileOf(id)} dur={s.dur} focus={{ x: 0.5, y: 0.5 }} start={f} startZoom={z} zoom={to} />
+        : <ForensicKenBurns image={fileOf(id)} dur={s.dur} focus={f} crop={z} startZoom={1} zoom={1.045} />}
+      <Living s={s} />
+    </AbsoluteFill>
   );
 };
 
@@ -427,7 +444,7 @@ const PagesShot: React.FC<{ s: Shot }> = ({ s }) => (
 
 /* ───────── dispatch ───────── */
 const KIND: Record<string, React.FC<{ s: Shot; d: Dir }>> = {
-  kb: KBShot, px: PXShot, fp: FPShot, loupe: LoupeShot, lift: LiftShot, hand: HandShot, circle: CircleShot,
+  kb: KBShot, cut: CutShot, px: PXShot, fp: FPShot, loupe: LoupeShot, lift: LiftShot, hand: HandShot, circle: CircleShot,
   deal: ({ s }) => <DealShot s={s} />, prints: ({ s }) => <PrintsShot s={s} />, compare: ({ s }) => <CompareShot s={s} />,
   kt: ({ s }) => <Drift s={s}><KTShot s={s} /></Drift>, quote: QuoteShot, section: ({ s }) => <SectionShot s={s} />, tl: TLShot,
   shock: (p) => <Drift s={p.s}><ShockShot {...p} /></Drift>, dots: (p) => <Drift s={p.s}><DotsShot {...p} /></Drift>,

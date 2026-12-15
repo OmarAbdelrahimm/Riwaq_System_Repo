@@ -6,12 +6,14 @@ import json, re, sys
 from collections import defaultdict
 shots = json.load(open(sys.argv[1], encoding="utf-8"))
 kind = lambda s: (re.match(r"\[(\w+)", s["visual"]) or [None, ""])[1]
-MOVES = {"fp", "loupe", "lift", "circle", "hand", "annot"}
+MOVES = {"fp", "loupe", "lift", "circle", "hand", "annot", "cut"}  # "cut" = cut-in to a named subject (E3 v3: replaces freehand marks as the attention device)
 CARDS = {"quote", "figure", "compare", "deal", "prints", "section", "stat", "dots", "steps", "ad", "bars", "pages", "shock", "radial", "deck", "tracks"}  # + episode card vocabulary (cf. E2 folios)
 def gaps(ts, end):
     ts = [0.0] + sorted(ts) + [end]; g = max((ts[i + 1] - ts[i], ts[i]) for i in range(len(ts) - 1)); return g
 end = shots[-1]["end"]; red = 0
-mv = [s["start"] for s in shots if kind(s) in MOVES]; cd = [s["start"] for s in shots if kind(s) in CARDS]
+# a steps card in mode=only|check isolates ONE step (dims the rest) — an attention move inside the card (E3 v3)
+isolates = lambda s: kind(s) == "steps" and re.search(r"mode=(only|check)", s["visual"]) is not None
+mv = [s["start"] for s in shots if kind(s) in MOVES or isolates(s)]; cd = [s["start"] for s in shots if kind(s) in CARDS]
 for name, ts, cap in (("focus move", mv, 20), ("card", cd, 40)):
     g, at = gaps(ts, end); ok = g <= cap; red += not ok
     print(f"{'OK ' if ok else 'RED'} {name}: {len(ts)} · max gap {g:.1f} s at {at:.0f} s (cap {cap})")

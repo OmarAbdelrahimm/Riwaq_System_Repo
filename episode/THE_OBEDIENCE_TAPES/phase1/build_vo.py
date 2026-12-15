@@ -35,8 +35,33 @@ FF = os.environ.get("FFMPEG", "/tmp/ffmpeg")
 PY = sys.executable
 SR = 48000
 GAP_S = 0.8       # silence between section stems
-PAUSE_S = 0.9     # total pause before a ⏸ line
+PAUSE_S = 0.9     # total pause before a ⏸ line (v1/v2 default; v3 uses SILENCE_PLAN)
 EDGE_S = 0.12     # silence kept at each stem edge
+
+# v3 (2026-12-15) DIRECTOR'S SILENCE PLAN — docs/skills/riwaq-documentary/DIRECTOR_PASS.md §3
+# pause BEFORE line n: (total seconds, kind). kind drives the mix (phase3/build_mix_plan_E3.py):
+#   breath = music dips 6 dB, nothing drops out · beat = music + spot SFX fade out, the room stays
+#   held   = designed silence (≤ 2 per film): music, SFX and textures out, only the room-tone floor stays
+SILENCE_PLAN = {
+    9: (0.6, "breath", "time jump to 2026"),
+    10: (0.9, "beat", "title turn «وما سمعاه…»"),
+    23: (0.6, "breath", "the rigged lottery"),
+    31: (1.0, "beat", "26 of 40 — the famous number"),
+    41: (0.6, "breath", "Murata's result"),
+    49: (0.8, "beat", "step ④ never skipped"),
+    50: (1.4, "held", "THE finding: not one obedient participant followed the full procedure"),
+    51: (0.6, "breath", "let «ولا واحد» land before ٪٤٨"),
+    60: (0.9, "beat", "the baseline tapes are missing"),
+    66: (0.6, "breath", "into the Sassen quote"),
+    67: (1.5, "held", "after the Sassen quote — let it sit"),
+    69: (0.8, "beat", "«رجلان، وشريطان»"),
+    78: (1.0, "beat", "after the viewer question"),
+    79: (0.7, "breath", "the last line"),
+}
+# v3: re-recorded lines spliced into their stem (voice-03). ORIG_TEXT = the words actually spoken in the v1 stem,
+# used only for the first alignment pass that locates the old take.
+REPLACE = {30: os.path.join(ROOT, "public", "projects", "THE_OBEDIENCE_TAPES", "vo", "fix", "E3_VO_L30_v2.mp3")}
+ORIG_TEXT = {30: "قبل التجربة، سأل ميلغرام أطباءَ نفسيين: كم شخصًا سيصل إلى النهاية؟ توقعوا أن يتوقف أغلبُهم عند مئةٍ وخمسين… وأن يصل إلى المفتاح الأخير واحدٌ من كل ألف."}
 
 LINE = re.compile(r"^(\d+)\.\s+(.*)$")
 HARAKAT = re.compile(r"[\u064B-\u0652\u0670]")
@@ -136,17 +161,46 @@ def main():
         open(txt, "w", encoding="utf-8").write("\n".join(l["text"] for l in sec["lines"]) + "\n")
         wav = os.path.join(TMP, f"{stem}.wav")
         sf.write(wav, x, SR, subtype="PCM_24")
+        def first_cue(rows_, text):
+            k0 = norm(text)
+            return next(j for j, r in enumerate(rows_) if norm(r["text"]) and k0.startswith(norm(r["text"])[:12]))
+
+        # v3: splice re-recorded lines (align against the words the old take actually says)
+        reps = [l for l in sec["lines"] if l["n"] in REPLACE]
+        if reps:
+            open(txt, "w", encoding="utf-8").write("\n".join(ORIG_TEXT.get(l["n"], l["text"]) for l in sec["lines"]) + "\n")
+            rows, _ = align(wav, txt, os.path.join(TMP, "cue_orig", stem))
+            for l in sorted(reps, key=lambda l: -l["n"]):
+                idx = [k for k, ll in enumerate(sec["lines"]) if ll["n"] == l["n"]][0]
+                j = first_cue(rows, ORIG_TEXT.get(l["n"], l["text"]))
+                if idx + 1 < len(sec["lines"]):
+                    k = first_cue(rows, sec["lines"][idx + 1]["text"])
+                    a_s, b_s = float(rows[j]["start"]), float(rows[k - 1]["end"])
+                else:
+                    a_s, b_s = float(rows[j]["start"]), len(x) / SR
+                old = x[int(a_s * SR):int(b_s * SR)]
+                new = decode(REPLACE[l["n"]])
+                new = new[int(EDGE_S * SR * 0.5):len(new) - int(EDGE_S * SR * 0.5)]  # keep the old take's own air
+                rms = lambda y: float(np.sqrt(np.mean(y[np.abs(y).max(1) > 0.02] ** 2)) + 1e-9)
+                new = (new * (rms(old) / rms(new))).astype(np.float32)
+                x = np.vstack([x[:int(a_s * SR)], new, x[int(b_s * SR):]])
+                print(f"  spliced L{l['n']}: old {b_s - a_s:.2f}s → new {len(new) / SR:.2f}s")
+            open(txt, "w", encoding="utf-8").write("\n".join(l["text"] for l in sec["lines"]) + "\n")
+            sf.write(wav, x, SR, subtype="PCM_24")
         rows, _ = align(wav, txt, os.path.join(TMP, "cue0", stem))
 
-        # widen pauses before ⏸ lines (skip the first line of a stem: the section gap covers it)
+        # widen pauses before planned lines (skip the first line of a stem: the section gap covers it)
         inserts = []
         for l in sec["lines"][1:]:
-            if not l["pause"]:
+            if l["n"] in SILENCE_PLAN:
+                target = SILENCE_PLAN[l["n"]][0]
+            elif l["pause"] and not SILENCE_PLAN:
+                target = PAUSE_S
+            else:
                 continue
-            k0 = norm(l["text"])
-            j = next(j for j, r in enumerate(rows) if norm(r["text"]) and k0.startswith(norm(r["text"])[:12]))
+            j = first_cue(rows, l["text"])
             prev_end, start = float(rows[j - 1]["end"]), float(rows[j]["start"])
-            pad = max(0.0, PAUSE_S - (start - prev_end))
+            pad = max(0.0, target - (start - prev_end))
             inserts.append(((prev_end + start) / 2, pad, l["n"]))
         for at, pad, n in sorted(inserts, reverse=True):
             p = int(at * SR)
@@ -178,6 +232,25 @@ def main():
                         mf, os.path.join(EP, "phase1"), "--strip-harakat-srt"], capture_output=True, text=True)
     print(r.stdout.strip(), r.stderr.strip()[-500:])
     print(f"MASTER {len(m)/SR:.2f}s = {int(len(m)/SR//60)}:{len(m)/SR%60:05.2f}")
+    # v3: silence plan on the master timeline (the mix reads it: phase3/build_mix_plan_E3.py)
+    cues = json.load(open(os.path.join(EP, "phase1", "cue_sheet.json"), encoding="utf-8"))
+    first = {}
+    for c in cues:
+        first.setdefault(c["script_line"], c)
+    prev_end = {}
+    for c in cues:
+        prev_end[c["script_line"]] = c["end"]
+    out = []
+    for n, (dur, kind, why) in sorted(SILENCE_PLAN.items()):
+        if n not in first:
+            continue
+        lines_before = [k for k in prev_end if k < n]
+        gap_start = prev_end[max(lines_before)] if lines_before else 0.0
+        out.append({"line": n, "kind": kind, "why": why, "gap_start": round(gap_start, 3), "at": round(first[n]["start"], 3),
+                    "dur": round(first[n]["start"] - gap_start, 3)})
+    json.dump({"vo_end": round(len(m) / SR, 3), "silences": out}, open(os.path.join(EP, "phase1", "silence_plan.json"), "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
+    print("silences:", [(o["line"], o["kind"], o["dur"]) for o in out])
 
 
 if __name__ == "__main__":
