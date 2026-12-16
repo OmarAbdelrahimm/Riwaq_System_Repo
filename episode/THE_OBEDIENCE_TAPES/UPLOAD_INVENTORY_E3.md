@@ -72,3 +72,16 @@ E3 total: **60.1 MB** (video 58.4 MB + 10 shots 1.8 MB).
 ## Sources linked in this delivery
 
 - S01 Milgram 1963: https://doi.org/10.1037/h0040525 · open full text: https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Influence_Compliance/Milgrim_1963_Behavioral_study_of_obedience.pdf
+
+## E3 v4.2 approved: 1080p (2026-12-16, not published)
+
+Folder: [FINAL_v4.2_1080p](https://www.dropbox.com/scl/fo/g3k29gumtpu22w0czcluu/ADLn2ExYVWA-uv3KkvuZSAE?rlkey=6oeum3f9mc15mwmx0ekte16eg&dl=0). Dropbox content hashes were checked against the local files for all 12 files.
+
+- `E3_v4.2_1080p_part00…05.mp4`: 6 video-only parts, 482 MB in total. 1920×1080, 30 fps, H.264 CRF 20.
+- `E3_v4.2_MIX_master.m4a`: the approved v4.2 mix, AAC 192k, 21.5 MB; −13.9 LUFS / −1.2 dBTP.
+- `merge_windows.bat`, `merge_mac.command`, `README_MERGE_AR.txt`: the merge produces `E3_v4.2_1080p_MASTER.mp4` (503,897,534 B, 14:01.67), with every packet identical to the master.
+- `E3_v4.2_ar.srt` (separate, UTF-8, 217 cards): [open](https://www.dropbox.com/scl/fi/16r638i94mmid8242dglx/E3_v4.2_ar.srt?rlkey=o5brpug7fsuvtpplfqpr25iks&dl=0)
+- `REVIEW_LOG_E3_v4_to_v4.2_1080p.md`
+
+Dropbox after the upload: 1,732 MB of 2,147 MB used, about 415 MB free.
+
