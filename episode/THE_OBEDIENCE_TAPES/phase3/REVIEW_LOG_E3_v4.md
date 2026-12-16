@@ -135,3 +135,18 @@ Without pauses, L52 and L74 are still a little faster than their direct neighbou
 - **Ride:** 16 music dips + 8 VO lifts (v4: 15 + 4; the measurement was rewritten, see above). After: VO−music min **11.0 LU**, 0 sentences < 10. **AAC: −13.9 LUFS, TP −1.2 dBTP, LRA 3.3, mono −16.9.**
 
 **Noted, not changed:** the «نسخة الطرق على الحائط» label under ٪٦٥ at 05:43 only finishes fading in shortly before the splice into the next shot, so it barely gets reading time. Same as v4.
+
+### v4.1 — delivery (2026-12-16)
+
+| | |
+|---|---|
+| File | `E3_v4.1_PREMIUM_REVIEW.mp4` — 960×540, 30 fps, 14:01.67, 98.2 MB, H.264 + AAC (audio stream-copied from the measured master, not re-encoded) |
+| Loudness (measured on the delivered file) | −13.9 LUFS integrated, LRA 3.3, −1.2 dBTP; mono fold-down −16.9 LUFS |
+| Integrity | full decode with `-xerror`: 0 errors; 25,250 frames; c02 checked separately (2,100 frames) because an orphaned process had touched it |
+| Sync | delivered audio cross-correlated with the master at 15 points (chapter starts, the 3 splices, the 2 score edits, the «لا», the end): lag 0.00 ms everywhere |
+| Upload | Dropbox `/riwaq/e3_the_obedience_tapes/REVIEW_v4.1/`; Dropbox content_hash matches the local file for mp4, srt and log |
+| Untouched | `REVIEW_v4/`, `FINAL_v3/`, `E3Final.tsx` (v3) |
+
+**Listening windows in v4.1 time** (the timeline moved, so these are not v4's times):
+L52 08:30–08:52 · L55 09:12–09:30 · L74 12:40–13:00 · the «لا» card 12:13–12:16.
+Not tested by ear. Takes were chosen by measurement only (pace + splice levels).
