@@ -34,7 +34,10 @@ EP = os.path.dirname(HERE)
 ROOT = os.path.dirname(os.path.dirname(EP))
 SFX = os.path.join(ROOT, "public/projects/THE_OBEDIENCE_TAPES/sfx")
 VO = os.path.join(ROOT, "public/projects/THE_OBEDIENCE_TAPES/vo/E3_VO_MASTER.mp3")
-OUT_DIR = "/tmp/e3/mix_v4"  # v4: never overwrite the v3 stems (/tmp/e3/mix_v3)
+# v4.1: L52's calmer take moves E3-184 just past the ±30 s window, so the greedy pass would keep its tape-start (under
+# L52's words) and drop E3-194's room drop on «وحين صمت المتعلّم تمامًا». Keep the reviewed v4 SFX set instead.
+MUTE = {"E3-184": "v4.1: keep the v4 SFX set (E3-194 room drop on «صمت المتعلّم» outranks a tape-start under L52)"}
+OUT_DIR = "/tmp/e3/mix_v41"  # v4.1: never overwrite the v3/v4 stems (/tmp/e3/mix_v3, /tmp/e3/mix_v4)
 SIL = json.load(open(os.path.join(EP, "phase1", "silence_plan.json"), encoding="utf-8"))
 VO_END = SIL["vo_end"]
 PICTURE_END = round(VO_END + 15, 3)
@@ -154,6 +157,9 @@ for i, s in enumerate(shots):
         else:
             peak = SEQUENCE[sid]
         prio = 0
+    if sid in MUTE:
+        dropped.append((sid, name, MUTE[sid]))
+        continue
     off = event_offset(s)
     lo, hi = s["start"] + (0.0 if tier == "transition" else 0.4), s["end"] - 0.4
     at = s["start"] + off if tier == "transition" else min(max(s["start"] + off, lo), max(lo, hi))
@@ -219,7 +225,7 @@ end_screen = dict(o, start=VO_END, src_offset=round(VO_END - o["start"], 3), fad
                   label=o["label"] + " [end screen lift]")
 o.update(end=VO_END + 0.25, fade_out=0.25)
 plan["music"].append(end_screen)
-plan["note"] = ("E3 v4 PREMIUM REVIEW MIX — VO voice-03 (L30 + L52 + L74 re-voiced) + original scene-level score + tiered forged SFX + typed "
+plan["note"] = ("E3 v4.1 PREMIUM REVIEW MIX — VO voice-03 (L30 + L52 + L55 + L74 re-voiced) + original scene-level score + tiered forged SFX + typed "
                 "silences + room tone. −14 LUFS (WAV −13.8 → AAC ≈ −14) / limiter −2 dBTP / 48 kHz. 100 % original audio.")
 plan["dropped_sfx"] = [{"shot": a, "sfx": b, "why": c} for a, b, c in sorted(dropped)]
 dst = os.path.join(HERE, "mix_plan_E3.json")

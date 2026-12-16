@@ -1,18 +1,18 @@
 {
  "shots": 284,
- "runtime_s": 821.93,
- "mean_shot_s": 2.89,
+ "runtime_s": 826.65,
+ "mean_shot_s": 2.91,
  "max_shot_s": 4.892,
  "technique_share": {
-  "CUT": 0.238,
+  "CUT": 0.239,
   "FX": 0.2,
   "MG": 0.169,
   "KT": 0.139,
   "KB": 0.091,
-  "PC": 0.041,
-  "PX": 0.041,
-  "STOCK": 0.032,
+  "PX": 0.04,
+  "PC": 0.04,
   "TL": 0.032,
+  "STOCK": 0.032,
   "ARC": 0.017
  },
  "sfx_events": 85,
@@ -77,8 +77,8 @@
   "B10": 1
  },
  "asset_status_time_s": {
-  "READY": 503.8,
-  "BUILD": 318.1
+  "READY": 507.2,
+  "BUILD": 319.5
  },
  "rehook_max_gap": {
   "start_s": 35.1,

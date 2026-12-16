@@ -92,3 +92,46 @@ Severity: **C** critical · **S** significant · **K** cosmetic. Times are v4 (i
 - Disclosure tags: keep them or remove them (one flag).
 - The «لم تكن طاعةً واعية» sentence was removed entirely. If you want an interpretation there, it has to be attributed («يرى الباحثان…»), and L75 already does that.
 - **Stop:** no 1080p, no publishing, v3 not deleted.
+
+---
+
+# v4.1: limited correction pass (owner, 2026-12-16)
+
+**Base:** v4 (commit e8aae30, frozen in `v4_snapshot/`). The Dropbox copy of v4 is untouched. Composition `E3FinalV4` updated in place. Mix in `/tmp/e3/mix_v41`, score in `/tmp/e3/score_v41`.
+
+**Environment rebuilt:** the sandbox was reset, and everything outside git (tools, `/tmp`, `exports/`) was lost.
+- **Score:** regenerated from the v3 plan (`score_forge`, seed 23). Re-running `retime_v4.py` on it reproduces the committed v4 score plan exactly (cut point + similarity 0.985/0.979), which is evidence the files are identical.
+- **v4 VO:** rebuilt with no diff in the cue sheet.
+- **SFX:** regenerated (seeded, pack CSVs unchanged).
+- **Lost scripts rewritten into the repo:** `ride_measure.py`, `master_v41.sh`, `srt_delivery.py`.
+  - `ride_measure.py` reproduces the v4 pre-ride numbers (min 5.7 at 233.00; median 14.0).
+  - `srt_delivery.py` reproduces the v4 delivery SRT byte for byte.
+
+| # | Request | What was done | Verified |
+|---|---|---|---|
+| 1 | Remove years from version names (1974 = the book's publication year) | `VER_LABEL` (04:01 + the 26/40 dots), the 05:43 label, the bars labels: no years. The comparison card: title «مَن وصلوا إلى نهاية التجربة؟» + «طرق على الحائط: ٢٦ من ٤٠» + «احتجاجات مسموعة: ٢٥ من ٤٠» (no %, no years; «كلُّ نسخة: ٤٠ رجلًا مختلفين» kept). The timeline's ١٩٦٣ stays: the narration says «في الورقة التي نشرها سنة ١٩٦٣» (a publication year, stated as such). | Remotion stills 04:01, 04:51 dots, 05:01 ×3, 05:43, the bars ×3 |
+| 2 | «أكثر من ستين» → as the reference says | The paper's exact wording (S03, Temporal characteristics): "at no sequence was the percentage … below 60%". L55 re-voiced: «ما لا يقلُّ عن ستين بالمئة». SRT updated; the card «٦٠٪ أو أكثر» already matched. FACT_CHECK C40 corrected (it said >60%). | Script + SRT + VO + C40 |
+| 3 | «مشهد تمثيلي» only on the first appearance | Was 9 tags (per chapter, re-armed after 120 s, including images already seen). Now 6: the first appearance of each realistic historical setting (Yale lab 00:00 · Jerusalem courtroom 01:20 · Nuremberg 01:52 · the psychiatrists 04:34 · Bridgeport 06:03 · Buenos Aires 10:57). Object macros and present-day desks get no tag. «رسم توضيحي» unchanged. | Stills of all 6 |
+| 4 | 08:35–08:55 and 12:42–13:02: a calmer take if it sounds like a splice | **I can't listen.** The measurement showed the v4 takes faster than their neighbours, so both lines were re-recorded calmer (same voice, same words, more pauses on the punctuation), 2 takes each; the closest to the neighbours was chosen. See the table below. The v4 takes are still in `vo/fix/` and can be swapped back with one line in `build_vo.py`. | Measurement only |
+| 5 | 12:10 «لا»: starts on the word, holds a moment after | It still appears on the word. The next cut (L71) was delayed 0.45 s (`L71 +0.45` in the scene plan, a new option in `scene_map_build.py`, default = old behaviour) → «لا» holds **1.09 s** after the word starts (it was 0.65). | Stills on the word + just before the cut |
+
+**Correction to the v4 report:** I wrote that the new takes run at "10.4 and 9.5 chars/s vs 7.3–8.6". That count included diacritics, and the new lines carry far more diacritics than the original stems. Without diacritics, v4 was **8.8 / 8.2** chars/s overall vs **6.5–7.7** for the neighbours. Faster, but by less than I said.
+
+**Pace (final VO, letters without diacritics; overall / without pauses):**
+
+| Line | v4 | v4.1 | Neighbours |
+|---|---|---|---|
+| L52 | 8.8 / 9.0 | **6.9 / 8.8** | L51 7.1 / 7.9 · L53 6.6 / 7.3 |
+| L55 | 8.5 / 9.8 (original) | **7.5 / 9.2** | L54 10.1 / 11.6 · L56 7.0 / 9.7 |
+| L74 | 8.2 / 10.0 | **7.7 / 9.2** | L73 7.3 / 7.6 · L75 7.6 / 8.3 |
+
+Without pauses, L52 and L74 are still a little faster than their direct neighbours, but within the chapter's range. This is a measurement, not a hearing.
+
+**Knock-on changes (each with a reason):**
+- **Score:** s14 holds L52 (−1.08 s) and L55 (+2.26 s) → net +1.18 s → **one beat repeated** inside L55 (similarity 0.984). s20 → **one beat cut** (v4 cut two; similarity 0.986). The rest is sample-identical. `retime_v41.py`.
+- **SFX:** the same 49 sounds as v4, shifted only. The calmer L52 put E3-184's tape-start outside the 30-s window, so the greedy pass would have dropped the room drop on «وحين صمت المتعلّم تمامًا». Pinned to the v4 set (`MUTE`, documented).
+- **٪٦٠ card:** the calmer take moved «ستين» ~1 s later; the cut is on the pause after «الصمت،». The tiles now settle on the word (`at=0.8` → 563.28 vs the word ≈563.65; they used to settle 1.0 s early). Checked on stills.
+- **SRT:** 217 cards. Fragments merged («بينما كان المتعلم… لا يزال يحتج.» and «هذا… ما سجلته الأشرطة.»); line breaks on the comma for 3 cards. Only the re-voiced lines' cards were touched.
+- **Ride:** 16 music dips + 8 VO lifts (v4: 15 + 4; the measurement was rewritten, see above). After: VO−music min **11.0 LU**, 0 sentences < 10. **AAC: −13.9 LUFS, TP −1.2 dBTP, LRA 3.3, mono −16.9.**
+
+**Noted, not changed:** the «نسخة الطرق على الحائط» label under ٪٦٥ at 05:43 only finishes fading in shortly before the splice into the next shot, so it barely gets reading time. Same as v4.

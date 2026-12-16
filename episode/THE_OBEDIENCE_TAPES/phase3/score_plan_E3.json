@@ -1,6 +1,6 @@
 {
  "sr": 48000,
- "out_dir": "/tmp/e3/score_v4",
+ "out_dir": "/tmp/e3/score_v41",
  "segments": [
   {
    "id": "s01",
@@ -132,23 +132,25 @@
   {
    "id": "s14",
    "start": 511.87,
-   "end": 564.714,
+   "end": 568.7,
    "mood": "suspense",
    "bpm": 60,
    "tail": 0.6,
    "scene": "L51–55 ٪٤٨٫٤ ← القراءة فوق الاحتجاج ← بعد الصمت — توتر بلا نبض",
-   "v4_edit": {
-    "cut_at_s": 17.0,
-    "cut_beats": 3,
-    "cut_s": 3.0,
-    "needed_s": 2.866,
-    "spectral_similarity": 0.985
+   "v41_edit": {
+    "op": "insert",
+    "at_s": 53.0,
+    "beats": 1,
+    "len_s": 1.0,
+    "needed_s": 1.12,
+    "line": 55,
+    "spectral_similarity": 0.984
    }
   },
   {
    "id": "s15",
-   "start": 564.814,
-   "end": 618.305,
+   "start": 568.852,
+   "end": 622.355,
    "mood": "investigation",
    "bpm": 70,
    "intensity": 0.3,
@@ -157,8 +159,8 @@
   },
   {
    "id": "s16",
-   "start": 618.505,
-   "end": 643.206,
+   "start": 622.555,
+   "end": 647.255,
    "mood": "suspense",
    "bpm": 56,
    "tail": 0.8,
@@ -166,8 +168,8 @@
   },
   {
    "id": "s17",
-   "start": 643.406,
-   "end": 706.226,
+   "start": 647.455,
+   "end": 710.275,
    "mood": "night",
    "bpm": 56,
    "tail": 0.6,
@@ -175,8 +177,8 @@
   },
   {
    "id": "s18",
-   "start": 706.326,
-   "end": 726.436,
+   "start": 710.375,
+   "end": 730.485,
    "mood": "memorial",
    "bpm": 58,
    "tail": 0.6,
@@ -184,8 +186,8 @@
   },
   {
    "id": "s19",
-   "start": 726.636,
-   "end": 762.49,
+   "start": 730.685,
+   "end": 766.54,
    "mood": "reflective",
    "bpm": 66,
    "tail": 0.5,
@@ -193,29 +195,31 @@
   },
   {
    "id": "s20",
-   "start": 762.583,
-   "end": 815.033,
+   "start": 766.635,
+   "end": 819.75,
    "mood": "dawn",
    "bpm": 64,
    "tail": 0.4,
    "scene": "L74–78 لم تكن طاعة واعية، قاوموا سلطة شرعية، الدرس الأثقل، سؤال التعليقات",
-   "v4_edit": {
-    "cut_at_s": 12.188,
-    "cut_beats": 2,
-    "cut_s": 1.875,
-    "needed_s": 1.83,
-    "spectral_similarity": 0.979
+   "v41_edit": {
+    "op": "cut",
+    "at_s": 12.188,
+    "beats": 1,
+    "len_s": 0.938,
+    "needed_s": -1.165,
+    "line": 74,
+    "spectral_similarity": 0.986
    }
   },
   {
    "id": "s21",
-   "start": 815.233,
-   "end": 836.933,
+   "start": 819.95,
+   "end": 841.651,
    "mood": "outro_theme",
    "bpm": 72,
    "tail": 0.1,
    "scene": "L79 «كانوا يقرؤون السؤال التالي…» ← شاشة النهاية (موسيقى فقط)"
   }
  ],
- "clock": "v4 (L52+L74 re-voiced; retime_v4.py)"
+ "clock": "v4.1 (L52+L55+L74 re-voiced; retime_v41.py)"
 }

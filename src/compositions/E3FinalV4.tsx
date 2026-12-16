@@ -13,6 +13,7 @@ import cuesJson from "../../episode/THE_OBEDIENCE_TAPES/phase1/cue_sheet.json";
 
 /**
  * E3 v4 PREMIUM REVIEW (2026-12-15) — independent copy of E3Final.tsx (v3 stays frozen on v3_snapshot/scene_map.json).
+ * v4.1 (2026-12-16): no years / no % on the versions card, «مشهد تمثيلي» on first appearance only, L52/L55/L74 re-voiced.
  * v4 changes: L52 + L74 re-voiced (voice-03) → new clock (VO 821.933 s); 05:01 versions card (wall-pounding 1963 vs
  * audible protests 1974); version label on the 75→330 V ladder; KT «لا» revealed on the spoken word; empty steps card →
  * numbered slots; versions bars drawn fast; anchored hand notes; minimal disclosure tags (illustrative graphics /
@@ -32,7 +33,7 @@ export interface Shot {
   i?: number;
 }
 const SHOTS_RAW = shotsJson as unknown as Shot[];
-export const E3V4_VO_END_S = 821.933; // VO v4 (L30 + L52 + L74 re-voiced, voice-03)
+export const E3V4_VO_END_S = 826.651; // VO v4.1 (L30 + L52 + L55 + L74 re-voiced, voice-03)
 export const E3V4_DURATION_S = E3V4_VO_END_S + 15; // + music-only end screen
 const E3_VO_END_S = E3V4_VO_END_S, E3_DURATION_S = E3V4_DURATION_S;
 const CUES = cuesJson as unknown as { start: number; end: number; text: string; script_line: number }[];
@@ -377,7 +378,7 @@ const DotsShot: React.FC<{ s: Shot; d: Dir }> = ({ s, d }) => {
 const StatShot: React.FC<{ s: Shot; d: Dir }> = ({ s, d }) => (
   <AbsoluteFill>
     <Bed s={s} light={0.38} />
-    <BigStat value={d.a.v ?? "0"} label={clean(s.on_screen) || undefined} size={300} accent />
+    <BigStat value={d.a.v ?? "0"} at={num(d, "at", 0.2)} label={clean(s.on_screen) || undefined} size={300} accent />
   </AbsoluteFill>
 );
 const RadialShot: React.FC<{ s: Shot; d: Dir }> = ({ s, d }) => (
@@ -442,7 +443,7 @@ const BookShot: React.FC<{ s: Shot; d: Dir }> = ({ s, d }) => {
 };
 const BarsShot: React.FC<{ s: Shot; d: Dir }> = ({ s, d }) => (
   <Paper s={s}>
-    <VersionsBars hi={d.a.hi} dur={s.dur} fast labels={{ baseline: "الطرق على الحائط ١٩٦٣", voice: "الاحتجاجات المسموعة" }} />
+    <VersionsBars hi={d.a.hi} dur={s.dur} fast labels={{ baseline: "الطرق على الحائط", voice: "الاحتجاجات المسموعة" }} />
     <PaperSlip text={clean(s.on_screen)} y={120} at={1.2} />
   </Paper>
 );
@@ -463,9 +464,12 @@ const PagesShot: React.FC<{ s: Shot }> = ({ s }) => (
  *  Sources: Milgram 1963 (26 of 40, wall-pounding at 300/315 V) · Milgram 1974 Cond. 2 «voice feedback» 62.5 % = 25 of 40
  *  (also Kaposi & Sumeghy 2026, Table 1). show=1 → row 1 only (VO: «٦٥٪»); show=2 → row 2 joins (VO: «٢٥ من ٤٠»).
  *  cont → continuation of the previous versus shot: same frame, no re-animation (reading time on a phone). */
+// v4.1 (owner 2026-12-16): no years on screen (1974 is the book's publication year, not when the sessions ran), no %,
+// one question as the title. Counts only: the wall-pounding version 26/40 · the audible-protest version 25/40.
+const VERSUS_TITLE = "مَن وصلوا إلى نهاية التجربة؟";
 const VERSUS_ROWS = [
-  { name: "نسخة الطرق على الحائط", src: "ميلغرام ١٩٦٣", n: 26, pct: "٦٥٪" },
-  { name: "نسخة الاحتجاجات المسموعة", src: "ميلغرام ١٩٧٤", n: 25, pct: "٦٢٫٥٪" },
+  { name: "طرق على الحائط", n: 26 },
+  { name: "احتجاجات مسموعة", n: 25 },
 ];
 const VersusShot: React.FC<{ s: Shot; d: Dir }> = ({ s, d }) => {
   const frame0 = useCurrentFrame();
@@ -476,22 +480,24 @@ const VersusShot: React.FC<{ s: Shot; d: Dir }> = ({ s, d }) => {
   const cont = d.flags.has("cont") && prev ? Math.round((s.start - prev.start) * fps) : 0;
   const frame = frame0 + cont;
   const row2At = show === 2 && !d.flags.has("cont") ? 0.0 : -10; // row 1 is already there when row 2 enters
+  const titleAt = show === 1 && !d.flags.has("cont") ? 0.0 : -10;
+  const ta = prog(frame, fps, titleAt, titleAt + 0.4, DOC_EASE);
   return (
     <Paper s={s} tone={0.2}>
       <AbsoluteFill style={{ direction: "rtl" }}>
+        <div style={{ position: "absolute", right: 150, left: 150, top: 92, textAlign: "center", fontFamily: headlineFont, fontWeight: 700, fontSize: 72, color: color("ink_deep"), opacity: ta }}>
+          {VERSUS_TITLE}
+        </div>
         {VERSUS_ROWS.slice(0, show).map((r, i) => {
           const at = i === 0 ? (show === 1 && !d.flags.has("cont") ? 0.15 : -10) : row2At + 0.15;
           const a = prog(frame, fps, at, at + 0.45, DOC_EASE);
           const dots = prog(frame, fps, at + 0.25, at + 1.25, DOC_EASE);
-          const y = show === 1 ? 330 : 200 + i * 360;
+          const y = show === 1 ? 360 : 300 + i * 320;
           const dim = show === 2 && i === 0 ? 0.8 : 1;
           return (
             <div key={i} style={{ position: "absolute", right: 150, left: 150, top: y, height: 300, opacity: a * dim, transform: `translateY(${(1 - a) * 28}px)` }}>
-              <div style={{ display: "flex", alignItems: "baseline", gap: 26 }}>
-                <div style={{ fontFamily: headlineFont, fontWeight: 700, fontSize: 70, color: color("ink_deep") }}>{r.name}</div>
-                <div style={{ fontFamily: bodyFont, fontSize: 40, color: color("ink_deep"), opacity: 0.7 }}>{r.src}</div>
-              </div>
-              <div style={{ display: "flex", alignItems: "center", gap: 50, marginTop: 26 }}>
+              <div style={{ fontFamily: headlineFont, fontWeight: 700, fontSize: 66, color: color("ink_deep") }}>{r.name}:</div>
+              <div style={{ display: "flex", alignItems: "center", gap: 50, marginTop: 18 }}>
                 <div style={{ fontFamily: headlineFont, fontWeight: 700, fontSize: 104, color: color("seal_red"), whiteSpace: "nowrap" }}>{toAr(r.n)} من ٤٠</div>
                 <svg width={40 * 26} height={64} style={{ direction: "ltr" }}>
                   {Array.from({ length: 40 }).map((_, k) => {
@@ -500,7 +506,6 @@ const VersusShot: React.FC<{ s: Shot; d: Dir }> = ({ s, d }) => {
                     return <rect key={k} x={k * 26} y={6} width={18} height={52} rx={4} fill={on ? color("seal_red") : "none"} stroke={color("ink_deep")} strokeOpacity={0.45} strokeWidth={2} />;
                   })}
                 </svg>
-                <div style={{ fontFamily: bodyFont, fontSize: 52, color: color("ink_deep") }}>{r.pct}</div>
               </div>
             </div>
           );
@@ -515,7 +520,7 @@ const VersusShot: React.FC<{ s: Shot; d: Dir }> = ({ s, d }) => {
 const toAr = (n: number) => String(n).replace(/\d/g, (c) => "٠١٢٣٤٥٦٧٨٩"[Number(c)]);
 
 /** v4 — which version of the experiment a number/ladder belongs to (owner brief: never present it as the tape sample) */
-const VER_LABEL: Record<string, string> = { voice: "نسخة الاحتجاجات المسموعة — ١٩٧٤", wall: "نسخة الطرق على الحائط — ١٩٦٣" };
+const VER_LABEL: Record<string, string> = { voice: "نسخة الاحتجاجات المسموعة", wall: "نسخة الطرق على الحائط" }; // v4.1: no years
 const VersionTag: React.FC<{ text: string; enter: boolean }> = ({ text, enter }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -525,8 +530,9 @@ const VersionTag: React.FC<{ text: string; enter: boolean }> = ({ text, enter })
     <div style={{ position: "absolute", right: 70, top: 56, opacity: a, transform: `translateY(${(1 - a) * -16}px) rotate(-1deg)`, padding: "10px 24px", background: "linear-gradient(175deg,#f5ecd8,#e9dcbf)", boxShadow: "0 8px 18px rgba(0,0,0,.4)", direction: "rtl", fontFamily: bodyFont, fontWeight: 600, fontSize: 40, color: color("ink_deep") }}>{text}</div>
   );
 };
-/** v4 — minimal disclosure (bottom-left, small, never over the subject): illustrative graphics / re-enacted scenes.
- *  Shown on the first such shot of a chapter, re-armed after 120 s — enough to never mislead, not a HUD. */
+/** v4 — minimal disclosure (top-left, small, never over the subject): illustrative graphics / re-enacted scenes.
+ *  v4.1 (owner 2026-12-16): «مشهد تمثيلي» only on the FIRST appearance of each realistic historical setting that could be
+ *  read as archive (not per chapter, not on repeats, not on object macros or present-day desks). Waveforms unchanged. */
 const DisclosureTag: React.FC<{ text: string }> = ({ text }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -538,11 +544,21 @@ const DisclosureTag: React.FC<{ text: string }> = ({ text }) => {
 };
 const isReenact = (s: Shot) => ["kb", "cut", "px", "fp", "loupe", "lift"].includes(dirOf(s).kind) && assetsOf(s).some((a) => /^R\d\d$/.test(a));
 const isIllustrative = (s: Shot) => dirOf(s).kind === "tracks";
+const REENACT_SETTINGS: string[][] = [
+  ["R01", "R02", "R03", "R04", "R19", "R21", "R23", "R24", "R27", "R28", "R31"], // Yale lab world, 1961–62
+  ["R15", "R16", "R26"], // Jerusalem courtroom, 1961
+  ["R25"], // Nuremberg dock, 1945
+  ["R29"], // psychiatrists' questionnaires, 1960s
+  ["R07"], // Bridgeport office, 1962
+  ["R09"], // Buenos Aires living room, 1957
+];
 const DISCLOSE: Record<string, string> = (() => {
   const out: Record<string, string> = {};
-  let lastR = -1e9, lastT = -1e9, chR = "", chT = "";
+  let lastT = -1e9, chT = "";
+  const seen = new Set<number>();
   for (const s of SHOTS) {
-    if (isReenact(s) && (s.chapter !== chR || s.start - lastR > 120)) { out[s.shot_id] = "مشهد تمثيلي — ليس من الأرشيف"; lastR = s.start; chR = s.chapter; }
+    const g = isReenact(s) ? REENACT_SETTINGS.findIndex((set) => assetsOf(s).some((a) => set.includes(a))) : -1;
+    if (g >= 0 && !seen.has(g)) { seen.add(g); out[s.shot_id] = "مشهد تمثيلي — ليس من الأرشيف"; }
     else if (isIllustrative(s) && (s.chapter !== chT || s.start - lastT > 120)) { out[s.shot_id] = "رسم توضيحي — ليس التسجيل"; lastT = s.start; chT = s.chapter; }
   }
   return out;

@@ -155,10 +155,10 @@ TL | B02 | [tl hi=1963] Timeline: 1963, the paper | typewriter_short | ١٩٦٣
 MG | M02 | [dots total=40 lit=26 cols=10 ver=wall] 26 of 40 fill RTL | - | ٢٦ / ٤٠
 FX | R01 | [loupe x=.3 y=.62 x2=.42 y2=.6] Loupe crosses the panel to the far end (AI upscale) | switch_click_01 | -
 CUT | R01 | [cut fx=0.3 fy=0.66 z=1.32] Cut-in (rhythm): the switch row | - | -
-MG | M05 | [versus show=1] Versions card, row 1: the wall-pounding version (Milgram 1963) — ٢٦ من ٤٠ · ٦٥٪ | impact_soft_bright | -
+MG | M05 | [versus show=1] «مَن وصلوا إلى نهاية التجربة؟» row 1: طرق على الحائط: ٢٦ من ٤٠ (v4.1: no years, no %) | impact_soft_bright | -
 L32
 MG | B05 | [tracks mode=red ver=voice] Learner track audible through the wall (voice-feedback) | - | -
-MG | M05 | [versus show=2] Row 2 joins under row 1: the audible-protest version (Milgram 1974, Cond. 2) — ٢٥ من ٤٠ · ٦٢٫٥٪ | - | -
+MG | M05 | [versus show=2] Row 2 joins under row 1: احتجاجات مسموعة: ٢٥ من ٤٠ (Milgram's book, Cond. 2) | - | -
 MG | M05 | [versus show=2 cont] The two rows hold — reading time on a phone (continuation of the previous shot, no re-animation) | - | -
 CUT | R21 | [cut fx=0.52 fy=0.37 z=1.32] Cut-in (rhythm): the wall speaker | - | -
 L33
@@ -177,7 +177,7 @@ KT | B01 | [kt] - on photo bed (R04) | - | المسؤول دائمًا شخصٌ 
 PX | R24 | [px dir=l] The ordinary men again — comfort in the explanation | - | -
 CUT | R24 | [cut fx=0.62 fy=0.55 z=1.32] Cut-in (rhythm): the waiting men | - | -
 L36
-MG | M05 | [stat v=65%] The ٪٦٥ tiles hold, then a light sweep passes behind | - | نسخة الطرق على الحائط — ١٩٦٣
+MG | M05 | [stat v=65%] The ٪٦٥ tiles hold, then a light sweep passes behind | - | نسخة الطرق على الحائط
 FX | R08 | [fp x=.5 y=.6 splice] Behind the number: archive boxes | splice_cut_01 | -
 CUT | R08 | [cut fx=0.62 fy=0.45 z=1.32] Cut-in (rhythm): the shelved boxes | - | -
 
@@ -273,7 +273,7 @@ FX | B11+R01+R24 | [compare] Finishers / refusers | - | أكملوا / رفضو�
 L55
 MG | B12 | [tracks mode=flat] Learner track flat | room_drop_01 | -
 FX | R31 | [fp x=.5 y=.45] The closed door to the learner's room — silence | - | -
-MG | M05 | [stat v=60%] ٪٦٠ or more, after the silence | - | أو أكثر — بعد صمت المتعلّم
+MG | M05 | [stat v=60% at=0.8] ٪٦٠ or more, after the silence | - | أو أكثر — بعد صمت المتعلّم
 CUT | R31 | [cut fx=0.52 fy=0.4 z=1.32] Cut-in (rhythm): the lit door window | - | -
 L56
 KT | B01 | [kt] The paradox on laid paper | riser_1s | الرافضون كانوا أكثرَ التزامًا
@@ -351,7 +351,7 @@ KT | B01 | [kt] - on laid paper | - | الحكاية أبسط من التسجي�
 ## ───────── الحكم (06_verdict) ─────────
 L70
 KT | B01 | [kt reveal=vo] The question, then a red «لا» on the spoken «لا» (no hit: the beat before it is the emphasis) | impact_soft_low | كذبة؟ لا
-L71
+L71 +0.45
 FX | R18 | [fp x=.75 y=.45] Focus pull down the lit switch row — still true | switch_click_01 | -
 CUT | R18 | [cut fx=0.4 fy=0.4 z=1.26] Cut-in (rhythm): the lit lamps | - | -
 FX | R01+R18+R03 | [deal] Prints dealt: the hand · the switches · the chair | paper_rustle_short | -

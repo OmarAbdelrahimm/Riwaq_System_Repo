@@ -52,16 +52,22 @@ TECH_NAMES = {
 }
 
 
+HOLD = {}  # E3 v4.1: per-line delayed first cut (seconds), from "L<n> +<s>" headers; empty = legacy behaviour
+
+
 def parse_plan(path):
     plan, cur = {}, None
+    HOLD.clear()
     for raw in open(path, encoding="utf-8"):
         line = raw.strip()
         if not line or line.startswith("#"):
             continue
-        m = re.match(r"^L(\d+)$", line)
+        m = re.match(r"^L(\d+)(?:\s+\+(\d*\.?\d+))?$", line)
         if m:
             cur = int(m[1])
             plan[cur] = []
+            if m[2]:  # "L71 +0.40": this line's first cut lands 0.40 s after its first word (the previous shot holds)
+                HOLD[cur] = float(m[2])
             continue
         parts = [p.strip() for p in line.split("|")]
         if cur is None or len(parts) != 5:
@@ -117,8 +123,8 @@ def main():
 
     for i, ln in enumerate(lines):
         cs = by_line[ln]
-        s = 0.0 if i == 0 else cs[0]["start"]
-        e = by_line[lines[i + 1]][0]["start"] if i + 1 < len(lines) else end
+        s = 0.0 if i == 0 else cs[0]["start"] + HOLD.get(ln, 0.0)
+        e = by_line[lines[i + 1]][0]["start"] + HOLD.get(lines[i + 1], 0.0) if i + 1 < len(lines) else end
         need = math.ceil((e - s) / MAX_SHOT - 1e-9)
         sp = plan.get(ln)
         if not sp:

@@ -61,11 +61,15 @@ SILENCE_PLAN = {
 # v3: re-recorded lines spliced into their stem (voice-03). ORIG_TEXT = the words actually spoken in the v1 stem,
 # used only for the first alignment pass that locates the old take.
 FIX = os.path.join(ROOT, "public", "projects", "THE_OBEDIENCE_TAPES", "vo", "fix")
+# v4.1 (2026-12-16): L52/L74 re-recorded calmer (v4 takes measured 8.8/8.2 c/s vs 6.5–7.7 for their neighbours; the new
+# takes 6.8/7.6), L55 re-voiced «أكثر من ستين» → «ما لا يقلّ عن ستين» (S03 wording). v4 takes stay in fix/ for an A/B swap.
 REPLACE = {30: os.path.join(FIX, "E3_VO_L30_v2.mp3"),
-           52: os.path.join(FIX, "E3_VO_L52_v4_takeB.mp3"),   # v4: take B (pauses on the comma + «…», like the script)
-           74: os.path.join(FIX, "E3_VO_L74_v4_takeB.mp3")}   # v4: take B (same reason; take A paused mid-clause)
+           52: os.path.join(FIX, "E3_VO_L52_v41_takeB.mp3"),
+           55: os.path.join(FIX, "E3_VO_L55_v41_takeA.mp3"),
+           74: os.path.join(FIX, "E3_VO_L74_v41_takeB.mp3")}
 ORIG_TEXT = {30: "قبل التجربة، سأل ميلغرام أطباءَ نفسيين: كم شخصًا سيصل إلى النهاية؟ توقعوا أن يتوقف أغلبُهم عند مئةٍ وخمسين… وأن يصل إلى المفتاح الأخير واحدٌ من كل ألف.",
              52: "وأكثرُ المخالفات إزعاجًا لم تكن نسيانًا. كان المعلّم يقرأ السؤالَ التالي… والمتعلّم ما زال يصرخ.",
+             55: "وحين صمت المتعلّم تمامًا، لم تعُد الأمور إلى نصابها. في كل دورةٍ بعد الصمت، كان أكثرُ من ستين بالمئة ممن أكملوا يُسقطون خطوةً أو أكثر.",
              74: "لم تكن طاعةً واعية لعالِمٍ محترم. كانت شيئًا أصغر وأخطر: انتباهٌ يتآكل. خطوةٌ تسقط، ثم أخرى… والسلطة تسكت."}
 SPLICE_FADE_S = 0.008  # v4: equal-power micro-fades at every splice edge (no clicks at the joins)
 

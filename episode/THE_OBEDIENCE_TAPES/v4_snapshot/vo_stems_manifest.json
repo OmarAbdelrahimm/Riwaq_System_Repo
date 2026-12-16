@@ -1,0 +1,169 @@
+[
+ {
+  "stem": "00_intro",
+  "offset": 0.0,
+  "end": 81.009,
+  "tempo": 1.0,
+  "cue_dir": "/tmp/e3/cue/00_intro",
+  "lines": [
+   1,
+   11
+  ],
+  "pauses_added": [
+   {
+    "line": 9,
+    "pad_s": 0.176
+   },
+   {
+    "line": 10,
+    "pad_s": 0.427
+   }
+  ],
+  "confidence": {
+   "HIGH": 23
+  }
+ },
+ {
+  "stem": "01_jerusalem",
+  "offset": 81.809,
+  "end": 153.338,
+  "tempo": 1.0,
+  "cue_dir": "/tmp/e3/cue/01_jerusalem",
+  "lines": [
+   12,
+   20
+  ],
+  "pauses_added": [],
+  "confidence": {
+   "HIGH": 15
+  }
+ },
+ {
+  "stem": "02_yale",
+  "offset": 154.138,
+  "end": 349.095,
+  "tempo": 1.0,
+  "cue_dir": "/tmp/e3/cue/02_yale",
+  "lines": [
+   21,
+   36
+  ],
+  "pauses_added": [
+   {
+    "line": 23,
+    "pad_s": 0.0
+   },
+   {
+    "line": 31,
+    "pad_s": 0.095
+   }
+  ],
+  "confidence": {
+   "HIGH": 44
+  }
+ },
+ {
+  "stem": "03_archive",
+  "offset": 349.895,
+  "end": 469.005,
+  "tempo": 1.0,
+  "cue_dir": "/tmp/e3/cue/03_archive",
+  "lines": [
+   37,
+   46
+  ],
+  "pauses_added": [
+   {
+    "line": 41,
+    "pad_s": 0.0
+   }
+  ],
+  "confidence": {
+   "HIGH": 24
+  }
+ },
+ {
+  "stem": "04_tapes",
+  "offset": 469.805,
+  "end": 642.593,
+  "tempo": 1.0,
+  "cue_dir": "/tmp/e3/cue/04_tapes",
+  "lines": [
+   47,
+   61
+  ],
+  "pauses_added": [
+   {
+    "line": 49,
+    "pad_s": 0.404
+   },
+   {
+    "line": 50,
+    "pad_s": 0.97
+   },
+   {
+    "line": 51,
+    "pad_s": 0.159
+   },
+   {
+    "line": 60,
+    "pad_s": 0.328
+   }
+  ],
+  "confidence": {
+   "HIGH": 39
+  }
+ },
+ {
+  "stem": "05_sassen",
+  "offset": 643.393,
+  "end": 725.624,
+  "tempo": 1.0,
+  "cue_dir": "/tmp/e3/cue/05_sassen",
+  "lines": [
+   62,
+   69
+  ],
+  "pauses_added": [
+   {
+    "line": 66,
+    "pad_s": 0.155
+   },
+   {
+    "line": 67,
+    "pad_s": 0.52
+   },
+   {
+    "line": 69,
+    "pad_s": 0.401
+   }
+  ],
+  "confidence": {
+   "HIGH": 17
+  }
+ },
+ {
+  "stem": "06_verdict",
+  "offset": 726.424,
+  "end": 821.933,
+  "tempo": 1.0,
+  "cue_dir": "/tmp/e3/cue/06_verdict",
+  "lines": [
+   70,
+   79
+  ],
+  "pauses_added": [
+   {
+    "line": 78,
+    "pad_s": 0.0
+   },
+   {
+    "line": 79,
+    "pad_s": 0.074
+   }
+  ],
+  "confidence": {
+   "HIGH": 24
+  }
+ }
+]

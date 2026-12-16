@@ -85,7 +85,7 @@
  {
   "stem": "04_tapes",
   "offset": 469.805,
-  "end": 642.593,
+  "end": 646.642,
   "tempo": 1.0,
   "cue_dir": "/tmp/e3/cue/04_tapes",
   "lines": [
@@ -107,17 +107,17 @@
    },
    {
     "line": 60,
-    "pad_s": 0.328
+    "pad_s": 0.327
    }
   ],
   "confidence": {
-   "HIGH": 39
+   "HIGH": 41
   }
  },
  {
   "stem": "05_sassen",
-  "offset": 643.393,
-  "end": 725.624,
+  "offset": 647.442,
+  "end": 729.673,
   "tempo": 1.0,
   "cue_dir": "/tmp/e3/cue/05_sassen",
   "lines": [
@@ -144,8 +144,8 @@
  },
  {
   "stem": "06_verdict",
-  "offset": 726.424,
-  "end": 821.933,
+  "offset": 730.473,
+  "end": 826.651,
   "tempo": 1.0,
   "cue_dir": "/tmp/e3/cue/06_verdict",
   "lines": [
@@ -163,7 +163,7 @@
    }
   ],
   "confidence": {
-   "HIGH": 24
+   "HIGH": 25
   }
  }
 ]
