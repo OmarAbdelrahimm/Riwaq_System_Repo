@@ -247,3 +247,21 @@ In the new pause before «والمفارقة» the music lifts once, from −41 
 - **Picture:** 10 of 284 shots changed (E3-190…E3-200, spot 2 only); scene-map QC shows errors [] and warnings [].
 - **SRT:** 217 cards, and only cards 147–151 are re-timed. No text changed.
 - **Loudness:** −13.9 LUFS, LRA 3.3, −1.2 dBTP (AAC); VO − music min 11.0 LU after the ride.
+
+### Delivered: full v4.2 review (`REVIEW_v4.2/`; no 1080p, not published)
+
+**`E3_v4.2_PREMIUM_REVIEW.mp4`:**
+- Format: 960×540 at 30 fps, 25,250 frames (14:01.67), AAC 192k.
+- Size: 93.70 MiB (98,255,597 bytes).
+- Decode: 0 errors.
+- Loudness: −13.9 LUFS, LRA 3.3, −1.2 dBTP.
+- Picture: a 30 s frame sheet looks normal; frames from spots 1 and 2 match the clips (only spot 1's shots are back on their v4.1 timing).
+
+**`E3_v4.2_PREMIUM_REVIEW_ar.srt`:** 217 cards, UTF-8.
+
+**Whisper on the final file:**
+- Spot 1: «…لا يزال يحتجّ / فكّر فيها / سؤال عن الذاكرة / فوق صوت رجل يطلب أن يخرج / لن يسمعه ولن يجيب».
+- Spot 2: «…ما لا يقل عن 60% ممن أكملوا / يسقطون خطوة أو أكثر / والمفارقة…» (no repeat).
+- Depending on the window, Whisper reads «يحتجّ» or «يحتجوا». The approved ALT master gives exactly the same two readings, so this is Whisper variance, not a new sound.
+
+**Not tested by ear.** I cannot listen; every check here is a measurement or a speech-recognition proxy.
