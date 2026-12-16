@@ -1,0 +1,58 @@
+[
+ {
+  "chapter": "00_intro",
+  "track": "low piano pulse + tape hiss bed",
+  "energy": 3,
+  "section_hint": "cold open lab → the tapes",
+  "role": "opening",
+  "license": "TBD — scene-level score in phase3/score_plan_E3.json (score_forge, original); no chapter-level music (owner rule)"
+ },
+ {
+  "chapter": "01_jerusalem",
+  "track": "low strings, sustained, sparse",
+  "energy": 2,
+  "section_hint": "glass booth → the question",
+  "role": "the courtroom",
+  "license": "TBD — scene-level score in phase3/score_plan_E3.json (score_forge, original); no chapter-level music (owner rule)"
+ },
+ {
+  "chapter": "02_yale",
+  "track": "clockwork pulse rising with the voltage",
+  "energy": 4,
+  "section_hint": "ad → lab → 26 of 40",
+  "role": "the experiment",
+  "license": "TBD — scene-level score in phase3/score_plan_E3.json (score_forge, original); no chapter-level music (owner rule)"
+ },
+ {
+  "chapter": "03_archive",
+  "track": "muted piano + paper room tone",
+  "energy": 2,
+  "section_hint": "23 versions → Murata → letters",
+  "role": "the archive",
+  "license": "TBD — scene-level score in phase3/score_plan_E3.json (score_forge, original); no chapter-level music (owner rule)"
+ },
+ {
+  "chapter": "04_tapes",
+  "track": "tape-loop drone + pulse; silence at the reveals",
+  "energy": 4,
+  "section_hint": "136 sessions → reading over the scream",
+  "role": "the tapes",
+  "license": "TBD — scene-level score in phase3/score_plan_E3.json (score_forge, original); no chapter-level music (owner rule)"
+ },
+ {
+  "chapter": "05_sassen",
+  "track": "dark strings, slow",
+  "energy": 3,
+  "section_hint": "Buenos Aires tapes → two men, two tapes",
+  "role": "the other tape",
+  "license": "TBD — scene-level score in phase3/score_plan_E3.json (score_forge, original); no chapter-level music (owner rule)"
+ },
+ {
+  "chapter": "06_verdict",
+  "track": "opening motif reprised, resolves",
+  "energy": 2,
+  "section_hint": "verdict → CTA → end (music-only end screen)",
+  "role": "verdict",
+  "license": "TBD — scene-level score in phase3/score_plan_E3.json (score_forge, original); no chapter-level music (owner rule)"
+ }
+]

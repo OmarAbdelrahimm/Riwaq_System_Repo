@@ -1,0 +1,312 @@
+# E2 «محاكمة القهوة: مكة 1511» — Scene Plan (source for scripts/scene_map_build.py)
+# Format:  "L<script_line>" starts a block; one shot per row:
+#   TECH | ASSET_ID(s, + separated) | visual + motion | SFX (≤1 per event, or -) | ON-SCREEN text (or -)
+# TECH: KB forensic Ken Burns · PX parallax 2.5D · MAP antique map · TL timeline · ARC document/evidence desk
+#       KT kinetic type · HL highlight/annotation · LOG typewriter log · PC paper cut-out/collage · STOCK (unused)
+# Assets: assets_E2.csv (A archive candidate · R AI reconstruction — labelled «إعادة تصور» in docs only, never on screen
+#         (owner 2026-12-06) · B built in Remotion). Signature: B12 coffee ring (iris transition / stain on condemned paper).
+# v1.1 (2026-12-08): only cleared assets on screen — A03→A02 Melling · A04→A16 Coffeehous Mob 1710 · A09/A10/A11→AI R15/R17/R05 · A12/A13/A14→typeset B15/B16/B09 · A06/A08 (no PD portrait verified)→B17 name plate · A15 dropped (B01 drawn map)
+# Rules: never the Kaaba / inside the Haram / any holy landmark · investigation is felt, not shown (no case tags, no HUD)
+#        · no next-episode promise (owner 2026-12-08) · first frame = strongest image, no logo/title/greeting.
+
+## ───────── المقدمة: الكأس التي تدور (ney drone + low pulse, energy 3) ─────────
+L1
+PX | R01 | FIRST FRAME: night circle in a Mecca alley, the cup mid-pass; FG men 100→106 %, BG arcade 100→102 %, lamp flicker | - | -
+KB | R25 | Macro: the small cup passes between two hands; forensic push ends on the dark liquid | - | مكة · ٩١٧ هـ / ١٥١١م
+L2
+PX | R01 | Wider: seated men in near darkness, smoke drifting across the lamp | - | -
+KB | R25 | The cup travels hand to hand (lateral drift following the cup) | coffee_pour_01 | -
+L3
+PX | R02 | A silhouette with a staff enters the arcade at the far end (muhtasib); FG pillar slides | - | -
+KB | R02 | Tight on a hand pinching a lamp wick — light dies | lamp_snuff_01 | -
+L4
+KT | B03 | «ماذا يشربون؟» types on warm dark gradient, the question mark in red | - | ماذا يشربون؟
+L5
+HL | R25 | Freeze on the cup; gold hand-drawn circle; red strike over the word «خمر» handwritten beside it | quill_scratch_02 | خمر
+KB | A01 | Köhler coffee plate: slow push onto the red cherries — the real culprit enters | - | -
+L6
+PX | R09 | Morning: empty council hall, light shafts, cushions waiting (FG columns parallax) | - | -
+KB | R09 | Slow push toward the empty place at the centre of the hall | - | -
+L7
+KT | B03 | Silence… then «المتهم» lands in Amiri on laid paper | impact_soft_low | المتهم
+KB | R23 | Modern hand lifts a cup over a wooden table — the viewer's own cup | cup_set_wood_01 | -
+L8
+KT | B03 | Title «محاكمة القهوة» in Amiri gold on laid paper; a coffee ring stains the corner | cup_set_wood_02 | محاكمة القهوة
+MAP | B01 | Antique map: rings drop one by one on مكة · القاهرة · إسطنبول · لندن | whoosh_air_01 | -
+TL | B02 | Red RTL timeline 1511 → 1675 stretches; «قرن ونصف» handwritten under the bar | - | ١٥١١ — ١٦٧٥
+L9
+ARC | B04 | A folio on the desk: the written charge (blurred lines), slow drift | paper_rustle_short | -
+HL | B04 | A second sheet slides from under the first — only its edge visible (the real charge, withheld) | - | -
+L10
+PC | B06+A02+A16 | Paper collage: torn Istanbul miniature and London print meet across a ringed sheet | paper_tear_01 | -
+PX | R01 | Back to the night circle; the lamp is relit — push in, then RingIris closes on the cup | reverse_swell_1s | -
+
+## ───────── الجلسة الأولى: شرابُ الساهرين، اليمن (ney + daf, energy 2) ─────────
+L11
+TL | B07+B02 | Session card ≤1.5 s, then the timeline rewinds 1511 → القرن 15 | page_flip_01 | الجلسة الأولى · شرابُ الساهرين
+MAP | B01 | Map glides south down the Red Sea to Yemen; a ring lands on the highlands | whoosh_deep_01 | اليمن
+L12
+PX | R03 | Night dhikr circle on a mountain terrace; FG figures 100→105 %, moon behind clouds | - | -
+KB | R03 | Slow push to the clay pot steaming at the centre of the circle | - | -
+L13
+PX | R03 | Pre-dawn blue creeps over the terraces; figures still seated | - | -
+KB | R04 | Coffee cherries on the branch at dawn, focus pull to one red cherry | - | -
+KT | B03 | «البُنّ» lands in Amiri, ringed by a faint brown stain | cup_set_wood_01 | البُنّ
+L14
+PC | B06 | Two paper cut-out name slips pinned on a board: the first slides in | paper_rustle_short | محمد الذبحاني · عدن
+PC | B06 | The second slip arrives; a red thread links both to «أول من شربه؟» | - | علي بن عمر الشاذلي
+HL | B06 | Hand-drawn question mark in red between the two slips | quill_scratch_01 | ؟
+L15
+PC | B06+A01 | Storybook cut-out: a goat silhouette dancing beside a coffee branch (playful paper) | - | -
+ARC | B15 | Title page «De saluberrima potione cahue» (Rome 1671), slow KB onto the year | page_flip_02 | روما ١٦٧١
+HL | B15 | Red underline beneath MDCLXXI; handwritten «حكاية» in Ruqaa | - | -
+L16
+TL | B02 | Timeline: everything before the 15th century fades to grey («لا دليل») | - | -
+KB | A01 | Köhler plate pull-back revealing flowers and seeds | - | -
+PX | R03 | The dhikr circle again — camera rises above the terrace | - | -
+KB | R03 | Hands holding small bowls in the lamp light | - | -
+L17
+KT | B03 | «يُفسد الناس» struck in red… | - | يُفسد الناس؟
+KT | B03 | …replaced by «يُعين على العبادة» in gold | - | يُعين على العبادة
+L18
+KB | R05 | Engraving of Mocha harbour, drift along the quay | harbour_gulls_loop | المخا
+PX | R05 | Dhows loading sacks; FG sacks parallax | - | -
+MAP | B01 | Route line draws north: المخا → مكة → القاهرة, rings at each city | whoosh_air_02 | -
+L19
+PX | R07 | Students in a stone arcade at night sharing small cups | - | -
+PX | R08 | Cut to a lively market street at dusk — the drink is now public | crowd_murmur_loop | -
+
+## ───────── الجلسة الثانية: المحاكمة، مكة 1511 (low strings + pulse, energy 3) ─────────
+L20
+TL | B07+B02 | Session card ≤1.5 s; timeline jumps to ١٥١١ | page_flip_01 | الجلسة الثانية · المحاكمة
+PX | R08 | Coffee house in a Mecca market street, lanterns, people talking (no holy landmark) | - | -
+L21
+KB | R08 | Pan across a chessboard mid-game | - | -
+HL | R08 | Gold hand-drawn circle around a daf and a rebab leaning on the wall | - | -
+L22
+KB | A07 | Al-Ghuri portrait (Altissimo), slow push — the power behind the muhtasib | - | السلطان قانصوه الغوري
+PX | R02 | The muhtasib silhouette walking through the market, staff in hand | - | خاير بك · محتسب مكة
+HL | R08 | Gold hand-drawn circles over market stalls: «الأسواق · الآداب العامة» | quill_scratch_02 | -
+L23
+PX | R01 | The night circle seen from the muhtasib's position (over-shoulder silhouette) | - | -
+KB | R02 | Lamps going out one by one down the alley | lamp_snuff_01 | -
+L24
+PX | R09 | The council hall fills: jurists seated in a half-ring, morning light | - | -
+LOG | B04 | Typewriter on laid paper: «سؤالان» → ١ · ٢ | typewriter_short | سؤالان
+L25
+KT | B03 | «١ · ما حكمُ هذه المجالس؟» | - | ما حكم المجالس؟
+KB | R09 | Heads nod along the half-ring | - | -
+ARC | B04 | On the mahdar: «تُمنع» written with a quick quill stroke | quill_scratch_01 | تُمنع
+L26
+KT | B03 | «٢ · ما حكمُ الشراب نفسه؟» | - | ما حكم الشراب؟
+KB | R09 | Silence in the hall — slow push on a hesitating hand above an inkwell | - | -
+L27
+ARC | B04 | Fiqh principle on paper: «الأصل في الأشياء الإباحة» in Amiri | - | الأصل الإباحة
+HL | B04 | Red underline under «حتى يثبت الضرر» | - | حتى يثبت الضرر
+L28
+KB | R09 | The doors of the hall open — light floods in (witnesses arrive) | - | -
+L29
+PX | R10 | Two physicians step forward before the council (seen from behind) | - | -
+KB | R10 | Push on the physicians' satchels and a small balance | - | الأخوان الكازروني
+L30
+PC | B13 | Humoral diagram (hot/cold × wet/dry); the «بارد يابس» quadrant lights | page_flip_02 | -
+KT | B03 | «باردةٌ يابسة» in Amiri, red underline | - | باردةٌ يابسة
+L31
+HL | B13 | Diagram: arrow from the quadrant to a human silhouette, «تُفسد البدن» | - | -
+L32
+KB | R09 | Men rising from the half-ring to speak | - | -
+HL | R09 | Freeze; gold circle around one speaker's raised hand | - | -
+L33
+PX | R11 | One scholar stands in a shaft of light; the rest in shadow | - | نور الدين بن ناصر · مفتي مكة
+KT | B03 | «البُنّ مباحٌ مفيد» in gold Amiri | - | البُنّ مباحٌ مفيد
+L34
+KB | R11 | Faces turn toward him (shadow profiles), slow push | - | -
+L35
+PX | R11 | Wide: the lone standing figure in the empty centre of the hall | - | -
+KT | B03 | «لا» — single word, large, gold on laid paper | impact_soft_bright | لا
+L36
+PX | R12 | Dawn street: a crier raises his voice (no intelligible words) | crier_distant_01 | -
+KT | B03 | «القهوة ممنوعة» stamped in red-brown ink | stamp_hit_02 | القهوة ممنوعة
+L37
+PX | R12 | Sacks of coffee burning on the ground, smoke parallax | fire_crackle_loop | -
+L38
+ARC | B04 | The mahdar folio: a coffee ring stain soaks into the paper | cup_set_wood_02 | -
+HL | B04 | Seal pressed at the bottom of the mahdar | seal_press_01 | -
+MAP | B01 | Route: مكة → القاهرة, the letter travels as a red dashed line | whoosh_air_03 | -
+L39
+PX | R13 | The rider crosses the desert with the sealed letter | amb_wind_desert_loop | -
+MAP | B01 | The red line reaches القاهرة; a ring lands on the capital — the verdict is elsewhere | drone_tension_low | القاهرة
+
+## ───────── الجلسة الثالثة: جوابُ القاهرة (strings resolve → pulse, energy 2) ─────────
+L40
+TL | B07+R15 | Session card ≤1.5 s, then Braun & Hogenberg's Cairo | page_flip_01 | الجلسة الثالثة · جوابُ القاهرة
+L41
+KB | R14 | The sultan's silhouette unrolls the letter | paper_rustle_long | -
+ARC | B16 | Galland 1699 title page (al-Jaziri's account in French) — the chain of the source | - | الجزيري
+ARC | B05 | The decree folio: «على هيئة شرب الخمر» drifts into frame | - | -
+L42
+ARC | B05 | Pause on the folio; camera settles on one line still blurred | - | -
+L43
+KT | B05 | «ومعلومٌ أن ماءَ زمزم…» writes on in Amiri | quill_scratch_01 | ومعلومٌ أن ماءَ زمزم
+KT | B05 | «…إذا شُرب على هذه الهيئة… كان حرامًا» — red highlight on «الهيئة» | - | إذا شُرب على هذه الهيئة… كان حرامًا
+L44
+HL | B05 | Freeze on the folio; gold circle around «الهيئة» | - | -
+KT | B03 | «حتى أطهر ماء» — slow push on laid paper | - | -
+L45
+HL | B05 | Coffee ring lands on «المجالس» — not on the drink | cup_set_wood_01 | -
+L46
+KT | B03 | «البُنّ» crossed out → «الهيئة» handwritten in Ruqaa red | - | الهيئة… لا البُنّ
+L47
+PX | R08 | The Mecca coffee house by daylight, doors open, people back | crowd_murmur_loop | -
+L48
+PC | B06 | Paper cut-out of the muhtasib's figure slides off the board | paper_tear_02 | ١٥١٢
+KB | R08 | Busy coffee house, cups everywhere | - | -
+PX | R01 | Night circle, but the lamps now burn bright | - | -
+L49
+ARC | B14 | Historian card (Hattox, Coffee and Coffeehouses 1985): «يرى…», slow KB | page_flip_02 | رالف هاتوكس · مؤرخ
+KB | R01 | Push into the faces in shadow — the gathering itself | - | -
+HL | R01 | Gold circle encloses the whole circle of men, not the cup | - | -
+L50
+PX | R02 | The alley from far away; the circle seen through an arch — out of authority's sight | - | -
+KB | R02 | The muhtasib's shadow on the wall | drone_tension_low | -
+L51
+MAP | B01 | Rings begin to spread from مكة along the routes | whoosh_deep_02 | -
+MAP | B01 | Lines reach القاهرة and beyond — the fear travels | - | -
+
+## ───────── الجلسة الرابعة: الشارع يحكم، القاهرة (percussion, energy 4) ─────────
+L52
+TL | B07+B02 | Session card ≤1.5 s; timeline marks ١٥٢٥ | page_flip_01 | الجلسة الرابعة · الشارع يحكم
+KB | R08 | Coffee house doors closing in Mecca | - | -
+PC | B06 | Paper cut-out «ابن عَرّاق» slip pinned on the board | paper_rustle_short | ابن عَرّاق
+HL | B06 | Red note in Ruqaa: «لما يجري فيها» | - | -
+L53
+KB | R15 | Braun & Hogenberg Cairo — push into the city | - | القاهرة · نحو ١٥٣٤
+PX | R15 | A preacher's silhouette raised above a crowd (before the riot) | - | -
+KT | B03 | «ضد القهوة» — word shakes slightly, red | - | -
+L54
+PX | R15 | The crowd surges into the street; pots smashed | pottery_smash_01 | -
+KB | R15 | Shards on the ground, a cup rolling | - | -
+L55
+PX | R15 | Counter-crowd arrives; motion blur parallax | crowd_unrest_loop | -
+L56
+KB | R09 | The empty council hall (contrast) | - | -
+KT | B03 | «الشارع» in red on laid paper | impact_soft_bright | الشارع
+L57
+PX | R16 | The qadi's court: a judge seated, scribes ready | - | محيي الدين بن إلياس
+KT | B03 | «التجربة» in gold Amiri | - | التجربة
+L58
+PX | R16 | Men drinking cup after cup before the judge | coffee_pour_01 | -
+HL | R16 | Gold circles on the emptied cups lined up before the judge | - | -
+L59
+ARC | B04 | The judge's ruling on laid paper: «لا تُسكر» writes on | quill_scratch_02 | لا تُسكر
+L60
+PC | B06+R11+R16 | Split collage: Mecca hall (testimony) vs Cairo court (experiment) | paper_tear_01 | -
+HL | B06 | Left half labelled «شهادة» in Ruqaa | - | شهادة
+HL | B06 | Right half labelled «تجربة» in gold | - | تجربة
+L61
+TL | B02 | Timeline marks ≈١٥٤٤: an Ottoman ban | - | ≈ ١٥٤٤
+KB | R17 | Braun & Hogenberg Constantinople, slow push — the order comes from the capital | - | -
+KB | R08 | The coffee house reopening the next morning | - | -
+KT | B11 | Counter «يوم واحد» ticks over | - | يومًا واحدًا
+
+## ───────── الجلسة الخامسة: مدرسةُ العارفين، إسطنبول (qanun + saz, energy 3) ─────────
+L62
+TL | B07+B02 | Session card ≤1.5 s; timeline ٩٦٢ هـ ≈ ١٥٥٤ | page_flip_01 | الجلسة الخامسة · مدرسةُ العارفين
+MAP | B01 | Map: routes from حلب and دمشق to إسطنبول | whoosh_air_01 | -
+PC | B06 | Two paper slips: «حَكَم · حلب» and «شمس · دمشق» | - | حَكَم · شمس
+L63
+PX | R17 | Harbour street at Tahtakale: two men open a small shop | harbour_gulls_loop | تحت القلعة
+KB | R17 | Push onto the shop's doorway — the first coffeehouse | - | -
+L64
+KB | A02 | CBL miniature: forensic move across the coffeehouse circle | - | -
+KB | A02 | Detail: readers and a chess game | - | -
+ARC | A02 | Melling engraving laid on the desk as a torn print (later image — the tradition continues) | paper_rustle_short | -
+L65
+MAP | B01+R17 | Rings multiply across Istanbul's districts | - | -
+KT | B03 | «مكتب العِرفان» in Amiri gold | - | مكتب العِرفان
+L66
+KB | A02 | Melling: a stranger sitting beside a gentleman | - | -
+PX | R07 | Different classes share one bench (arcade at night) | - | -
+KT | B03 | «أخبار الدولة؟» — red question mark | - | -
+L67
+KB | B17 | Abu al-Su'ud miniature, slow push | - | أبو السعود · شيخ الإسلام
+ARC | B08 | Fatwa folio: «بيوت القهوة» underlined, the drink not mentioned | quill_scratch_01 | -
+HL | B08 | Coffee ring lands on «البيوت» | cup_set_wood_02 | -
+L68
+TL | B02 | Timeline jump to ١٦٣٣ | - | ١٦٣٣
+PX | R19 | Istanbul burning at night; smoke drifting | fire_crackle_loop | -
+KB | B17 | Murad IV portrait, slow push | - | مراد الرابع
+KT | B03 | Three words stamped: «المقاهي · الحانات · التبغ» | stamp_hit_03 | المقاهي · الحانات · التبغ
+L69
+PX | R20 | A cloaked figure in a night alley outside a lit coffeehouse (silhouette, legend) | - | -
+KB | R20 | His shadow stretches across the door | heartbeat_62bpm | -
+PC | B06 | The figure becomes a paper cut-out — a tale, not a record | paper_rustle_short | -
+L70
+HL | B06 | Red handwritten «رواية» beside the cut-out | - | رواية
+KT | B03 | «أما المؤكد…» | - | -
+L71
+TL | B02 | Timeline after ١٦٣٣: no more wide closures | - | -
+MAP | B01+R17 | Istanbul view: rings stay lit over every district — the state now watches, not closes | - | -
+KB | R08 | A clerk at the counter collecting coins | coins_clink_01 | -
+L72
+KT | B11 | Gold coins stack up; «خزينة الدولة» | - | خزينة الدولة
+KB | A02 | Final slow pull-back on the miniature | - | -
+
+## ───────── الجلسة السادسة: عشرة أيام، لندن (harpsichord + baroque strings, energy 3) ─────────
+L73
+MAP | B01 | Camera flies west across the sea: إسطنبول → لندن | whoosh_deep_01 | لندن
+L74
+TL | B07+B02 | Session card ≤1.5 s; timeline ١٦٥٢ → ١٦٧٥ | page_flip_01 | الجلسة السادسة · عشرة أيام
+KB | A16 | London coffee-house interior (BM print), slow drift | - | -
+KB | A16 | Detail: men reading newsletters at a long table | paper_rustle_short | -
+KT | B03 | «بنس واحد» — gold mono | - | بنس واحد
+L75
+KB | A05 | Charles II portrait, slow push | - | الملك تشارلز الثاني
+ARC | B09 | The 1675 proclamation, slow KB onto the title | page_flip_02 | ٢٩ ديسمبر ١٦٧٥
+HL | B09 | Red underline under «Suppression of Coffee-Houses» | - | -
+L76
+ARC | B09 | Arabic rendering on laid paper: «أخبار كاذبة وخبيثة» | typewriter_short | أخبار كاذبة وخبيثة
+HL | B09 | Gold underline beneath «حكومة جلالته» | - | -
+L77
+PC | B06+R01+A16 | Collage: the Mecca night circle and the London coffee house side by side | paper_tear_02 | -
+MAP | B01 | Arc from مكة to لندن; counter «١٦٤ عامًا» | whoosh_air_02 | ١٦٤ عامًا
+L78
+KB | A16 | Coffee-house regulars in conversation | crowd_murmur_loop | -
+PC | B06 | Paper petitions stacking up on the desk | paper_rustle_long | -
+L79
+TL | B02 | Timeline: ٢٩ ديسمبر → ٨ يناير; the bar stops short of ١٠ يناير | - | ٨ يناير ١٦٧٦
+KT | B11 | «عشرة أيام» — big gold numerals | impact_soft_bright | عشرة أيام
+L80
+HL | A05 | The king's portrait; a coffee ring lands on the proclamation beside it | cup_set_wood_01 | -
+
+## ───────── الحكم (ney theme returns, energy 2 → 1) ─────────
+L81
+TL | B07+B02 | Session card «الحكم» ≤1.5 s; the full timeline 1511–1675 in one frame | page_flip_01 | الحكم
+KB | R23 | Modern table with a cup in morning light | coffee_pour_01 | -
+KT | B03 | «حلال» in gold Amiri | - | حلال
+L82
+KT | B03 | «فلماذا؟» | - | فلماذا؟
+L83
+PC | B06+R01+A02+A16 | All the courts on one board: Mecca, Cairo, Istanbul, London | paper_rustle_short | -
+HL | B06 | Red thread links every courtroom to one word: «الاجتماع» | quill_scratch_02 | -
+L84
+KB | A02 | Miniature: people talking in a circle | - | -
+PC | B06+A16 | Torn insert of the London print: men arguing over a newsletter | paper_tear_01 | -
+L85
+PX | R07 | People sharing a bench in the arcade — any age, any city | - | -
+HL | B06 | A new blank card is pinned on the board: «؟» (the next accused, unnamed) | - | ؟
+L86
+ARC | B04 | The written charge folio: «الضرر» | - | الضرر
+KT | B03 | «من يجتمع حوله؟» | - | من يجتمع حوله؟
+KT | B03 | «وماذا يقول؟» | - | وماذا يقول؟
+L87
+KB | R23 | The viewer's cup on the table, slow push | - | -
+KT | B03 | «ما الذي يُحاكَم في عصرنا؟» | - | ما الذي يُحاكَم اليوم؟
+L88
+KB | R23 | The hand lifts the cup | - | -
+KB | R25 | Match cut: the 1511 cup between two hands | cup_set_wood_02 | -
+L89
+PX | R01 | The night circle, lamps burning — the cup keeps turning | - | -
+KB | R01 | Slow pull-back as the ney theme rises (VO ends) | - | -
+KT | B10 | Riwaq mark on laid paper, coffee ring fades in (music only) | - | رِواق
+KT | B10 | «قصص الأفكار والتحولات الكبرى», fade to black with the theme tail | - | قصص الأفكار والتحولات الكبرى

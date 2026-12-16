@@ -35,7 +35,7 @@ export const Paper: React.FC<{ children?: React.ReactNode; scale?: number }> = (
         }}
       />
       {/* حبيبات */}
-      <AbsoluteFill style={{ opacity: look.grain ?? 0.12 }}>
+      <AbsoluteFill style={{ opacity: look.grain ?? 0.3, mixBlendMode: (look.grain_blend ?? "overlay") as any }}>
         <svg width="100%" height="100%">
           <filter id="riwaq-grain">
             <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" />
