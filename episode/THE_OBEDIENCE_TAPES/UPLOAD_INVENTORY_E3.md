@@ -15,6 +15,7 @@
 
 - Total Dropbox account usage: **1,564.9 MB of 2,147.5 MB (72.9 %)**, about **582 MB free**.
 - 💡 E2 `ARCHIVE_v1_SUPERSEDED` (730.4 MB) is v1, which has been replaced. Deleting it would free about 47 % of what is used; not done without your approval.
+- **2026-12-16:** E2 `ARCHIVE_v1_SUPERSEDED` **deleted with the owner's approval** (moved to the Dropbox trash) to make room for the E3 v4.2 1080p parts (`/riwaq/e3_the_obedience_tapes/FINAL_v4.2_1080p/`).
 
 ## E3 v3: REVIEW cut, director pass (2026-12-15, completed 16:32 UTC)
 

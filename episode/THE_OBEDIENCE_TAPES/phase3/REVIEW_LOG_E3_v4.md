@@ -265,3 +265,40 @@ In the new pause before «والمفارقة» the music lifts once, from −41 
 - Depending on the window, Whisper reads «يحتجّ» or «يحتجوا». The approved ALT master gives exactly the same two readings, so this is Whisper variance, not a new sound.
 
 **Not tested by ear.** I cannot listen; every check here is a measurement or a speech-recognition proxy.
+
+## v4.2 approved: 1080p export (owner, 2026-12-16; not published)
+
+**Owner:** «اعتمدت v4.2. صدّر 1080p بنفس المكس، وسلّم الـSRT منفصل. من غير نشر».
+
+**Same mix:**
+- The sandbox had been reset, so the whole audio chain was rebuilt from the committed sources: build_vo → score_forge (v3 plan) → retime_v41 → sfx_forge → mix plan → mix_doc → ride → `master_v41.sh … 3.6`.
+- The cue sheet, SRT, silence plan, score plan and mix plan are unchanged from the commit, and the ride log is **byte-identical** to `ride_log_v42.json`.
+- Loudness is the same as the v4.2 review file: −13.9 LUFS, LRA 3.3, −1.2 dBTP.
+- The delivered review mp4 cannot be downloaded into the sandbox (Dropbox downloads are blocked), so the audio was not compared against that file directly.
+
+**Picture:**
+- Same composition (`E3FinalV4`) and the same v4.2 scene map, rendered at full scale.
+- 1920×1080, 30 fps, 25,250 frames (14:01.67), H.264 at **CRF 20**.
+- E2 used CRF 18, but at CRF 18 E3 would be about 850 MiB, which leaves no room in Dropbox even after the cleanup. CRF 20 is about 36 % smaller, at 4.6 Mb/s on average.
+- 0 decode errors. A frame sheet and 1080p stills of the ٪٦٠ and «كذبة؟ لا» cards look clean.
+
+**Files:**
+- `E3_v4.2_1080p_MASTER.mp4`: 503,897,534 bytes. It is local only; it is too big to upload in one piece.
+- Delivered as 6 video-only parts (`split_parts.py`, cuts on keyframes): 92.0 / 93.0 / 89.7 / 93.2 / 91.8 / 22.1 MB.
+- `E3_v4.2_MIX_master.m4a`: the mix, AAC 192k, 21.5 MB.
+- The merge kit in `phase4/merge_kit_1080p/`.
+- `E3_v4.2_ar.srt` as a separate file (byte-identical to `E3_v4.2_PREMIUM_REVIEW_ar.srt`).
+
+**Why video-only parts:**
+- When the parts carry AAC, the concat demuxer shifts the video by the AAC priming (21.3 ms); that is why E2's kit needed `-itsoffset`.
+- The concat demuxer also re-inserts SPS/PPS into keyframes (+44 bytes) unless `-auto_convert 0` is set.
+- With video-only parts and the audio taken whole from the m4a, the merge is the original mux.
+
+**Merge test:**
+- Running the kit's Mac script here gives **every packet of both streams identical to the master** (data and timestamps; framecrc and stream MD5), the same duration, and the same size.
+- The whole-file MD5 differs only in container metadata.
+- The Windows `.bat` runs the same ffmpeg command but was not executed (no Windows here).
+
+**Dropbox space:** with the owner's approval, `/Riwaq/E2_THE_TRIAL_OF_COFFEE/ARCHIVE_v1_SUPERSEDED` (E2 v1: 720p, 9 × 1080p parts, kit, srt; ≈730 MB) was deleted. It went to the Dropbox trash. Free space rose from 188 MB to 919 MB.
+
+**Not tested by ear.** No new listening was possible; the audio is the approved v4.2 mix.
