@@ -1,6 +1,6 @@
 {
  "vo": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/vo/E3_VO_MASTER.mp3",
- "out_dir": "/tmp/e3/mix_v41",
+ "out_dir": "/tmp/e3/mix_v42",
  "bed_lufs": -27,
  "duck_db": 8,
  "gap_min_s": 0.8,
@@ -228,7 +228,7 @@
  ],
  "ambience": [
   {
-   "file": "/tmp/e3/mix_v41/loops/fluorescent_hum_loop_18s.wav",
+   "file": "/tmp/e3/mix_v42/loops/fluorescent_hum_loop_18s.wav",
    "start": 0.0,
    "end": 16.971,
    "lufs": -40,
@@ -236,7 +236,7 @@
    "label": "E3-001"
   },
   {
-   "file": "/tmp/e3/mix_v41/loops/courtroom_tone_loop_7s.wav",
+   "file": "/tmp/e3/mix_v42/loops/courtroom_tone_loop_7s.wav",
    "start": 76.407,
    "end": 82.0,
    "lufs": -38,
@@ -244,7 +244,7 @@
    "label": "E3-028"
   },
   {
-   "file": "/tmp/e3/mix_v41/loops/stopwatch_tick_loop_19s.wav",
+   "file": "/tmp/e3/mix_v42/loops/stopwatch_tick_loop_19s.wav",
    "start": 264.16,
    "end": 281.719,
    "lufs": -39,
@@ -252,7 +252,7 @@
    "label": "E3-094"
   },
   {
-   "file": "/tmp/e3/mix_v41/loops/reel_spin_loop_16s.wav",
+   "file": "/tmp/e3/mix_v42/loops/reel_spin_loop_16s.wav",
    "start": 481.988,
    "end": 496.569,
    "lufs": -42,
@@ -260,7 +260,7 @@
    "label": "E3-170"
   },
   {
-   "file": "/tmp/e3/mix_v41/loops/stopwatch_tick_loop_17s.wav",
+   "file": "/tmp/e3/mix_v42/loops/stopwatch_tick_loop_17s.wav",
    "start": 587.813,
    "end": 602.904,
    "lufs": -39,
@@ -268,7 +268,7 @@
    "label": "E3-204"
   },
   {
-   "file": "/tmp/e3/mix_v41/loops/fluorescent_hum_loop_18s.wav",
+   "file": "/tmp/e3/mix_v42/loops/fluorescent_hum_loop_18s.wav",
    "start": 600.22,
    "end": 616.764,
    "lufs": -40,
@@ -276,7 +276,7 @@
    "label": "E3-208"
   },
   {
-   "file": "/tmp/e3/mix_v41/loops/reel_spin_loop_17s.wav",
+   "file": "/tmp/e3/mix_v42/loops/reel_spin_loop_17s.wav",
    "start": 665.637,
    "end": 681.44,
    "lufs": -42,
@@ -695,7 +695,7 @@
   },
   {
    "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/room_drop_01.wav",
-   "at": 555.389,
+   "at": 555.639,
    "kind": "tension",
    "tier": "tension",
    "peak_db": -21,

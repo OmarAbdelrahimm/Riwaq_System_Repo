@@ -73,8 +73,122 @@ ORIG_TEXT = {30: "قبل التجربة، سأل ميلغرام أطباءَ ن�
              74: "لم تكن طاعةً واعية لعالِمٍ محترم. كانت شيئًا أصغر وأخطر: انتباهٌ يتآكل. خطوةٌ تسقط، ثم أخرى… والسلطة تسكت."}
 SPLICE_FADE_S = 0.008  # v4: equal-power micro-fades at every splice edge (no clicks at the joins)
 
+# v4.2 (2026-12-16, owner listening notes 08:51–08:52 and 09:28–09:30). The v3–v4.1 splice ENDS came from cue_align
+# (text-duration DP, no ASR) and fell one word short in stem 04_tapes: the old L52 take's last sound («…يصرخ», 40 ms)
+# stayed after the new L52, and the old L55 take's «أو أكثر» was repeated after the new L55. Found with Whisper-small
+# (word timestamps) + speech/silence maps; L30/L74 audited clean. Fix, in 04_tapes only, with measured cut points:
+#  · L52 → L53: the scrap is dropped; L53's first sentence («فكِّرْ فيها: … أن يخرج.», the 08:51 word) is re-recorded
+#    in full (voice-03 take D, colon pause widened +0.30 s to the original's rhythm) — owner rule: re-record the whole
+#    sentence, never patch a word. «لن يسمعه» onward is the untouched original.
+#  · L55 → L56: the old «أو أكثر» is dropped; the freed 1.4 s is shared at L55's own boundaries (before it +0.25 s,
+#    its full stop +0.30 s, after it the rest) instead of leaving a 1.64 s hole.
+#  · the stem keeps its exact length, so «لن يسمعه», «والمفارقة» and everything after them stay sample-identical.
+V42 = True
+V42_STEM = "04_tapes"
+L53S1_TAKE = os.path.join(FIX, "E3_VO_L53s1_v42_takeD.mp3")
+L53S1_ORIG = (60.20, 65.70)     # original sentence span (rms reference)
+L53S1_COLON_ADD_S = 0.30        # widen «فكِّرْ فيها:» pause 0.20 → ~0.50 s (original: 0.54)
+L53S1_GAP_BEFORE_S = 0.56       # «…يحتجّ.» → «فكِّرْ» speech-to-speech (rest goes before «لن يسمعه»)
+CUT_BEFORE_LAN = (66.10, 66.26)   # quietest point here = cut into the original before «لن يسمعه» (onset 66.28)
+CUT_BEFORE_MUFARAQA = (96.95, 97.30)  # … before «والمفارقة» (onset 97.34); old «أو أكثر» = 96.36–96.90
+L55_ADD_BEFORE_S = 0.25         # L54 → L55 gap 0.92 → 1.17
+L55_ADD_FULLSTOP_S = 0.30       # «…إلى نصابها.» → «في كل دورةٍ» 0.41 → 0.71
+
 LINE = re.compile(r"^(\d+)\.\s+(.*)$")
 HARAKAT = re.compile(r"[\u064B-\u0652\u0670]")
+
+
+def speech_spans(x, thr_db=-42.0, minsil=0.07):
+    """[(a, b)] seconds of speech in x (mono mean, 10 ms RMS frames, gaps < minsil merged)."""
+    y = x.mean(1) if x.ndim == 2 else x
+    h = SR // 100
+    db = np.array([20 * np.log10(np.sqrt(np.mean(y[i:i + h] ** 2)) + 1e-9) for i in range(0, len(y) - h, h)])
+    out, st = [], None
+    for i, v in enumerate(db > thr_db):
+        if v and st is None:
+            st = i
+        if not v and st is not None:
+            out.append([st * h / SR, i * h / SR]); st = None
+    if st is not None:
+        out.append([st * h / SR, len(y) / SR])
+    m = []
+    for a, b in out:
+        if m and a - m[-1][1] < minsil:
+            m[-1][1] = b
+        else:
+            m.append([a, b])
+    return m
+
+
+def quietest(x, t0, t1, win=0.010):
+    """sample index of the quietest 10 ms window centre inside [t0, t1] s."""
+    y = x.mean(1) if x.ndim == 2 else x
+    w = int(win * SR)
+    lo, hi = int(t0 * SR), int(t1 * SR)
+    e = [np.mean(y[i:i + w] ** 2) for i in range(lo, hi - w, w // 10)]
+    return lo + (w // 10) * int(np.argmin(e)) + w // 2
+
+
+def fade_edges(y, head=True, tail=True):
+    fn = int(SPLICE_FADE_S * SR)
+    ramp = np.sin(np.linspace(0, np.pi / 2, fn))[:, None].astype(np.float32)
+    y = y.copy()
+    if head:
+        y[:fn] *= ramp
+    if tail:
+        y[-fn:] *= ramp[::-1]
+    return y
+
+
+def insert_silence(y, at, sec):
+    fn = int(SPLICE_FADE_S * SR)
+    ramp = np.sin(np.linspace(0, np.pi / 2, fn))[:, None].astype(np.float32)
+    h, t = y[:at].copy(), y[at:].copy()
+    h[-fn:] *= ramp[::-1]; t[:fn] *= ramp
+    return np.vstack([h, np.zeros((int(round(sec * SR)), 2), np.float32), t])
+
+
+def assemble_v42(o, takes, cuts, log):
+    """04_tapes, v4.2: o = the original decoded stem; takes/cuts = the L52/L55 replacement arrays (exactly as v4.1
+    prepared them) and their original-stem cut points. Returns a stem of exactly the v4.1 length."""
+    Z = lambda n: np.zeros((max(0, int(n)), 2), np.float32)
+    A52, B52 = (int(round(t * SR)) for t in cuts[52])
+    A55, B55 = (int(round(t * SR)) for t in cuts[55])
+    n52, n55 = takes[52], takes[55]
+    c2 = quietest(o, *CUT_BEFORE_LAN)
+    c3 = quietest(o, *CUT_BEFORE_MUFARAQA)
+    # L53 sentence 1, re-recorded
+    d = decode(L53S1_TAKE)
+    d = d[int(EDGE_S * SR * 0.5):len(d) - int(EDGE_S * SR * 0.5)]
+    rms = lambda y: float(np.sqrt(np.mean(y[np.abs(y).max(1) > 0.02] ** 2)) + 1e-9)
+    ref = o[int(L53S1_ORIG[0] * SR):int(L53S1_ORIG[1] * SR)]
+    d = (d * (rms(ref) / rms(d))).astype(np.float32)
+    sp = speech_spans(d)
+    colon = next((sp[i][1], sp[i + 1][0]) for i in range(len(sp) - 1) if sp[i + 1][0] - sp[i][1] >= 0.15)
+    d = insert_silence(d, quietest(d, colon[0] + 0.02, colon[1] - 0.02), L53S1_COLON_ADD_S)
+    d = fade_edges(d)
+    sp_d, sp_52 = speech_spans(d), speech_spans(n52)
+    z1 = int(round((L53S1_GAP_BEFORE_S - (len(n52) / SR - sp_52[-1][1]) - sp_d[0][0]) * SR))
+    z2 = (c2 - B52) - z1 - len(d)
+    assert z1 >= 0 and z2 >= 0, (z1, z2)
+    # L55: widen its own full stop, share the freed time around it
+    sp55 = speech_spans(n55)
+    fs = next((sp55[i][1], sp55[i + 1][0]) for i in range(len(sp55) - 1) if sp55[i][1] > 4.0 and sp55[i + 1][0] - sp55[i][1] >= 0.3)
+    n55w = insert_silence(n55, quietest(n55, fs[0] + 0.02, fs[1] - 0.02), L55_ADD_FULLSTOP_S)
+    zd1 = int(round(L55_ADD_BEFORE_S * SR))
+    z3 = (c3 - B55) - zd1 - (len(n55w) - len(n55))
+    assert z3 >= 0, z3
+    tail_o = fade_edges(o[c2:A55], head=True, tail=True)
+    head_o = o[:A52].copy(); head_o = fade_edges(head_o, head=False, tail=True)
+    last_o = fade_edges(o[c3:], head=True, tail=False)
+    x = np.vstack([head_o, n52, Z(z1), d, Z(z2), tail_o, Z(zd1), n55w, Z(z3), last_o])
+    v41_len = len(o) - (B52 - A52) - (B55 - A55) + len(n52) + len(n55)
+    assert len(x) == v41_len, (len(x), v41_len)
+    g_after = z2 / SR + (len(d) / SR - sp_d[-1][1]) + (66.28 - c2 / SR)
+    log.append(f"  v4.2 {V42_STEM}: L53s1 take {len(d) / SR:.2f}s, gaps {L53S1_GAP_BEFORE_S:.2f} | ≈{g_after:.2f}; "
+               f"cuts before «لن» {c2 / SR:.3f}, before «والمفارقة» {c3 / SR:.3f}; L55 +{L55_ADD_BEFORE_S:.2f} before, "
+               f"+{L55_ADD_FULLSTOP_S:.2f} at «نصابها.» ({fs[0]:.2f}–{fs[1]:.2f}), {z3 / SR:.2f}s fill after; length unchanged")
+    return x
 
 
 def norm(s):
@@ -177,6 +291,7 @@ def main():
 
         # v3: splice re-recorded lines (align against the words the old take actually says)
         reps = [l for l in sec["lines"] if l["n"] in REPLACE]
+        x_orig, v42_takes, v42_cuts = x.copy(), {}, {}
         if reps:
             open(txt, "w", encoding="utf-8").write("\n".join(ORIG_TEXT.get(l["n"], l["text"]) for l in sec["lines"]) + "\n")
             rows, _ = align(wav, txt, os.path.join(TMP, "cue_orig", stem))
@@ -189,6 +304,7 @@ def main():
                 else:
                     a_s, b_s = float(rows[j]["start"]), len(x) / SR
                 old = x[int(a_s * SR):int(b_s * SR)]
+                v42_cuts[l["n"]] = (a_s, b_s)
                 new = decode(REPLACE[l["n"]])
                 new = new[int(EDGE_S * SR * 0.5):len(new) - int(EDGE_S * SR * 0.5)]  # keep the old take's own air
                 rms = lambda y: float(np.sqrt(np.mean(y[np.abs(y).max(1) > 0.02] ** 2)) + 1e-9)
@@ -198,8 +314,13 @@ def main():
                 ramp = np.sin(np.linspace(0, np.pi / 2, fn))[:, None].astype(np.float32)
                 head[-fn:] *= ramp[::-1]; tail[:fn] *= ramp
                 new[:fn] *= ramp; new[-fn:] *= ramp[::-1]
+                v42_takes[l["n"]] = new
                 x = np.vstack([head, new, tail])
-                print(f"  spliced L{l['n']}: old {b_s - a_s:.2f}s → new {len(new) / SR:.2f}s")
+                print(f"  spliced L{l['n']}: old {b_s - a_s:.2f}s → new {len(new) / SR:.2f}s  (stem {stem} cut {a_s:.3f}–{b_s:.3f})")
+            if V42 and stem == V42_STEM:
+                v42_log = []
+                x = assemble_v42(x_orig, v42_takes, v42_cuts, v42_log)
+                print("\n".join(v42_log))
             open(txt, "w", encoding="utf-8").write("\n".join(l["text"] for l in sec["lines"]) + "\n")
             sf.write(wav, x, SR, subtype="PCM_24")
         rows, _ = align(wav, txt, os.path.join(TMP, "cue0", stem))

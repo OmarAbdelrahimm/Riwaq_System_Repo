@@ -4,7 +4,7 @@
  "mean_shot_s": 2.91,
  "max_shot_s": 4.892,
  "technique_share": {
-  "CUT": 0.239,
+  "CUT": 0.24,
   "FX": 0.2,
   "MG": 0.169,
   "KT": 0.139,
@@ -77,8 +77,8 @@
   "B10": 1
  },
  "asset_status_time_s": {
-  "READY": 507.2,
-  "BUILD": 319.5
+  "READY": 507.5,
+  "BUILD": 319.1
  },
  "rehook_max_gap": {
   "start_s": 35.1,

@@ -37,7 +37,7 @@ VO = os.path.join(ROOT, "public/projects/THE_OBEDIENCE_TAPES/vo/E3_VO_MASTER.mp3
 # v4.1: L52's calmer take moves E3-184 just past the ±30 s window, so the greedy pass would keep its tape-start (under
 # L52's words) and drop E3-194's room drop on «وحين صمت المتعلّم تمامًا». Keep the reviewed v4 SFX set instead.
 MUTE = {"E3-184": "v4.1: keep the v4 SFX set (E3-194 room drop on «صمت المتعلّم» outranks a tape-start under L52)"}
-OUT_DIR = "/tmp/e3/mix_v41"  # v4.1: never overwrite the v3/v4 stems (/tmp/e3/mix_v3, /tmp/e3/mix_v4)
+OUT_DIR = os.environ.get("E3_MIX_OUT", "/tmp/e3/mix_v42")  # v4.2; never overwrite older stems (mix_v3, mix_v4, mix_v41)
 SIL = json.load(open(os.path.join(EP, "phase1", "silence_plan.json"), encoding="utf-8"))
 VO_END = SIL["vo_end"]
 PICTURE_END = round(VO_END + 15, 3)

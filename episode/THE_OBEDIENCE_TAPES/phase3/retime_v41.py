@@ -14,7 +14,10 @@ import json, os, shutil
 import numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); EP = os.path.dirname(HERE)
 v3c = json.load(open(os.path.join(EP, "v3_snapshot", "cue_sheet.json"), encoding="utf-8"))
-v4c = json.load(open(os.path.join(EP, "phase1", "cue_sheet.json"), encoding="utf-8"))
+# v4.2 (2026-12-16): the music clock is frozen at v4.1. v4.2 only re-spaces VO INSIDE fixed endpoints (L53 s1 re-recorded,
+# L55's repeated tail removed), so the score must stay sample-identical; reading the live cue sheet would move the s14/s15
+# boundary onto the corrected L56 start and repeat a 2nd beat in s14 (Omar's approved music changed for no reason).
+v4c = json.load(open(os.path.join(EP, "v41_snapshot", "cue_sheet.json"), encoding="utf-8"))
 v3s = json.load(open(os.path.join(EP, "v3_snapshot", "score_plan_E3.json"), encoding="utf-8"))
 SRC, DST = "/tmp/e3/score_v3", "/tmp/e3/score_v41"
 def spans(cs):

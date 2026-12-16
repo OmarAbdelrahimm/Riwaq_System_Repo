@@ -150,3 +150,71 @@ Without pauses, L52 and L74 are still a little faster than their direct neighbou
 **Listening windows in v4.1 time** (the timeline moved, so these are not v4's times):
 L52 08:30–08:52 · L55 09:12–09:30 · L74 12:40–13:00 · the «لا» card 12:13–12:16.
 Not tested by ear. Takes were chosen by measurement only (pace + splice levels).
+
+---
+
+## v4.2: two splice joints (owner listening notes, 2026-12-16)
+
+**Owner:** 08:51–08:52 has an unclear word. At 09:28–09:30 a word or more seems repeated, and the joint after it needs review. Fix only the affected part. If the word is unclear in the original recording, re-record the whole sentence with the same voice instead of patching one word. Send both clips; no 1080p export.
+
+### What was wrong: one cause, two places
+
+The v3–v4.1 splice **end** points came from `cue_align` (a text-duration DP with no speech recognition). In stem `04_tapes` they fell one word short, so the old take's last sounds stayed after the new take. v4 had the L52 part of this too, because it used the same cut. I missed it in both reviews.
+
+| Spot | What was heard | Evidence |
+|---|---|---|
+| 08:50.05 | the last 40 ms of the old L52 take's «…يصرخ» (cut inside the word) right after the new «يحتجّ» | Whisper read «يحتجوق»; the speech map shows the cut inside the speech span 58.87–59.85 of the original stem |
+| 08:50.5–08:51.3 | «فكّر فيها», original v3 recording: fast (2 words in 0.8 s, in 3 pieces); «فكّر» is the lowest-confidence word in the passage | Whisper 0.60–0.81 |
+| 09:28.9–09:29.4 | the old L55 take's «أو أكثر», repeated after the new take's «أو أكثر» | Whisper: «يُسقطون خطوةً أو أكثر **أو أكثر** والمفارقة» |
+
+**Audit of all 8 splice edges.** Only the L52 end and the L55 end had real remnants. The L30 and L74 ends cut 5–8 ms inside speech, but that falls inside the 8 ms fade and no blip shows in the master. The start edges have no isolated transient. L30 and L74 stay untouched.
+
+**Tool.** Whisper-small (CTranslate2 int8, MIT; weights from the npm packages `@skillninja/shortmovie-telop-model-p0…p3`, sha256 verified) used through `faster-whisper`. It is used as a second "ear" for words and timestamps. It does not replace listening. On untouched narration it was accurate, proper names included.
+
+### Fix (`phase1/build_vo.py`, `assemble_v42`: explicit, measured cut points)
+
+- **L52 → L53.** The scrap is removed. L53's first sentence «فكِّرْ فيها: سؤالٌ عن الذاكرة، فوقَ صوتِ رجلٍ يطلبُ أن يخرج.» is re-recorded in full with voice-03, as the owner's rule asks. «فكِّرْ» is fully voweled so it can only be read as the imperative.
+  - Four takes were measured:
+
+    | Take | Result |
+    |---|---|
+    | A | 5.97 s, with a 0.35 s pause between «فوقَ» and «صوتِ» |
+    | B | Whisper «فكّر» 0.56, below the original's 0.69 |
+    | C | 7.8 c/s, faster than the original's 7.2 |
+    | **D** | 7.4 / 9.6 c/s against the original's 7.2 / 9.8; centroid 491 Hz against 490 |
+
+  - **D was chosen.** Its colon pause was widened by 0.30 s, from 0.20 to the original's ≈0.50 (inserted into silence; no word touched).
+  - Pauses are 0.57 | 0.55 | 0.56, against the original's 0.63 | 0.54 | 0.66.
+  - «لن يسمعه» onward is the original recording, at the same sample position.
+- **L55 → L56.** The old «أو أكثر» is removed. Removing it alone would leave a 1.64 s pause, the longest undesigned pause in the film (the other 58 have median 0.48 and max 1.02). So the freed time is shared out at L55's own boundaries:
+  - before L55: 0.92 → 1.15 s;
+  - its full stop «…نصابها.»: 0.41 → 0.70 s;
+  - after L55: 1.09 s.
+- **The stem keeps its exact length.**
+
+### Proof that the change is local
+
+| Layer | v4.2 against v4.1 (rebuilt as a reference; its ride log is byte-identical to the committed v4.1 log) |
+|---|---|
+| VO master | sample-identical except 530.06–536.47 and 554.47–569.69 |
+| Final mix master | sample-identical except 530.03–536.88 and 554.45–570.10 |
+| Music | the score plan is identical: the music clock is frozen at v4.1 (`v41_snapshot/cue_sheet.json`, read by `retime_v41.py`). The ridden music stem differs only where the ducking follows the voice: 554.46–554.83 and 568.78–569.86 |
+| Ambience and room tone | identical |
+| SFX | same 49 effects; E3-194's room drop moved +0.25 s with «وحين صمت المتعلّم» |
+| Picture | 16 of 284 shots between 524.3 and 577.5 s moved with their words; QC errors [] and warnings []; E3-196 ٪٦٠ still settles on «ستين» (still at 09:24.3) |
+| SRT | 6 cards re-timed, no text changed; «والمفارقة…» now starts on the word (v4.1 showed it 0.98 s early, on the repeat) |
+| Loudness and ride | −13.9 LUFS, −1.2 dBTP, LRA 3.3; 16 dips and 8 lifts; VO − music min 11.0 LU; 0 sentences under 10 LU |
+
+In the new pause before «والمفارقة» the music lifts once, from −41 to −30 LUFS momentary, and settles back to −34 at the word. VO − music at the onset is 16–18 LU.
+
+### Delivered: clips only (no full render, no 1080p)
+
+- `E3_v4.2_clip1_08m45-08m59.mp4`: 14 s, the fix with the re-recorded sentence.
+- `E3_v4.2_clip1_ALT_original_sentence.mp4`: same picture. The audio uses the original «فكّر فيها…» with only the scrap removed, for an A/B by ear.
+- `E3_v4.2_clip2_09m12-09m33.mp4`: 21 s.
+- All three are 960×540 at 30 fps with AAC 192k, rendered from the v4.2 bundle.
+- Each clip's audio matches the master with 0.00 ms lag.
+- Whisper on the clips reads «…لا يزال يحتجّ / فكّر فيها / سؤالٌ…» and «…خطوةً أو أكثر / والمفارقة…».
+- `E3_v4.2_PREMIUM_REVIEW_ar.srt` is the full delivery SRT.
+
+**Not tested by ear.** I cannot listen. Every check above is a measurement or a speech-recognition proxy. Whisper scores «فكّر» about the same in every version (0.56–0.74), so whether take D is clearer than the original is for the owner's ear to judge.
