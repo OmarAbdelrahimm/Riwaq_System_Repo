@@ -85,6 +85,11 @@ SPLICE_FADE_S = 0.008  # v4: equal-power micro-fades at every splice edge (no cl
 #  · the stem keeps its exact length, so «لن يسمعه», «والمفارقة» and everything after them stay sample-identical.
 V42 = True
 V42_STEM = "04_tapes"
+# Owner decision 2026-12-16 (after the A/B clips): keep the ORIGINAL L53 sentence, cleaned (only the old L52 scrap is
+# removed). "takeD" = the re-recorded sentence (clip 1), kept for the record and for an A/B swap.
+L53S1_MODE = "original_cleaned"   # or "takeD"
+# zeroed window relative to the L52 splice junction (samples; 8 ms fades outside it), = the approved ALT clip exactly
+L53S1_CLEAN_REL = (-1449, 6711)
 L53S1_TAKE = os.path.join(FIX, "E3_VO_L53s1_v42_takeD.mp3")
 L53S1_ORIG = (60.20, 65.70)     # original sentence span (rms reference)
 L53S1_COLON_ADD_S = 0.30        # widen «فكِّرْ فيها:» pause 0.20 → ~0.50 s (original: 0.54)
@@ -157,7 +162,37 @@ def assemble_v42(o, takes, cuts, log):
     n52, n55 = takes[52], takes[55]
     c2 = quietest(o, *CUT_BEFORE_LAN)
     c3 = quietest(o, *CUT_BEFORE_MUFARAQA)
-    # L53 sentence 1, re-recorded
+    if L53S1_MODE == "original_cleaned":
+        mid = o[B52:c2].copy()                      # exactly the v4.1 material between L52 and «لن يسمعه»
+        fn = int(SPLICE_FADE_S * SR)
+        ramp = np.sin(np.linspace(0, np.pi / 2, fn))[:, None].astype(np.float32)
+        head_o = fade_edges(o[:A52].copy(), head=False, tail=True)
+        n52c = n52.copy()
+        J = len(head_o) + len(n52c)                 # junction, in the joined head+n52+mid frame
+        s0, s1 = J + L53S1_CLEAN_REL[0], J + L53S1_CLEAN_REL[1]
+        hm = np.vstack([head_o, n52c, mid])
+        scrap = hm[J:s1]
+        assert 20 * np.log10(np.abs(scrap).max() + 1e-9) > -40, "the scrap must be inside the cleaned window"
+        hm[s0 - fn:s0] *= ramp[::-1]; hm[s0:s1] = 0; hm[s1:s1 + fn] *= ramp
+        after = speech_spans(hm[s1:s1 + int(0.6 * SR)])
+        assert after and after[0][0] > 0.15, "the cleaned window must end in silence before «فكّر»"
+        log.append(f"  v4.2 {V42_STEM}: L53 s1 = ORIGINAL, cleaned: old-take scrap zeroed {L53S1_CLEAN_REL[0] / SR:+.3f}…"
+                   f"{L53S1_CLEAN_REL[1] / SR:+.3f} s around the L52 junction")
+        sp55 = speech_spans(n55)
+        fs = next((sp55[i][1], sp55[i + 1][0]) for i in range(len(sp55) - 1) if sp55[i][1] > 4.0 and sp55[i + 1][0] - sp55[i][1] >= 0.3)
+        n55w = insert_silence(n55, quietest(n55, fs[0] + 0.02, fs[1] - 0.02), L55_ADD_FULLSTOP_S)
+        zd1 = int(round(L55_ADD_BEFORE_S * SR))
+        z3 = (c3 - B55) - zd1 - (len(n55w) - len(n55))
+        assert z3 >= 0, z3
+        rest = fade_edges(o[c2:A55], head=False, tail=True)   # the v4.1 fade into the L55 splice
+        last_o = fade_edges(o[c3:], head=True, tail=False)
+        x = np.vstack([hm, rest, Z(zd1), n55w, Z(z3), last_o])
+        v41_len = len(o) - (B52 - A52) - (B55 - A55) + len(n52) + len(n55)
+        assert len(x) == v41_len, (len(x), v41_len)
+        log.append(f"  v4.2 {V42_STEM}: L55 +{L55_ADD_BEFORE_S:.2f} before, +{L55_ADD_FULLSTOP_S:.2f} at «نصابها.», "
+                   f"{z3 / SR:.2f}s fill after (cut before «والمفارقة» {c3 / SR:.3f}); length unchanged")
+        return x
+    # L53 sentence 1, re-recorded (L53S1_MODE == "takeD")
     d = decode(L53S1_TAKE)
     d = d[int(EDGE_S * SR * 0.5):len(d) - int(EDGE_S * SR * 0.5)]
     rms = lambda y: float(np.sqrt(np.mean(y[np.abs(y).max(1) > 0.02] ** 2)) + 1e-9)

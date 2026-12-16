@@ -218,3 +218,32 @@ In the new pause before «والمفارقة» the music lifts once, from −41 
 - `E3_v4.2_PREMIUM_REVIEW_ar.srt` is the full delivery SRT.
 
 **Not tested by ear.** I cannot listen. Every check above is a measurement or a speech-recognition proxy. Whisper scores «فكّر» about the same in every version (0.56–0.74), so whether take D is clearer than the original is for the owner's ear to judge.
+
+## v4.2 full review version (owner decision after the A/B clips, 2026-12-16)
+
+**Owner decision:**
+- Spot 1 uses the **original recording** of «فكّر فيها: سؤالٌ عن الذاكرة…» (the ALT clip). Only the old take's «يصرخ» scrap is removed. Take D is not used; it stays in `vo/fix/`.
+- Spot 2 (the duplicate «أو أكثر» removed, L55 pauses re-spaced) stays as delivered in the clips.
+- Full v4.2 for review only. No 1080p export, no publishing.
+
+**Build.** `build_vo.py` now has `L53S1_MODE = "original_cleaned"`:
+- between L52 and «لن يسمعه» it keeps exactly the v4.1 material;
+- it zeroes the scrap (530.022–530.208 s) with 8 ms sine fades outside the window;
+- L55 is handled as in the clips.
+
+**Proof it is the approved ALT:**
+
+| Layer | Full v4.2 against the approved ALT clip build |
+|---|---|
+| VO master | same length; differs only inside 530.02–530.21 s, by at most −105.8 dBFS (rounding in the fade curve, below the 16-bit floor) |
+| Final mix master | differs only inside 530.01–530.22 s, by at most −95.7 dBFS |
+| Music, SFX, ambience | sample-identical |
+| Ride log | byte-identical (`ride_log_v42.json`: 16 dips, 8 lifts) |
+| Mix plan | identical apart from file paths |
+
+**Against v4.1:**
+- **VO** differs only at 530.02–530.21 (scrap removed) and 554.47–569.69 (spot 2).
+- **Cue sheet:** only cues 127–130 change (L55/L56), and «فكّر» (cue 120) keeps its v4.1 timing.
+- **Picture:** 10 of 284 shots changed (E3-190…E3-200, spot 2 only); scene-map QC shows errors [] and warnings [].
+- **SRT:** 217 cards, and only cards 147–151 are re-timed. No text changed.
+- **Loudness:** −13.9 LUFS, LRA 3.3, −1.2 dBTP (AAC); VO − music min 11.0 LU after the ride.
