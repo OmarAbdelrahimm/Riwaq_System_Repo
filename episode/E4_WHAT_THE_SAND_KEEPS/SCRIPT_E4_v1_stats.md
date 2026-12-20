@@ -1,4 +1,4 @@
-# Script stats — `episode/E4_WHAT_THE_SAND_KEEPS/SCRIPT_E4_v1.md`
+# Script stats — `episode/E4_WHAT_THE_SAND_KEEPS/SCRIPT_E4_v1.md` (SUPERSEDED — see `SCRIPT_E4_v2_stats.md`)
 
 Spoken words only (tags, ⏸, {ON-SCREEN}, on-screen Quranic text excluded). Pace assumption: 95 wpm natural / 100 wpm tempo-matched (Voice-03 calibration from E1/E3). Pauses 0.8 s each + 0.8 s between sections. Narration is never sped up (standing rule).
 
