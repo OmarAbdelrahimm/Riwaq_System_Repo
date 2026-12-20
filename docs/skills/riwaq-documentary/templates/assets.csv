@@ -1,0 +1,4 @@
+id,file,kind,title,source_url,author,license,license_url,onscreen_label,used_in,max_zoom,notes
+A01,pd01_bagdad1258_siege.jpg,archive,Siege of Baghdad 1258 (Jami al-tawarikh BnF Suppl. persan 1113),https://commons.wikimedia.org/wiki/File:Bagdad1258.jpg,Rashid al-Din workshop c.1430,PD-Art,https://commons.wikimedia.org/wiki/Commons:Reuse_of_PD-Art_photographs,BnF · مخطوطة جامع التواريخ,3-5,1.10,EXAMPLE ROW — replace
+A02,img10_river_night.jpg,ai,Tigris at night (illustrative),,AI (platform generator),AI-generated,,إعادة تصوّر,12,1.06,EXAMPLE ROW — baked letterbox → asset_qc flags it
+A03,img02_baghdad_dusk.jpg,ai,Baghdad skyline at dusk (illustrative),,AI (platform generator),AI-generated,,,7,1.06,EXAMPLE ROW — missing label → asset_qc flags it

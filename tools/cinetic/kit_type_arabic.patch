@@ -1,0 +1,25 @@
+--- a/skills/cinetic/kit/src/kit/type.tsx	2026-12-20 08:15:45.773639757 +0000
++++ b/skills/cinetic/kit/src/kit/type.tsx	2026-12-20 08:15:45.773639757 +0000
+@@ -106,6 +106,13 @@
+ 
+   const lines = text.split('\n');
+   let unitIndex = 0;
++  // Riwaq patch: Arabic letters join, so a word is the smallest unit that can move on its own (by 'char' would cut
++  // the joins), and its dots and marks reach far below the baseline (the dots of «ي» sit ~0.4em down), deeper than the
++  // 'rise' clip's 0.14em allows. Arabic text animates by word and gets a deeper clip.
++  const arabic = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(text);
++  if (arabic && by === 'char') by = 'word';
++  const clipPad = arabic ? '0.3em 0.04em 0.6em' : '0.08em 0.02em 0.14em';
++  const clipMargin = arabic ? '-0.3em -0.04em -0.6em' : '-0.08em -0.02em -0.14em';
+ 
+   const unit = (content: string, key: string, isAccent: boolean) => {
+     const i = unitIndex++;
+@@ -198,7 +205,7 @@
+       </span>
+     );
+     return clip ? (
+-      <span key={key} style={{ display: 'inline-block', overflow: 'hidden', verticalAlign: 'bottom', padding: '0.08em 0.02em 0.14em', margin: '-0.08em -0.02em -0.14em' }}>
++      <span key={key} style={{ display: 'inline-block', overflow: 'hidden', verticalAlign: 'bottom', padding: clipPad, margin: clipMargin }}>
+         {inner}
+       </span>
+     ) : (

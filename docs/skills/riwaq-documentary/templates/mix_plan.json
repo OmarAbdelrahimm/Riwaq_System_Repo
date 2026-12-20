@@ -1,0 +1,24 @@
+{
+  "vo": "episode/EPISODE_ID/audio/vo_final.wav",
+  "out_dir": "episode/EPISODE_ID/mix/",
+  "bed_lufs": -27,
+  "duck_db": 9,
+  "gap_min_s": 0.8,
+  "music": [
+    {"file": "music/sinister_cathedral.mp3", "start": 0.0, "end": 95.0, "src_offset": 0.0, "fade_in": 0.05, "fade_out": 2.5, "trim_db": 0, "label": "cold_open_theme"},
+    {"file": "music/a_hand_in_the_dark.mp3", "start": 93.0, "end": 260.0, "src_offset": 12.0, "fade_in": 2.0, "fade_out": 2.5, "trim_db": 0, "label": "ch1_investigation"},
+    {"file": "music/sinister_cathedral.mp3", "start": 600.0, "end": 660.0, "src_offset": 0.0, "fade_in": 2.0, "fade_out": 6.0, "trim_db": -4, "label": "outro_reprise_quieter"}
+  ],
+  "ambience": [
+    {"file": "sfx/daytime_forest_bonfire.mp3", "start": 30, "end": 60, "lufs": -40, "fade": 1.5}
+  ],
+  "sfx": [
+    {"file": "sfx/whoosh_soft.wav", "at": 4.20, "kind": "whoosh", "peak_db": -15, "lead_ms": 15},
+    {"file": "sfx/stamp_hit.wav", "at": 9.80, "kind": "impact", "peak_db": -10}
+  ],
+  "silences": [
+    {"at": 9.0, "dur": 0.8}
+  ],
+  "target_lufs": -14,
+  "true_peak": -1.5
+}
