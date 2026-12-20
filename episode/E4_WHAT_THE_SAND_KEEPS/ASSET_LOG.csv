@@ -1,0 +1,14 @@
+asset,path,source,licence,credit_on_screen,use_in_cut,status_note
+Fig. 2 (A–D) Jebel Arnaan,public/projects/E4_WHAT_THE_SAND_KEEPS/fig/S01_Fig2_PMC.jpg,"Guagnin et al. 2025, Nat Commun 16:8249, Fig. 2 (PMC12485027 thumbnail, 700 px)",CC BY 4.0,"Guagnin et al. 2025, Nature Communications — CC BY 4.0","L16, L24, L29, L34, L37",low-res thumbnail; replace with full-size figure before 1080p
+Fig. 2B ARN22A,…/fig/S01_Fig2B_copy.jpg,"same figure, panel B — copy found via image search (phys.org page); visually identical to the paper panel",CC BY 4.0 (figure licence),same,"L10, L11, L23, L34",source page is press; content = CC BY figure; replace with publisher file before 1080p
+Fig. 2C ARN3B,…/fig/S01_Fig2C_copy.jpg,"same figure, panel C — press copy, visually identical",CC BY 4.0 (figure licence),same,"L10, L13, L33",as above
+Fig. 3 (A–C) Jebel Misma,"…/fig/S01_Fig3_PMC.jpg, S01_Fig3_copy800.jpg","Guagnin et al. 2025, Fig. 3 (PMC thumbnail + 800 px copy)",CC BY 4.0,same,source of crops,—
+Fig. 3A crop (JMI18 + trenches),…/fig/S01_Fig3A_crop.jpg,"crop (30,28,392,306) of Fig. 3 copy800",CC BY 4.0,same,"L4, L8, L14, L30, L35, L54, last image",362 px wide — visibly soft at full frame; last image is a fallback (no licensed morning-light photo found)
+Fig. 3B crop (ledges),…/fig/S01_Fig3B_crop.jpg,"crop (432,28,800,306) of Fig. 3 copy800",CC BY 4.0,same,L5,soft (368 px)
+Fig. 3C panel (full),…/fig/S01_Fig3C_full_copy.jpg,"Fig. 3C — press copy (newatlas), visually identical to the paper panel (checked on contact sheet 2026-12-20)",CC BY 4.0 (figure licence),same,"L2, L6, L7, L15, L47, L55",replace with publisher file before 1080p
+Fig. 3C panel (right),…/fig/S01_Fig3C_right_copy.jpg,"Fig. 3C right part — press copy (popsci, 2000 px), visually identical",CC BY 4.0 (figure licence),same,"L1, L2, L3, L48, L55",as above
+Fig. 3C crop800,…/fig/S01_Fig3C_crop800.jpg,"crop (0,318,800,629) of Fig. 3 copy800",CC BY 4.0,same,not used,—
+Base map,episode/E4_WHAT_THE_SAND_KEEPS/edit/map_arabia_ne50m.json,Natural Earth 1:50m via world-atlas 2.0.2 (npm),public domain,خريطة: Natural Earth · المواقع تقريبية,all maps,site positions approximate (labelled)
+"Diagrams (varnish, cliff, trench, OSL, playa, timeline, finds icons, footprints)",src/compositions/e4/E4Kit.tsx,"own drawings from published descriptions (S01, S14)",own work,رسم توضيحي …,see scene_map_E4_v1.json,"finds = schematic icons, NOT photos of the finds"
+Narration,episode/E4_WHAT_THE_SAND_KEEPS/vo/E4_VO_FULL_v2.2_voice03.mp3,"voice-03, script v2.2 (approved)",own,—,whole cut,unchanged speed; +1.7 s title gap inserted at 80.5 s (inside the L10/L11 pause)
+Music,/tmp/e4s/score_v1 (score_plan_E4_v1.json),"scripts/score_forge.py — procedural, generated in-house",own,—,15 cues,no third-party music; NOT owner-approved yet
