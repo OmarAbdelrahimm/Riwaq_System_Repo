@@ -9,10 +9,14 @@
 #   2. ffmpeg via imageio-ffmpeg (/tmp/ffmpeg) and headless Chromium from npm @sparticuz/chromium (/tmp/chromium)
 #   3. a Chromium wrapper (/tmp/chrome-wrap: libs + --no-sandbox) and fontconfig with Arabic system fonts
 #      (Popost's own font library has Latin and Chinese only; Arabic text otherwise renders as boxes)
-#   4. `popost video doctor`
-# Limits of this sandbox: popost.ai is not reachable, so link parsing, login, cloud generation/TTS/transcription and
-# `popost link platforms` fail; local projects, rendering, measure/compare/look work. Social links cannot be downloaded
-# here either: give Popost a local video file.
+#   4. local transcription (Whisper-small, CTranslate2 int8, MIT) as POPOST_ASR_CMD: faster-whisper from PyPI, weights
+#      from npm @skillninja/shortmovie-telop-model-p0..p3 (sha256 checked) -> /tmp/whisper-small; adapter
+#      scripts/popost_asr_whisper.py. Needed because `popost video transcriber prepare` downloads from GitHub release
+#      assets (objects.githubusercontent.com), which this sandbox blocks.
+#   5. `popost video doctor`
+# Limits of this sandbox (network allowlist: github.com, npm, PyPI only): popost.ai is cut at the TLS handshake, so
+# link parsing, login, cloud generation/TTS/transcription and `popost link platforms` fail; local projects, rendering,
+# measure/compare/look and local transcription work. Social links cannot be downloaded here either: give a local file.
 set -euo pipefail
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 VER=4.6.31
@@ -42,6 +46,23 @@ fi
 mkdir -p /tmp/fonts/arabic
 cp "$REPO"/public/fonts/{Amiri-Regular,Amiri-Bold,IBMPlexSansArabic-Regular,IBMPlexSansArabic-Medium,IBMPlexSansArabic-Bold}.ttf /tmp/fonts/arabic/
 
+WHISPER_SHA=ca732cb1379efc49417d028465f543d83a39de2c61f3027678de103dc404ce73
+if [[ "$(sha256sum /tmp/whisper-small/model.bin 2>/dev/null | cut -d' ' -f1)" != "$WHISPER_SHA" ]]; then
+  rm -rf /tmp/wsm /tmp/whisper-small && mkdir -p /tmp/wsm /tmp/whisper-small
+  for i in 0 1 2 3; do
+    (cd /tmp/wsm && npm pack "@skillninja/shortmovie-telop-model-p$i@1.0.0" --silent >/dev/null \
+      && mkdir -p "p$i" && tar xzf "skillninja-shortmovie-telop-model-p$i-1.0.0.tgz" -C "p$i")
+  done
+  cp /tmp/wsm/p0/package/{config.json,preprocessor_config.json,tokenizer.json,vocabulary.json,LICENSE} /tmp/whisper-small/
+  cat /tmp/wsm/p0/package/model.bin.part0 /tmp/wsm/p1/package/model.bin.part1 \
+      /tmp/wsm/p2/package/model.bin.part2 /tmp/wsm/p3/package/model.bin.part3 > /tmp/whisper-small/model.bin
+  rm -rf /tmp/wsm
+  [[ "$(sha256sum /tmp/whisper-small/model.bin | cut -d' ' -f1)" == "$WHISPER_SHA" ]] || { echo "whisper sha256 mismatch" >&2; exit 1; }
+fi
+/tmp/venv/bin/python -c 'import faster_whisper' 2>/dev/null || /tmp/venv/bin/pip install -q faster-whisper
+printf '#!/bin/bash\nexec /tmp/venv/bin/python %s/scripts/popost_asr_whisper.py "$@"\n' "$REPO" > /tmp/popost-asr
+chmod +x /tmp/popost-asr
+
 cat > /tmp/chrome-wrap <<'EOF'
 #!/bin/bash
 export LD_LIBRARY_PATH=/tmp/al/lib:/tmp${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
@@ -53,6 +74,7 @@ cat > /tmp/popost-env.sh <<'EOF'
 export POPOST_NO_AUTO_UPDATE=1
 export POPOST_FFMPEG=/tmp/ffmpeg
 export POPOST_CHROME=/tmp/chrome-wrap
+export POPOST_ASR_CMD=/tmp/popost-asr
 export PATH=/tmp/fakebin:$PATH
 EOF
 . /tmp/popost-env.sh
