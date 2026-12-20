@@ -37,3 +37,6 @@ public/projects/*/vo/*_MASTER_v*.mp3
 
 # Third-party reference material (study only, never published or committed)
 episode/*/reference_private/
+
+# E4 full VO master (rebuildable from vo/stems via build_vo_E4.py; delivered via Drive)
+episode/E4_WHAT_THE_SAND_KEEPS/vo/E4_VO_FULL_*.mp3
