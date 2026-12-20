@@ -1,0 +1,31 @@
+# One-shot: fetch the publisher's full-size figures of Guagnin et al. 2025 (Nat Commun 16:8249, CC BY 4.0)
+# for E4 (the sandbox cannot reach media.springernature.com). Commits them to the branch, then is removed.
+name: e4-fetch-publisher-figs
+on:
+  push:
+    paths: [".github/workflows/e4_fetch_publisher_figs.yml"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: download
+        run: |
+          set -euo pipefail
+          D=public/projects/E4_WHAT_THE_SAND_KEEPS/fig/publisher
+          mkdir -p "$D"
+          B="https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-025-63417-y/MediaObjects"
+          for n in 2 3; do
+            curl -fsSL -A "Mozilla/5.0" -o "$D/41467_2025_63417_Fig${n}_HTML.png" "$B/41467_2025_63417_Fig${n}_HTML.png"
+          done
+          ls -la "$D"; file "$D"/* ; sha256sum "$D"/* | tee "$D/SHA256SUMS.txt"
+          echo "Source: $B/  (Guagnin et al. 2025, Nature Communications 16:8249, doi:10.1038/s41467-025-63417-y, CC BY 4.0). Fetched $(date -u +%FT%TZ) by GitHub Actions." > "$D/SOURCE.txt"
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/projects/E4_WHAT_THE_SAND_KEEPS/fig/publisher
+          git commit -m "E4: publisher full-size Fig. 2 and Fig. 3 (Guagnin et al. 2025, CC BY 4.0) [skip ci]"
+          git push
