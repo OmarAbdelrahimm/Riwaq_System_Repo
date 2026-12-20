@@ -78,7 +78,7 @@ v1 محفوظة كما هي (Drive + commit 85b3aeb)، وكل ملفات v2 من
 ## الريندر
 - 1080p محليًا: `BUNDLE=/tmp/e4s/bundle scripts/render_chunks.sh E4Review 20432 1800 /tmp/e4s/r1080 --crf=20`، ثم دمج ماستر الصوت v2.
 - جُرّب ريندر على GitHub Actions، لكن تنزيل الـartifact محجوب من هنا. ورفع الفيديو إلى المستودع العام يعني نشره عمليًا، فأُلغي الريندر على Actions.
-- لم أعمل نسخة 720p وسيطة، لأن عمر طلب 1080p بعد جولة التعديل.
+- نسخة 720p للمشاهدة المباشرة على Drive اتعملت **من ماستر الـ1080p نفسه** (H.264 بمعدل 840k على مرحلتين، والصوت منسوخ من غير تغيير). هي للفرجة السريعة بس، والمرجع هو الـ1080p.
 
 ## لم يُفحص
 - لا استماع بشري.
@@ -89,6 +89,7 @@ v1 محفوظة كما هي (Drive + commit 85b3aeb)، وكل ملفات v2 من
 
 | الملف | الحجم | md5 (مطابق على Drive) | الرابط |
 |---|---|---|---|
+| `E4_REVIEW_v2_720p_preview.mp4` (للمشاهدة المباشرة، فيها صوت) | 95.0 MB | `fe590236…` | https://drive.google.com/file/d/1-qbwS78CVShR0bsquz1EZVnG0rREiRrx/view |
 | `E4_REVIEW_v2_1080p_part00.mp4` | 80.9 MB | `1802e628…` | https://drive.google.com/file/d/1FIJ8dU3pzy7NUqlAN3NEXfPDmKcbiEcs/view |
 | `E4_REVIEW_v2_1080p_part01.mp4` | 82.0 MB | `63fcc2f8…` | https://drive.google.com/file/d/1Px3loF_g0Zcj1zH1frHlyDCynBHIUHtT/view |
 | `E4_REVIEW_v2_1080p_part02.mp4` | 80.5 MB | `e0e7b32c…` | https://drive.google.com/file/d/1r95kISpOy9n7puDgBhcdcVcsuJWSBCwK/view |
