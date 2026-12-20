@@ -1,6 +1,9 @@
 """E4 review SRT (Arabic, UTF-8, no BOM) from lines_edit_v1.json — script words with Whisper word-start times,
 already on the edit clock (+1.7 s title gap). Cues break at punctuation, ≤ 2 lines × ≤ 42 chars, min 1.0 s, gap 0.08 s.
-Usage: python make_srt_E4.py <out.srt>"""
+Usage: python make_srt_E4.py <out.srt> [VO_edit.wav]
+With VO_edit.wav (edit clock, e.g. /tmp/e4s/mix_v2/VO_edit_v1.wav; needs numpy + $FFMPEG): a cue whose start falls in silence
+(< −40 dB for ≥ 0.3 s — Whisper often puts a line's first word inside the preceding pause) is moved to speech onset − 0.1 s.
+v2 (2026-12-20): 13 such cues were 0.9–1.3 s early in REVIEW_CUT_v1."""
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(os.path.join(HERE, "lines_edit_v1.json"), encoding="utf-8"))
@@ -36,6 +39,22 @@ for l in D["lines"]:
         for piece in balanced(sg):
             cues.append([piece[0][1], None, " ".join(x for x, _ in piece), l["n"]])
     cues[-1][1] = l["e"]
+if len(sys.argv) > 2:
+    import subprocess
+    import numpy as np
+    x = np.frombuffer(subprocess.run([os.environ.get("FFMPEG", "/tmp/ffmpeg"), "-v", "error", "-i", sys.argv[2], "-ac", "1", "-ar", "16000",
+                                      "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
+    H = 320; env = 20 * np.log10(np.sqrt((x[: len(x) // H * H].reshape(-1, H) ** 2).mean(1)) + 1e-9)  # 20 ms frames
+    moved = 0
+    for i, c in enumerate(cues):
+        j = int(round(c[0] / 0.02))
+        if (env[j:j + 15] < -40).all():
+            k = j
+            while k < len(env) and k < j + 100 and env[k] < -40: k += 1
+            new = round(k * 0.02 - 0.1, 2)
+            lim = cues[i + 1][0] - MIN if i + 1 < len(cues) else new
+            if k < j + 100 and new > c[0] and new <= lim: c[0] = new; moved += 1
+    print("snapped", moved, "cue starts to speech onset")
 for i, c in enumerate(cues):
     nxt = cues[i + 1][0] if i + 1 < len(cues) else D["vo_end"] + 1.0
     if c[1] is None or c[1] > nxt - GAP: c[1] = nxt - GAP
