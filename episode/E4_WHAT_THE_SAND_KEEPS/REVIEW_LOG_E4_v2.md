@@ -83,3 +83,29 @@ v1 محفوظة كما هي (Drive + commit 85b3aeb)، وكل ملفات v2 من
 ## لم يُفحص
 - لا استماع بشري.
 - الحكم على وضوح 2:15 و10:43 و2:12 لعمر.
+
+## التسليم (Drive، خاص — المالك فقط)
+المجلد: https://drive.google.com/drive/folders/117SV7ZrF7oI7bX-MYm40r2taS73T08zR
+
+| الملف | الحجم | md5 (مطابق على Drive) | الرابط |
+|---|---|---|---|
+| `E4_REVIEW_v2_1080p_part00.mp4` | 80.9 MB | `1802e628…` | https://drive.google.com/file/d/1FIJ8dU3pzy7NUqlAN3NEXfPDmKcbiEcs/view |
+| `E4_REVIEW_v2_1080p_part01.mp4` | 82.0 MB | `63fcc2f8…` | https://drive.google.com/file/d/1Px3loF_g0Zcj1zH1frHlyDCynBHIUHtT/view |
+| `E4_REVIEW_v2_1080p_part02.mp4` | 80.5 MB | `e0e7b32c…` | https://drive.google.com/file/d/1r95kISpOy9n7puDgBhcdcVcsuJWSBCwK/view |
+| `E4_REVIEW_v2_1080p_part03.mp4` | 71.9 MB | `bf8a2d15…` | https://drive.google.com/file/d/1xWp56dyQ-HqfLAdK5tHpPoAraI0COQ-o/view |
+| `E4_REVIEW_v2_1080p_part04.mp4` | 45.1 MB | `ef398700…` | https://drive.google.com/file/d/1Hh12NNvOgl---VKpZBaidAFoPpKP27gK/view |
+| `E4_REVIEW_v2_MIX_master.m4a` | 22.8 MB | `23e3e351…` | https://drive.google.com/file/d/1o5twQytF58WyoRe8LPCjC0Pw3Np7KnYV/view |
+| `E4_REVIEW_v2_ar.srt` | 16.8 KB | `103be98d…` | https://drive.google.com/file/d/1XHjTIQ26r9XLzNv3ZSsZTqwFGGU_2xnX/view |
+| `README_MERGE_AR.txt` | 2.2 KB | `51b5a53f…` | https://drive.google.com/file/d/13LGj7PfgUjPqGZ9QHivyWCfHKK4A3oeb/view |
+| `merge_mac.command` | 1.4 KB | `6b481d48…` | https://drive.google.com/file/d/1Z_SSh_C0vgGPgIRsRezOKkLClhKxRhub/view |
+| `merge_windows.bat` | 1.5 KB | `976507c6…` | https://drive.google.com/file/d/1qhWxUBBlkRm6ddWJLOFqQIWKvyg20v9p/view |
+
+- **الماستر بعد الدمج:**
+  - الحجم 383,454,797 بايت، 1920×1080، 30fps، 20432 فريم (11:21.07)، H.264 CRF 20.
+  - الصوت AAC 256k: −14.1 LUFS، −1.7 dBTP.
+  - الصورة والصوت يبدآن عند 0.000.
+- **اختبار الدمج:**
+  - `merge_mac.command` اتشغّل على نفس الأجزاء، والناتج مطابق بايت ببايت (cmp).
+  - الصورة متطابقة packet بـpacket مع الريندر الكامل (framemd5).
+  - الصوت متطابق مع الـm4a.
+- الكود: commits d6228d3 و38126da وما بعدهما على الفرع `arena/ddd1621f-riwaq-system-repo`.
