@@ -24,6 +24,7 @@ Rules implemented (Riwaq documentary spec):
   * SFX "fade_in" (s) as well as "fade_out"; "duck_amb_db" on a hit ducks the ambience under it for 0.6 s.
   * "master": "limiter" → one gain stage + alimiter (−2 dBTP ceiling), no loudnorm/dynaudnorm on the bus.
   * Writes stems (vo/music/sfx/amb) for the editable project + mix_report.json.
+  * "music_zones" (E4 v2): [{"a", "b", "db", "fade"}] — the music held lower over a span (eased in/out).
 
 Plan schema (JSON):
 {
@@ -171,6 +172,10 @@ def main():
             ease_gap(hole, a, b, 0.0, exit_s=0.35, ret_s=r)
             ease_gap(hole_amb, a, b, 0.0, exit_s=0.35, ret_s=r)
             ease_gap(hole_sfx, a, b, 0.0, exit_s=0.05, ret_s=r)
+    # "music_zones" (opt-in, E4 v2): [{"a": s, "b": s, "db": -4, "fade": 1.5}] — hold the music bus `db` lower over
+    # [a, b] with raised-cosine ramps of `fade` s on both sides (e.g. under a source card or a careful caveat).
+    for z in plan.get("music_zones", []):
+        ease_gap(hole, z["a"], z["b"], db(z["db"]), exit_s=z.get("fade", 1.5), ret_s=z.get("fade", 1.5))
     for s in [s for s in plan.get("silences", []) if not s.get("kind")]:
         a, d = s["at"] - s.get("dur", 0.8), s.get("dur", 0.8)
         i0, i1 = int(a * SR), int(s["at"] * SR)

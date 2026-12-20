@@ -285,6 +285,16 @@ def render(seg):
     mood = seg["mood"]
     bus = Bus(dur)
     acc = [a - seg["start"] for a in seg.get("accents", []) if seg["start"] <= a < seg["end"]]
+    # optional "soft": {"from": abs_s, "to": abs_s, "pulse": 0.35, "ramp": 2.0} — scales the RHYTHMIC voices only
+    # (velocities; same notes, so the RNG stream and every later segment stay identical). Used by signal_pulse/suspense.
+    sw = seg.get("soft")
+
+    def soft(t):
+        if not sw:
+            return 1.0
+        T, r, k = seg["start"] + t, sw.get("ramp", 2.0), sw.get("pulse", 0.35)
+        w = min(1.0, max(0.0, (T - sw["from"] + r) / r)) * min(1.0, max(0.0, (sw["to"] + r - T) / r))
+        return 1.0 - (1.0 - k) * w
 
     if mood == "hook_mystery":
         bus.add(drone(38, dur, 0.16), 0)
@@ -351,9 +361,9 @@ def render(seg):
         t, k = 0.3, 0
         while t < dur - 1.5:
             if morse[k % 16]:
-                bus.add(stacc(74 if k % 5 else 81, 0.22, length=beat / 4 * 0.6, bright=1800), t, pan=0.4)
+                bus.add(stacc(74 if k % 5 else 81, 0.22 * soft(t), length=beat / 4 * 0.6, bright=1800), t, pan=0.4)
             if k % 4 == 0:
-                bus.add(stacc(50, 0.4, length=beat * 0.5, bright=700), t)
+                bus.add(stacc(50, 0.4 * soft(t) ** 0.5, length=beat * 0.5, bright=700), t)
             t += beat / 4
             k += 1
         for t in acc:
@@ -425,7 +435,7 @@ def render(seg):
         bus.add(pad([50, 57, 63, 68], dur, bright=1400, attack=2.5, gain=0.12), 0)  # D A Eb Ab: unresolved
         bus.add(shimmer(dur, (87, 92), 0.02), 0)
         for t in np.arange(2.0, dur - 3, bar):
-            bus.add(piano(62, 0.25, 4.0), t, pan=-0.2)
+            bus.add(piano(62, 0.25 * soft(t), 4.0), t, pan=-0.2)
     elif mood == "payoff":
         chords_over(bus, dur, PROG_WARM, bar * 2, 1900, 0.13, attack=1.2)
         ostinato(bus, 0.5, dur - 2, beat, [53, 60, 57, 60], vel=0.3, div=2, bright=1200)
@@ -445,9 +455,12 @@ def render(seg):
         bus.add(drone(38, dur, 0.14), 0)
         ticks(bus, 0, dur - 6, beat, 0.28)
         chords_over(bus, dur, PROG_MINOR, bar * 2, 1300, 0.12, attack=2.0)
-        motif_at(bus, 1.0, beat, vel=0.6)
-        motif_at(bus, 1.0 + bar * 2, beat, vel=0.5, octave=-12)
-        if dur > bar * 4 + 6:
+        mt = [m - seg["start"] for m in seg.get("motif_times", [])]  # optional absolute motif entries (E4 v2)
+        motif_at(bus, mt[0] if mt else 1.0, beat, vel=0.6)
+        motif_at(bus, mt[1] if mt else 1.0 + bar * 2, beat, vel=0.5, octave=-12)
+        if len(mt) > 2:
+            motif_at(bus, mt[2], beat, vel=0.5)
+        elif not mt and dur > bar * 4 + 6:
             motif_at(bus, 1.0 + bar * 4, beat * 1.3, vel=0.45)
     else:
         raise SystemExit(f"unknown mood {mood}")

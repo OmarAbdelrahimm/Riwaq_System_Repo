@@ -32,7 +32,8 @@ const fadeIn = (t: number, at: number, d = 0.45) => interpolate(t, [at, at + d],
 export const Credit: React.FC<{ text?: string; dark?: boolean }> = ({ text = "الصورة: Guagnin et al. 2025, Nature Communications — CC BY 4.0", dark = true }) => {
   const { bodyFont } = useTheme();
   return (
-    <div style={{ position: "absolute", left: 40, bottom: 26, fontFamily: bodyFont, fontSize: 21, color: dark ? "rgba(243,235,219,.78)" : "rgba(28,27,25,.65)", direction: "rtl", textShadow: dark ? "0 1px 3px rgba(0,0,0,.8)" : "none", letterSpacing: 0.2 }}>
+    // v2: legible credit (owner 2026-12-20) — larger, full-contrast text on a soft plate
+    <div style={{ position: "absolute", left: 36, bottom: 30, fontFamily: bodyFont, fontSize: 27, fontWeight: 500, color: dark ? "#F3EBDB" : "#1C1B19", background: dark ? "rgba(20,19,17,.66)" : "rgba(243,235,219,.82)", padding: "5px 14px", borderRadius: 4, direction: "rtl", letterSpacing: 0.2 }}>
       {text}
     </div>
   );
@@ -102,12 +103,13 @@ export type Cam = { x: number; y: number; z: number };
  * A licensed figure under a slow camera. `fit="contain"` puts low-res figures on a blurred bed of themselves
  * (never upscaled past ~1.6×); `fit="cover"` fills the frame (only for the ≥1500 px sources).
  */
-export const Fig: React.FC<{ img: string; dur: number; a?: Cam; b?: Cam; fit?: "cover" | "contain"; credit?: string | false; dim?: number; children?: React.ReactNode; maxW?: number }> = ({ img, dur, a = { x: 0.5, y: 0.5, z: 1 }, b, fit = "cover", credit, dim = 0, children, maxW = 1500 }) => {
+export const Fig: React.FC<{ img: string; dur: number; a?: Cam; b?: Cam; fit?: "cover" | "contain"; credit?: string | false; dim?: number; children?: React.ReactNode; maxW?: number; aspect?: number }> = ({ img, dur, a = { x: 0.5, y: 0.5, z: 1 }, b, fit = "cover", credit, dim = 0, children, maxW = 1500, aspect = 16 / 9 }) => {
   const { frame, fps } = useT();
   const p = prog(frame, fps, 0, dur, DOC_EASE);
   const B = b ?? { ...a, z: a.z * 1.06 };
   const z = a.z + (B.z - a.z) * p, fx = a.x + (B.x - a.x) * p, fy = a.y + (B.y - a.y) * p;
-  const boxW = fit === "cover" ? 1920 : maxW, boxH = fit === "cover" ? 1080 : (maxW * 9) / 16;
+  // v2: `aspect` = the contain box aspect (pass the image aspect to show the WHOLE figure panel, nothing cropped)
+  const boxW = fit === "cover" ? 1920 : maxW, boxH = fit === "cover" ? 1080 : Math.min(1000, maxW / aspect);
   const tx = (0.5 - fx) * boxW * (z - 1), ty = (0.5 - fy) * boxH * (z - 1);
   return (
     <AbsoluteFill style={{ overflow: "hidden", background: INK }}>
@@ -132,7 +134,7 @@ const [LON0, LON1, LAT0, LAT1] = MAP.bbox;
 export const mp = (lon: number, lat: number) => ({ x: ((lon - LON0) / (LON1 - LON0)) * MAP.w, y: ((LAT1 - lat) / (LAT1 - LAT0)) * MAP.h });
 export type LL = [number, number];
 export type Pin = { ll: LL; label: string; sub?: string; at: number; num?: string; side?: "l" | "r"; main?: boolean; dy?: number };
-export type Route = { from: LL; to: LL; at: number; label?: string; dashed?: boolean; arrow?: boolean; curve?: number };
+export type Route = { from: LL; to: LL; at: number; label?: string; dashed?: boolean; arrow?: boolean; curve?: number; ldx?: number; ldy?: number };
 export type MapCam = { lon: number; lat: number; z: number };
 
 /* approximate positions (schematic map; on screen: «المواقع تقريبية») */
@@ -212,7 +214,7 @@ export const MapView: React.FC<{
       </svg>
       {routes.filter((r) => r.label).map((r, i) => {
         const A = S(r.from), Bq = S(r.to), o = fadeIn(t, r.at + 1.0);
-        return <div key={i} style={{ position: "absolute", left: (A.x + Bq.x) / 2 - 220, top: (A.y + Bq.y) / 2 - 90 - 0.18 * Math.hypot(Bq.x - A.x, Bq.y - A.y) * 0.5, width: 440, textAlign: "center", opacity: o, fontFamily: bodyFont, fontWeight: 700, fontSize: 36, color: GOLD_L, textShadow: "0 2px 8px rgba(0,0,0,.9)", direction: "rtl" }}>{r.label}</div>;
+        return <div key={i} style={{ position: "absolute", left: (A.x + Bq.x) / 2 - 220 + (r.ldx ?? 0), top: (A.y + Bq.y) / 2 - 90 - 0.18 * Math.hypot(Bq.x - A.x, Bq.y - A.y) * 0.5 + (r.ldy ?? 0), width: 440, textAlign: "center", opacity: o, fontFamily: bodyFont, fontWeight: 700, fontSize: 36, color: GOLD_L, textShadow: "0 2px 8px rgba(0,0,0,.9)", direction: "rtl" }}>{r.label}</div>;
       })}
       {scale && (() => { const A = S(scale.from), Bq = S(scale.to); return <div style={{ position: "absolute", left: (A.x + Bq.x) / 2 - 200, top: Math.min(A.y, Bq.y) - 70, width: 400, textAlign: "center", opacity: fadeIn(t, scale.at + 0.3), fontFamily: bodyFont, fontWeight: 700, fontSize: 38, color: PARCH, textShadow: "0 2px 8px rgba(0,0,0,.9)", direction: "rtl" }}>{scale.label}</div>; })()}
       {transect?.label && <div style={{ position: "absolute", left: 0, right: 0, top: 120, textAlign: "center", opacity: fadeIn(t, transect.at + 1.4), fontFamily: bodyFont, fontSize: 34, color: PARCH, direction: "rtl", textShadow: "0 2px 8px rgba(0,0,0,.9)" }}>{transect.label}</div>}
@@ -714,16 +716,14 @@ export const TitleCard: React.FC<{ dur: number }> = ({ dur }) => {
 export const SourceCard: React.FC<{ dur: number }> = ({ dur }) => {
   const { t } = useT();
   const { headlineFont, bodyFont, monoFont } = useTheme();
+  // v2 (owner 2026-12-20): journal + date only, read quickly; the DOI goes into the video description.
   const rows = [
     { text: "Nature Communications · سبتمبر ٢٠٢٥", at: 0.5, mono: false },
-    { text: "Guagnin et al. 2025 · doi:10.1038/s41467-025-63417-y", at: 1.1, mono: true },
-    { text: "مشروع الجزيرة العربية الخضراء · بالتعاون مع هيئة التراث", at: 9.4, mono: false },
-    { text: "بقيادة باحثين من معهد ماكس بلانك", at: 13.4, mono: false },
   ];
   return (
     <AbsoluteFill>
       <LaidPaper seed="src" dur={dur} />
-      <div style={{ position: "absolute", left: 260, right: 260, top: 230, background: "linear-gradient(172deg,#f6eedc,#e6d6b4)", boxShadow: "0 30px 60px rgba(0,0,0,.35)", padding: "60px 70px", direction: "rtl", transform: `rotate(-0.8deg)` }}>
+      <div style={{ position: "absolute", left: 300, right: 300, top: 330, background: "linear-gradient(172deg,#f6eedc,#e6d6b4)", boxShadow: "0 30px 60px rgba(0,0,0,.35)", padding: "60px 70px", direction: "rtl", transform: `rotate(-0.8deg)` }}>
         <div style={{ fontFamily: headlineFont, fontWeight: 700, fontSize: 58, color: INK, opacity: fadeIn(t, 0.1) }}>نُشرت النتائج</div>
         {rows.map((r, i) => <div key={i} style={{ marginTop: 26, opacity: fadeIn(t, r.at), fontFamily: r.mono ? monoFont : bodyFont, fontSize: r.mono ? 32 : 42, color: r.mono ? STONE : INK, direction: r.mono ? "ltr" : "rtl", textAlign: "right" }}>{r.text}</div>)}
       </div>

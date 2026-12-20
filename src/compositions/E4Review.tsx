@@ -28,11 +28,15 @@ const LS = (n: number) => (n === 11 ? 82.62 : n === 1 ? 0 : LINES[n - 1].s);
 const T = (n: number, off = 0) => LS(n) + off;
 
 const F = "projects/E4_WHAT_THE_SAND_KEEPS/fig/";
+// v2 (owner notes 2026-12-20): every figure is now cut from the PUBLISHER's full-size files
+// (fig/publisher/41467_2025_63417_Fig{2,3}_HTML.png, 1750 px, fetched from media.springernature.com; sha256 in
+// fig/publisher/SHA256SUMS.txt). Same regions as the v1 copies (matched by template search), panel letters trimmed.
 const IMG = {
-  f2: F + "S01_Fig2_PMC.jpg", f2b: F + "S01_Fig2B_copy.jpg", f2c: F + "S01_Fig2C_copy.jpg",
-  f3: F + "S01_Fig3_PMC.jpg", f3a: F + "S01_Fig3A_crop.jpg", f3b: F + "S01_Fig3B_crop.jpg",
-  f3cFull: F + "S01_Fig3C_full_copy.jpg", f3cR: F + "S01_Fig3C_right_copy.jpg",
+  f2: F + "S01_Fig2_PUB.jpg", f2b: F + "S01_Fig2B_PUB.jpg", f2c: F + "S01_Fig2C_PUB.jpg", f2d: F + "S01_Fig2D_PUB.jpg",
+  f3: F + "S01_Fig3_PUB.jpg", f3a: F + "S01_Fig3A_PUB.jpg", f3b: F + "S01_Fig3B_PUB.jpg",
+  f3cFull: F + "S01_Fig3C_full_PUB.jpg", f3cR: F + "S01_Fig3C_right_PUB.jpg",
 };
+const A3 = 793 / 609; // Fig. 3A/3B publisher panels: show whole (v1's 16:9 box cut the trenches off the bottom)
 const NG = "المصدر: National Geographic (تصريحات خبراء من خارج الفريق)";
 
 type Shot = { t: number; el: (dur: number) => React.ReactNode; name: string };
@@ -42,7 +46,7 @@ const MISMA_PIN: Pin = { ll: SITES.misma, label: "جبال المِسْمى", su
 const ARABIA = { lon: 45, lat: 24, z: 0.95 };
 const NORTH = { lon: 40.6, lat: 27.9, z: 3.2 };
 const CONTEXT_PINS = (at: number[]): Pin[] => [
-  { ll: SITES.misma, label: "① المِسْمى وعرنان", sub: "≈ ١٢ ألف سنة · نقوش وأدوات ومواقد", at: at[0], main: true, side: "r", dy: 40 },
+  { ll: SITES.misma, label: "① المِسْمى وعرنان", sub: "آثار نشاط بشري تعود لنحو ١٢ ألف سنة", at: at[0], main: true, side: "r", dy: 40 }, // v2: activity date only — not the engravings
   { ll: SITES.alathar, label: "② الأثر · غرب النفود", sub: "≈ ١١٢–١٢١ ألف سنة · آثار أقدام", at: at[1], side: "l" },
   { ll: SITES.kam, label: "③ خل عميشان · النفود", sub: "≈ ٤٠٠ ألف سنة فما بعد · أدوات وعظام فرس نهر", at: at[2], side: "r", dy: -110 },
   { ll: SITES.rubLake, label: "④ الربع الخالي", sub: "≈ ٩ آلاف سنة · بحيرة (دون آثار بشرية في الدراسة)", at: at[3], side: "l" },
@@ -65,16 +69,16 @@ const SHOTS: Shot[] = [
     ]} />
   </Fig>),
   S(T(4), "L4 cliff heights", (d) => <Cliff dur={d} marksAt={0.6} lenAt={2.8} />),
-  S(T(4, 5.6), "L4 seen from ground", (d) => <Fig img={IMG.f3a} dur={d} fit="contain" maxW={1180} a={{ x: 0.5, y: 0.6, z: 1.0 }} b={{ x: 0.52, y: 0.4, z: 1.12 }}>
+  S(T(4, 5.6), "L4 seen from ground", (d) => <Fig img={IMG.f3a} dur={d} fit="contain" maxW={1180} aspect={A3} a={{ x: 0.5, y: 0.6, z: 1.0 }} b={{ x: 0.52, y: 0.4, z: 1.12 }}>
     <Slip y={880} w={900} lines={[{ text: `تُرى من الأرض نحو ساعة ونصف صباحًا`, at: 0.5 }]} />
   </Fig>),
-  S(T(5), "L5 ledge photo", (d) => <Fig img={IMG.f3b} dur={d} fit="contain" maxW={1180} a={{ x: 0.5, y: 0.5, z: 1.0 }} b={{ x: 0.4, y: 0.55, z: 1.15 }}>
+  S(T(5), "L5 ledge photo", (d) => <Fig img={IMG.f3b} dur={d} fit="contain" maxW={1180} aspect={A3} a={{ x: 0.5, y: 0.5, z: 1.0 }} b={{ x: 0.4, y: 0.55, z: 1.15 }}>
     <Slip y={880} w={760} lines={[{ text: `الحافة: ${ar("30")}–${ar("50")} سم`, at: 0.8 }]} />
   </Fig>),
   S(T(5, 6.0), "L5 ledge + drone", (d) => <Cliff dur={d} marksAt={0} lenAt={0} ledgeAt={0.2} droneAt={2.2} zoomLedge={0.1} />),
   S(T(6), "L6 panel dim", (d) => <Fig img={IMG.f3cFull} dur={d} a={{ x: 0.5, y: 0.5, z: 1.05 }} b={{ x: 0.55, y: 0.5, z: 1.14 }} dim={0.25} />),
   S(T(7), "L7 question", (d) => <Statement dur={d} img={IMG.f3cFull} text="كيف عرف الباحثون؟" second={{ text: "بشرٌ هنا قبل نحو ١٢ ألف سنة", at: 1.6 }} credit="الصورة: Guagnin et al. 2025, Nature Communications — CC BY 4.0" />),
-  S(T(8), "L8 foot of the cliff", (d) => <Fig img={IMG.f3a} dur={d} fit="contain" maxW={1180} a={{ x: 0.5, y: 0.5, z: 1.0 }} b={{ x: 0.66, y: 0.78, z: 1.5 }} />),
+  S(T(8), "L8 foot of the cliff", (d) => <Fig img={IMG.f3a} dur={d} fit="contain" maxW={1180} aspect={A3} a={{ x: 0.5, y: 0.5, z: 1.0 }} b={{ x: 0.66, y: 0.78, z: 1.5 }} />),
   S(T(9), "L9 three tags", (d) => <TextCard dur={d} title="سؤالنا اليوم" titleAt={0.9} lines={[
     { text: "ما الذي قِيس فعلًا", at: LINES[8].w[7][1] - LS(9), tag: "m" },
     { text: "ما الذي قدّره الباحثون", at: LINES[8].w[13][1] - LS(9), tag: "e" },
@@ -100,7 +104,7 @@ const SHOTS: Shot[] = [
     { text: "تقدير من دراسات سابقة على ورنيش الصخور", at: 1.6, tag: "e", size: 40 },
   ]} credit="Guagnin et al. 2025 (استنادًا إلى دراسات جُبّة والشويمس)" />),
   S(T(14), "L14 indicator not a date", (d) => <Statement dur={d} text="مؤشر على القِدَم" second={{ text: "لا تاريخ دقيق", at: 1.4 }} />),
-  S(T(14, 5.0), "L14 go dig", (d) => <Fig img={IMG.f3a} dur={d} fit="contain" maxW={1180} a={{ x: 0.6, y: 0.75, z: 1.3 }} b={{ x: 0.66, y: 0.82, z: 1.55 }} />),
+  S(T(14, 5.0), "L14 go dig", (d) => <Fig img={IMG.f3a} dur={d} fit="contain" maxW={1180} aspect={A3} a={{ x: 0.6, y: 0.75, z: 1.3 }} b={{ x: 0.66, y: 0.82, z: 1.55 }} />),
 
   /* ── الدليل الثاني ── */
   S(T(15), "L15 map Misma–Arnaan", (d) => <MapView dur={d} a={{ lon: 41.1, lat: 28.0, z: 7 }} b={{ lon: 41.1, lat: 28.0, z: 8 }} pins={[
@@ -151,7 +155,7 @@ const SHOTS: Shot[] = [
   ]} credit={NG} />),
 
   /* ── الدليل الثالث ── */
-  S(T(26), "L26 Levant arrow", (d) => <MapView dur={d} a={{ lon: 39.5, lat: 29.0, z: 2.0 }} b={{ lon: 39.0, lat: 29.6, z: 2.15 }} pins={[{ ...MISMA_PIN, label: "المِسْمى وعرنان", sub: undefined, at: 0.2 }]} routes={[{ from: SITES.misma, to: SITES.levant, at: 2.6, label: "«رؤوس الخيام» — معروفة في بلاد الشام", dashed: false, curve: 0.15 }]} />),
+  S(T(26), "L26 Levant arrow", (d) => <MapView dur={d} a={{ lon: 39.5, lat: 29.0, z: 2.0 }} b={{ lon: 39.0, lat: 29.6, z: 2.15 }} pins={[{ ...MISMA_PIN, label: "المِسْمى وعرنان", sub: undefined, at: 0.2 }]} routes={[{ from: SITES.misma, to: SITES.levant, at: 2.6, label: "تشابه في الأدوات يشير إلى اتصال محتمل", dashed: true, arrow: false, curve: 0.15, ldx: 250, ldy: 10 }]} />), // v2: possible contact, not a known route
   S(T(26, 0.01), "L26 kicker", (d) => <AbsoluteFill><Kicker text="الدليل الثالث: من كانوا؟" /></AbsoluteFill>),
   S(T(26, 6.4), "L26 point icon", (d) => <Finds dur={d} items={[{ kind: "point", label: "رأس مقذوف من نوع «الخيام»", at: 0.3 }]} />),
   S(T(27), "L27 beads pigment grinding", (d) => <Finds dur={d} items={[
@@ -160,14 +164,14 @@ const SHOTS: Shot[] = [
     { kind: "grind", label: "حجارة طحن", at: LINES[26].w[12][1] - LS(27) },
   ]} />),
   S(T(28), "L28 shell bead", (d) => <Finds dur={d} items={[{ kind: "shell", label: "خرز من صدف بحري", at: 0.2 }]} />),
-  S(T(28, 3.6), "L28 Red Sea arrow", (d) => <MapView dur={d} a={{ lon: 39.2, lat: 27.2, z: 2.6 }} b={{ lon: 39.0, lat: 27.0, z: 2.75 }} pins={[{ ll: SITES.misma, label: "المِسْمى وعرنان", at: 0.1, main: true, side: "r" }]} routes={[{ from: SITES.redSea, to: SITES.misma, at: 0.8, label: "البحر الأحمر: أكثر من ٣٢٠ كم", curve: 0.12 }]} />),
+  S(T(28, 3.6), "L28 Red Sea arrow", (d) => <MapView dur={d} a={{ lon: 39.2, lat: 27.2, z: 2.6 }} b={{ lon: 39.0, lat: 27.0, z: 2.75 }} pins={[{ ll: SITES.misma, label: "المِسْمى وعرنان", at: 0.1, main: true, side: "r" }]} routes={[{ from: SITES.redSea, to: SITES.misma, at: 0.8, label: "البحر الأحمر: أكثر من ٣٢٠ كم", dashed: true, arrow: false, curve: 0.12, ldx: 60, ldy: 120 }]} />), // v2: a distance, not a route
   S(T(29), "L29 mobile groups", (d) => <MapView dur={d} a={{ lon: 39.2, lat: 28.6, z: 2.0 }} b={{ lon: 39.2, lat: 28.6, z: 1.9 }} pins={[{ ll: SITES.misma, label: "جماعات تتنقّل", at: 0.1, main: true, side: "r" }]} routes={[
-    { from: SITES.redSea, to: SITES.misma, at: -2, curve: 0.12 }, { from: SITES.misma, to: SITES.levant, at: 1.5, curve: 0.15 },
+    { from: SITES.redSea, to: SITES.misma, at: -2, dashed: true, arrow: false, curve: 0.12 }, { from: SITES.misma, to: SITES.levant, at: 1.5, dashed: true, arrow: false, curve: 0.15 },
   ]} />),
   S(T(29, 5.8), "L29 neighbours", (d) => <Fig img={IMG.f2} dur={d} fit="contain" maxW={1160} a={{ x: 0.5, y: 0.5, z: 1.05 }} b={{ x: 0.5, y: 0.5, z: 1.0 }} />),
 
   /* ── الدليل الرابع ── */
-  S(T(30), "L30 playa behind the spur", (d) => <Fig img={IMG.f3a} dur={d} fit="contain" maxW={1180} a={{ x: 0.5, y: 0.5, z: 1.0 }} b={{ x: 0.75, y: 0.55, z: 1.25 }}>
+  S(T(30), "L30 playa behind the spur", (d) => <Fig img={IMG.f3a} dur={d} fit="contain" maxW={1180} aspect={A3} a={{ x: 0.5, y: 0.5, z: 1.0 }} b={{ x: 0.75, y: 0.55, z: 1.25 }}>
     <Kicker text="الدليل الرابع: الماء" />
     <Slip y={880} w={980} lines={[{ text: "رواسب بحيرة موسمية حُفرت خلف هذا النتوء", at: 2.2 }]} />
   </Fig>),
@@ -188,7 +192,7 @@ const SHOTS: Shot[] = [
     { text: "ترجيح الباحثين", at: 3.0, tag: "e", size: 40 },
   ]} />),
   S(T(34, 13.2), "L34 kneeling camel", (d) => <Fig img={IMG.f2} dur={d} fit="contain" maxW={1160} a={{ x: 0.25, y: 0.25, z: 1.6 }} b={{ x: 0.25, y: 0.28, z: 1.75 }} />),
-  S(T(35), "L35 high cliff", (d) => <Fig img={IMG.f3a} dur={d} fit="contain" maxW={1180} a={{ x: 0.45, y: 0.3, z: 1.3 }} b={{ x: 0.5, y: 0.45, z: 1.0 }}>
+  S(T(35), "L35 high cliff", (d) => <Fig img={IMG.f3a} dur={d} fit="contain" maxW={1180} aspect={A3} a={{ x: 0.45, y: 0.3, z: 1.3 }} b={{ x: 0.5, y: 0.45, z: 1.0 }}>
     <Slip y={880} w={1000} lines={[{ text: "علامات على أماكن الماء وطرق الوصول إليها؟", at: 3.0, tag: "e" }]} />
   </Fig>),
   S(T(36), "L36 not a green paradise", (d) => <Statement dur={d} text="لم تكن جنةً خضراء" second={{ text: "أرض جافة… وماءٌ يأتي ويذهب", at: LINES[35].w[5][1] - LS(36) }} />),
@@ -198,7 +202,8 @@ const SHOTS: Shot[] = [
   S(T(37, 5.2), "L37 timeline gap", (d) => <Timeline dur={d} humidAt={99} gapAt={LINES[36].w[11][1] - LS(37) - 5.2} />),
   S(T(37, 0.01), "L37 kicker", (d) => <AbsoluteFill><Kicker text="ما الذي تغيّر في فهمنا" dark={false} /></AbsoluteFill>),
   S(T(38), "L38 abandonment?", (d) => <Timeline dur={d} gapAt={-5} qAt={0.6} humidAt={LINES[37].w[14][1] - LS(38)} />),
-  S(T(39), "L39 source", (d) => <SourceCard dur={d} />),
+  S(T(39), "L39 source", (d) => <SourceCard dur={d} />), // v2: journal + date only (DOI → video description), short
+  S(LINES[38].w[12][1], "L39 team (Fig. 2D)", (d) => <Fig img={IMG.f2d} dur={d} a={{ x: 0.5, y: 0.5, z: 1.0 }} b={{ x: 0.45, y: 0.5, z: 1.1 }} />),
   S(T(40), "L40 filled gap", (d) => <Timeline dur={d} gapAt={-5} humidAt={-5} dotAt={1.0} />),
 
   /* ── أقدم من ذلك ── */
@@ -258,9 +263,10 @@ const SHOTS: Shot[] = [
     { text: "لا يحسم أمر الربع الخالي كله", at: LINES[52].w[11][1] - LS(53), tag: "o", size: 50 },
   ]} credit="Dellmour et al. 2026, Nature — CC BY 4.0" />),
   S(LINES[52].w[17][1], "L53 lake ≠ people", (d) => <Statement dur={d} text="بحيرة قديمة وحدها" second={{ text: "ليست دليلًا على بشر", at: 1.0 }} />),
-  S(T(54), "L54 back at Misma", (d) => <Fig img={IMG.f3a} dur={d} fit="contain" maxW={1180} a={{ x: 0.5, y: 0.5, z: 1.0 }} b={{ x: 0.64, y: 0.72, z: 1.35 }} />),
-  S(T(54, 6.6), "L54 JMI8 card", (d) => <Fig img={IMG.f3a} dur={d} fit="contain" maxW={1180} a={{ x: 0.64, y: 0.72, z: 1.35 }} b={{ x: 0.64, y: 0.74, z: 1.45 }} dim={0.25}>
-    <Slip y={720} w={1100} align="center" lines={[
+  // v2: v1 framed the JMI18 panel boxes under a "trench JMI8" caption — now framed on the JMI7/JMI8 trench labels
+  S(T(54), "L54 back at Misma", (d) => <Fig img={IMG.f3a} dur={d} fit="contain" maxW={1180} aspect={A3} a={{ x: 0.5, y: 0.5, z: 1.0 }} b={{ x: 0.64, y: 0.86, z: 1.8 }} />),
+  S(T(54, 6.6), "L54 JMI8 card", (d) => <Fig img={IMG.f3a} dur={d} fit="contain" maxW={1100} aspect={A3} a={{ x: 0.64, y: 0.86, z: 1.8 }} b={{ x: 0.65, y: 0.86, z: 1.95 }} dim={0.25}>
+    <Slip y={380} w={1100} align="center" lines={[
       { text: `خندق JMI8 — تأريخ ضوئي: ${ar("12.0")} ± ${ar("1.8")} ألف سنة`, at: 0.3, tag: "m", size: 44 },
       { text: "نشاط بشري ≠ تاريخ النقش", at: 1.4, size: 44 },
     ]} />
@@ -272,7 +278,7 @@ const SHOTS: Shot[] = [
     <Slip y={850} w={900} align="center" lines={[{ text: "متى نُقش كل حيوان؟ سؤال مفتوح", at: 0.5, tag: "o", size: 40 }]} />
   </Fig>),
   S(LINES[54].w[25][1], "L55 last image (Fig. 3A — fallback for morning light)", (d) => <AbsoluteFill>
-    <Fig img={IMG.f3a} dur={d} fit="contain" maxW={1240} a={{ x: 0.5, y: 0.45, z: 1.0 }} b={{ x: 0.5, y: 0.42, z: 1.08 }} credit={false} />
+    <Fig img={IMG.f3a} dur={d} fit="contain" maxW={1180} aspect={A3} a={{ x: 0.5, y: 0.45, z: 1.0 }} b={{ x: 0.5, y: 0.42, z: 1.08 }} credit={false} />
     <Credit />
     <FadeOut dur={d} d={1.6} />
   </AbsoluteFill>),
