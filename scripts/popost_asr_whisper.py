@@ -6,7 +6,7 @@ It must write:  {"language": "ar", "words": [{"text", "start", "end", "confidenc
 
 Why this exists: popost.ai (hosted transcription) and the GitHub release assets that `popost video transcriber prepare`
 downloads are not reachable from this sandbox. The Whisper-small weights come from npm instead
-(@skillninja/shortmovie-telop-model-p0..p3, MIT, sha256 checked by scripts/setup_popost.sh) — the same model used
+(@skillninja/shortmovie-telop-model-p0..p3, MIT, sha256 checked by scripts/setup_media_tools.sh) — the same model used
 for the E3 v4.2 splice audit. It is a second "ear" for words and timestamps, not a substitute for listening.
 
 Env: POPOST_WHISPER_MODEL (default /tmp/whisper-small), POPOST_TOOL_THREADS (Popost sets it), POPOST_WHISPER_BEAM (5).
