@@ -31,12 +31,26 @@ echo "[2/5] transcript (local Whisper)"
 TARGS=(); [[ -n "$LANG_ARG" ]] && TARGS=(--language "$LANG_ARG")
 popost video transcript "$REF" --out "$OUT/transcript.json" "${TARGS[@]}" > "$OUT/transcript.log" 2>&1 || echo "  transcript failed (see transcript.log)"
 
+# Popost describe decodes every frame at 256x144 and refuses above ~600 MB (about 5,500 frames). A long reference is
+# measured on a lower-fps copy: fps = 5500 / duration, capped at 30, floor 2. Cuts and transitions stay visible; the
+# speech and pace use the original file. --no-speech/--no-sound-analysis keep describe local and free (no credits).
+VREF="$REF"
+DUR=$(/tmp/ffprobe -v error -show_entries format=duration -of csv=p=0 "$REF" | cut -d. -f1)
+FPS=$(( 5500 / (${DUR:-1} > 0 ? ${DUR:-1} : 1) ))
+(( FPS > 30 )) && FPS=30
+(( FPS < 2 )) && FPS=2
+if (( FPS < 30 )); then
+  VREF="$OUT/ref_${FPS}fps.mp4"
+  [[ -f "$VREF" ]] || /tmp/ffmpeg -v error -y -i "$REF" -map 0:v:0 -map 0:a:0? -vf fps=$FPS -c:v libx264 -preset veryfast -crf 23 -c:a copy "$VREF"
+  echo "  long reference (${DUR}s): shots measured on a ${FPS} fps copy"
+fi
+
 echo "[3/5] Popost describe (shots, motion, transitions, sound)"
-popost video describe "$REF" --out "$OUT/popost" > "$OUT/describe.log" 2>&1 || echo "  describe failed (see describe.log)"
+popost video describe "$VREF" --out "$OUT/popost" --no-speech --no-sound-analysis > "$OUT/describe.log" 2>&1 || echo "  describe failed (see describe.log)"
 
 echo "[4/5] Popost look (frames of every shot)"
-popost video look "$REF" --reference-dir "$OUT/popost" --out "$OUT/look" > "$OUT/look.log" 2>&1 \
-  || popost video look "$REF" --out "$OUT/look" > "$OUT/look.log" 2>&1 || echo "  look failed (see look.log)"
+popost video look "$VREF" --reference-dir "$OUT/popost" --out "$OUT/look" > "$OUT/look.log" 2>&1 \
+  || popost video look "$VREF" --out "$OUT/look" > "$OUT/look.log" 2>&1 || echo "  look failed (see look.log)"
 
 echo "[5/5] Cinetic pace"
 cinetic-py "$S/tempo.py" "$REF" --out "$OUT/pace.json" --tail 1 2>&1 | grep -vi fontconfig > "$OUT/pace.txt" || echo "  tempo failed"

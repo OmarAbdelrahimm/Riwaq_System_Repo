@@ -34,3 +34,6 @@ public/projects/*/vo/*_MASTER_v*.mp3
 
 # Popost / Cinetic local caches (scripts/setup_media_tools.sh)
 .popost/
+
+# Third-party reference material (study only, never published or committed)
+episode/*/reference_private/
