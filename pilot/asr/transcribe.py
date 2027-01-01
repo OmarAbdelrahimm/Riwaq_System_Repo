@@ -1,23 +1,23 @@
-"""Transcribe every audio file in pilot/asr/input with faster-whisper.
+"""Transcribe audio in pilot/asr/input with faster-whisper (language=ar, word timestamps).
 
-Outputs (pilot/asr/output/<name>.*):
-  <name>.words.json     word-level timestamps + probabilities
-  <name>.words.srt      one SRT cue per word (timing from the audio)
-  <name>.segments.srt   one SRT cue per segment
-  <name>.txt            plain transcript (reference only; the script is the authority)
+Runs every model in ASR_MODELS (default: large-v3,medium) so the two can be cross-checked.
+
+Outputs per model: pilot/asr/output/<model>/<name>.{words.json,words.srt,segments.srt,txt}
 
 Usage: python pilot/asr/transcribe.py [file ...]
 """
+import gc
 import glob
 import json
 import os
 import sys
+import time
 
 from faster_whisper import WhisperModel
 
-MODEL_NAME = os.environ.get("ASR_MODEL", "medium")
+MODELS = [m.strip() for m in os.environ.get("ASR_MODELS", "large-v3,medium").split(",") if m.strip()]
 IN_DIR = "pilot/asr/input"
-OUT_DIR = "pilot/asr/output"
+OUT_ROOT = "pilot/asr/output"
 AUDIO_EXT = (".mp3", ".wav", ".m4a", ".flac", ".ogg")
 
 
@@ -35,11 +35,15 @@ def write_srt(path, cues):
             f.write(f"{i}\n{srt_time(start)} --> {srt_time(end)}\n{text}\n\n")
 
 
-def main(files):
-    os.makedirs(OUT_DIR, exist_ok=True)
-    model = WhisperModel(MODEL_NAME, device="cpu", compute_type="int8")
+def run_model(model_name, files):
+    out_dir = os.path.join(OUT_ROOT, model_name)
+    os.makedirs(out_dir, exist_ok=True)
+    t0 = time.time()
+    model = WhisperModel(model_name, device="cpu", compute_type="int8")
+    print(f"[{model_name}] loaded in {time.time() - t0:.0f}s", flush=True)
     for path in files:
         name = os.path.splitext(os.path.basename(path))[0]
+        t1 = time.time()
         segments_iter, info = model.transcribe(
             path,
             language="ar",
@@ -53,32 +57,33 @@ def main(files):
             segments.append({"start": round(seg.start, 3), "end": round(seg.end, 3), "text": seg.text.strip()})
             for w in seg.words or []:
                 token = w.word.strip()
-                if not token:
-                    continue
-                words.append({
-                    "word": token,
-                    "start": round(w.start, 3),
-                    "end": round(w.end, 3),
-                    "prob": round(w.probability, 3),
-                })
+                if token:
+                    words.append({"word": token, "start": round(w.start, 3),
+                                  "end": round(w.end, 3), "prob": round(w.probability, 3)})
         result = {
             "file": os.path.basename(path),
-            "model": MODEL_NAME,
+            "model": model_name,
             "language": info.language,
             "language_probability": round(info.language_probability, 3),
             "duration": round(info.duration, 3),
             "words": words,
             "segments": segments,
         }
-        with open(os.path.join(OUT_DIR, f"{name}.words.json"), "w", encoding="utf-8") as f:
+        with open(os.path.join(out_dir, f"{name}.words.json"), "w", encoding="utf-8") as f:
             json.dump(result, f, ensure_ascii=False, indent=2)
-        write_srt(os.path.join(OUT_DIR, f"{name}.words.srt"),
-                  [(w["start"], w["end"], w["word"]) for w in words])
-        write_srt(os.path.join(OUT_DIR, f"{name}.segments.srt"),
-                  [(s["start"], s["end"], s["text"]) for s in segments])
-        with open(os.path.join(OUT_DIR, f"{name}.txt"), "w", encoding="utf-8") as f:
+        write_srt(os.path.join(out_dir, f"{name}.words.srt"), [(w["start"], w["end"], w["word"]) for w in words])
+        write_srt(os.path.join(out_dir, f"{name}.segments.srt"), [(s["start"], s["end"], s["text"]) for s in segments])
+        with open(os.path.join(out_dir, f"{name}.txt"), "w", encoding="utf-8") as f:
             f.write(" ".join(w["word"] for w in words) + "\n")
-        print(f"{name}: {len(words)} words, {info.duration:.2f}s, lang={info.language}")
+        print(f"[{model_name}] {name}: {len(words)} words, {info.duration:.2f}s audio, "
+              f"took {time.time() - t1:.0f}s", flush=True)
+    del model
+    gc.collect()
+
+
+def main(files):
+    for m in MODELS:
+        run_model(m, files)
 
 
 if __name__ == "__main__":

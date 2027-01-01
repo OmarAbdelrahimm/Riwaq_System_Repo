@@ -42,27 +42,32 @@ jobs:
       - name: Install dependencies
         run: pip install -r pilot/asr/requirements.txt
 
-      - name: Cache Whisper model
+      - name: Cache Whisper models
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: whisper-medium-int8-ct2
+          key: whisper-large-v3-medium-int8-ct2-v1
 
-      - name: Versions
+      - name: Transcribe (word timestamps, language=ar; large-v3 + medium)
+        env:
+          ASR_MODELS: large-v3,medium
         run: |
           mkdir -p pilot/asr/output
-          python -c "import faster_whisper, ctranslate2, av; print('faster_whisper', faster_whisper.__version__, 'ctranslate2', ctranslate2.__version__, 'av', av.__version__)" 2>&1 | tee pilot/asr/output/transcribe.log
+          python -u -c "import faster_whisper, ctranslate2, av; print('versions', faster_whisper.__version__, ctranslate2.__version__, av.__version__)" 2>&1 | tee pilot/asr/output/transcribe.log
+          python -u pilot/asr/transcribe.py 2>&1 | tee -a pilot/asr/output/transcribe.log
 
-      - name: Transcribe (word timestamps, language=ar)
-        env:
-          ASR_MODEL: medium
-        run: python -u pilot/asr/transcribe.py 2>&1 | tee -a pilot/asr/output/transcribe.log
-
-      - name: Compare with approved script
+      - name: Compare merged narration with approved script
         run: |
           shopt -s nullglob
-          for f in pilot/asr/output/*.words.json; do
-            python pilot/asr/compare.py "$f"
+          mkdir -p pilot/asr/output/review
+          for f in pilot/asr/output/large-v3/ruwaq-hejaz-full*.words.json; do
+            name=$(basename "$f" .words.json)
+            python pilot/asr/compare.py \
+              --main "$f" \
+              --alt "pilot/asr/output/medium/$name.words.json" \
+              --ref pilot/asr/reference/script_section3.txt \
+              --out pilot/asr/output/review \
+              --name "$name" 2>&1 | tee -a pilot/asr/output/transcribe.log
           done
 
       - name: Commit outputs (also on failure, so the log is kept)
