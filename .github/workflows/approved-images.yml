@@ -6,6 +6,13 @@ name: Approved Riwaq EP1 photos (downsized, committed)
 # No audio or video is committed or uploaded here.
 
 on:
+  push:
+    branches:
+      - arena/ddd1621f-riwaq-system-repo
+    paths:
+      - ".github/workflows/approved-images.yml"
+      - "pilot/images/approve_images.py"
+      - "pilot/images/picks.json"
   workflow_dispatch:
 
 permissions:
