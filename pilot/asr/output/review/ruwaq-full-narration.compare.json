@@ -1,0 +1,3157 @@
+{
+  "counts": {
+    "script_units_compared": 681,
+    "script_units_total": 681,
+    "audio_units": 675,
+    "script_words_total": 651,
+    "ok": 584,
+    "low_prob": 1,
+    "mismatch_words": 60,
+    "missing_words": 6,
+    "after_audio_words": 0,
+    "extra_in_audio": 0,
+    "audio_duration_s": 328.19,
+    "listen_items": 246,
+    "close_variants_not_listed": 49
+  },
+  "flags": [
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 5,
+      "script": "متجمعه",
+      "asr": "متجمع",
+      "ratio": 0.91,
+      "time": [
+        4.04,
+        4.46
+      ],
+      "context": "المدينة المنورة. الناس متجمعة عند باب العنبرية،"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 8,
+      "script": "العنبريه",
+      "asr": "العنبارية",
+      "ratio": 0.94,
+      "time": [
+        4.98,
+        5.52
+      ],
+      "context": "متجمعة عند باب العنبرية، ومستنية حاجة عمرها"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 9,
+      "script": "ومستنيه",
+      "asr": "ومستنيها",
+      "ratio": 0.93,
+      "time": [
+        5.52,
+        6.4
+      ],
+      "context": "عند باب العنبرية، ومستنية حاجة عمرها ما"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 22,
+      "script": "الحاج",
+      "asr": "الحج",
+      "ratio": 0.89,
+      "time": [
+        11.88,
+        12.24
+      ],
+      "context": "الطريق اللي كان الحاج بيقطعه على الجمل"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 23,
+      "script": "بيقطعه",
+      "asr": "بيطعو",
+      "ratio": 0.73,
+      "time": [
+        12.24,
+        12.72
+      ],
+      "context": "اللي كان الحاج بيقطعه على الجمل في"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 33,
+      "script": "اربع",
+      "asr": "4",
+      "ratio": 0.89,
+      "time": [
+        15.52,
+        15.74
+      ],
+      "context": "بقى يتقطع في أربع أو خمس أيام."
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 35,
+      "script": "خمس",
+      "asr": "5",
+      "ratio": 0.86,
+      "time": [
+        16.04,
+        16.22
+      ],
+      "context": "في أربع أو خمس أيام. بس القطر"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 54,
+      "script": "كام",
+      "asr": "كم",
+      "ratio": 0.8,
+      "time": [
+        25.86,
+        26.04
+      ],
+      "context": "اللي حصل؟ نرجع كام سنة لورا. الفكرة"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 56,
+      "script": "لورا",
+      "asr": "الوراء",
+      "ratio": 0.8,
+      "time": [
+        26.26,
+        26.54
+      ],
+      "context": "نرجع كام سنة لورا. الفكرة ما كانتش"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 61,
+      "script": "اتطرحت",
+      "asr": "اطرحت",
+      "ratio": 0.91,
+      "time": [
+        28.44,
+        29.36
+      ],
+      "context": "ما كانتش جديدة، اتطرحت من سنة 1864."
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 67,
+      "script": "والصعوبات",
+      "asr": "والصعبات",
+      "ratio": 0.94,
+      "time": [
+        32.46,
+        32.96
+      ],
+      "context": "1864. لكن الفلوس والصعوبات الفنية كانت بتأجلها،"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 76,
+      "script": "التاني",
+      "asr": "الثاني",
+      "ratio": 0.83,
+      "time": [
+        36.18,
+        36.52
+      ],
+      "context": "السلطان عبد الحميد التاني قرر سنة 1900"
+    },
+    {
+      "kind": "mismatch",
+      "listen": true,
+      "d": 124,
+      "script": "طب",
+      "asr": "قبول",
+      "ratio": 0.33,
+      "time": [
+        55.64,
+        56.96
+      ],
+      "context": "مصر سنة 1882. طب والفلوس؟ هنا القرار"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 125,
+      "script": "والفلوس",
+      "asr": "فلوس",
+      "ratio": 0.73,
+      "time": [
+        56.96,
+        57.4
+      ],
+      "context": "سنة 1882. طب والفلوس؟ هنا القرار الأهم:"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 142,
+      "script": "اتبرع",
+      "asr": "تبرع",
+      "ratio": 0.89,
+      "time": [
+        65.92,
+        66.24
+      ],
+      "context": "وغيرهم، والسلطان نفسه اتبرع. ومعاها فلوس من"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 143,
+      "script": "ومعاها",
+      "asr": "ومعها",
+      "ratio": 0.91,
+      "time": [
+        66.24,
+        67.16
+      ],
+      "context": "والسلطان نفسه اتبرع. ومعاها فلوس من خزانة"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 160,
+      "script": "فاضل",
+      "asr": "فاض",
+      "ratio": 0.86,
+      "time": [
+        75.62,
+        75.92
+      ],
+      "context": "بدأت تتجمع. بس فاضل خصم أصعب بكتير.."
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 161,
+      "script": "خصم",
+      "asr": "الخصم",
+      "ratio": 0.75,
+      "time": [
+        75.92,
+        76.26
+      ],
+      "context": "تتجمع. بس فاضل خصم أصعب بكتير.. الصحرا."
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 164,
+      "script": "الصحرا",
+      "asr": "الصحرة",
+      "ratio": 0.83,
+      "time": [
+        77.06,
+        78.14
+      ],
+      "context": "خصم أصعب بكتير.. الصحرا. أول سبتمبر سنة"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 172,
+      "script": "المزيريب",
+      "asr": "المزريب",
+      "ratio": 0.93,
+      "time": [
+        83.0,
+        83.52
+      ],
+      "context": "الشغل بدأ من المزيريب في حوران، جنوب"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 180,
+      "script": "راجل",
+      "asr": "رجل",
+      "ratio": 0.86,
+      "time": [
+        87.06,
+        87.42
+      ],
+      "context": "وعلى رأس المهندسين راجل ألماني اسمه مايسنر،"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 184,
+      "script": "ومعاه",
+      "asr": "ومع",
+      "ratio": 0.75,
+      "time": [
+        88.86,
+        89.48
+      ],
+      "context": "ألماني اسمه مايسنر، ومعاه مهندسين عثمانيين وأجانب."
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 207,
+      "script": "الميه",
+      "asr": "المياه",
+      "ratio": 0.91,
+      "time": [
+        101.68,
+        102.78
+      ],
+      "context": "بيخلّصوا خدمتهم بدري. الميّه قليلة، فحفروا آبار"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 208,
+      "script": "قليله",
+      "asr": "وليلة",
+      "ratio": 0.8,
+      "time": [
+        102.78,
+        103.18
+      ],
+      "context": "خدمتهم بدري. الميّه قليلة، فحفروا آبار وركبوا"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 210,
+      "script": "ابار",
+      "asr": "قبار",
+      "ratio": 0.75,
+      "time": [
+        104.0,
+        104.46
+      ],
+      "context": "الميّه قليلة، فحفروا آبار وركبوا مضخات. السيول"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 221,
+      "script": "بيزحف",
+      "asr": "بيسحف",
+      "ratio": 0.8,
+      "time": [
+        110.34,
+        110.88
+      ],
+      "context": "مصارف. والرمل المتحرك بيزحف على القضبان، فغطوه"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 223,
+      "script": "القضبان",
+      "asr": "القطبان",
+      "ratio": 0.86,
+      "time": [
+        110.94,
+        111.32
+      ],
+      "context": "المتحرك بيزحف على القضبان، فغطوه بالطين وبنوا"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 224,
+      "script": "فغطوه",
+      "asr": "فغطوا",
+      "ratio": 0.8,
+      "time": [
+        111.32,
+        112.26
+      ],
+      "context": "بيزحف على القضبان، فغطوه بالطين وبنوا حواجز"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 233,
+      "script": "واسقربوط",
+      "asr": "واسقربوت",
+      "ratio": 0.88,
+      "time": [
+        117.58,
+        118.76
+      ],
+      "context": "ده كله: كوليرا، وإسقربوط من قلة الأكل"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 240,
+      "script": "قرب",
+      "asr": "أقرب",
+      "ratio": 0.86,
+      "time": [
+        121.36,
+        121.66
+      ],
+      "context": "الطازة. ولما الخط قرّب من المدينة، المهندسين"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 254,
+      "script": "مهندسين",
+      "asr": "لمهندسين",
+      "ratio": 0.93,
+      "time": [
+        127.98,
+        128.62
+      ],
+      "context": "يكمّلوا. فكمّل الشغل مهندسين وعمال مسلمين. وفي"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 262,
+      "script": "المدينه",
+      "asr": "للمدينة",
+      "ratio": 0.86,
+      "time": [
+        132.88,
+        133.4
+      ],
+      "context": "1908 الخط وصل المدينة. فاضل مكة. فليه"
+    },
+    {
+      "kind": "mismatch",
+      "listen": true,
+      "d": 269,
+      "script": "ما",
+      "asr": "مفيش",
+      "ratio": 0.33,
+      "time": [
+        137.68,
+        138.12
+      ],
+      "context": "الحديد وقف هنا؟ ما فيش سبب واحد."
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 276,
+      "script": "اتجمعت",
+      "asr": "جمعت",
+      "ratio": 0.8,
+      "time": [
+        140.0,
+        140.48
+      ],
+      "context": "فيه كذا حاجة اتجمعت على بعض. أولها"
+    },
+    {
+      "kind": "mismatch",
+      "listen": true,
+      "d": 282,
+      "script": "قبايل",
+      "asr": "أباي",
+      "ratio": 0.67,
+      "time": [
+        143.06,
+        143.9
+      ],
+      "context": "أولها لقمة العيش. قبائل كتير في الحجاز"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 283,
+      "script": "كتير",
+      "asr": "الكتير",
+      "ratio": 0.8,
+      "time": [
+        143.9,
+        144.34
+      ],
+      "context": "لقمة العيش. قبائل كتير في الحجاز كانت"
+    },
+    {
+      "kind": "mismatch",
+      "listen": true,
+      "d": 286,
+      "script": "كانت",
+      "asr": "كتعيش",
+      "ratio": 0.44,
+      "time": [
+        144.8,
+        145.16
+      ],
+      "context": "كتير في الحجاز كانت عايشة على الحج:"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 292,
+      "script": "وبتحرس",
+      "asr": "وبتحرص",
+      "ratio": 0.83,
+      "time": [
+        146.9,
+        147.52
+      ],
+      "context": "الحج: بتأجر الجمال، وبتحرس القوافل، وبتاخد رسوم"
+    },
+    {
+      "kind": "low_prob",
+      "listen": true,
+      "d": 300,
+      "script": "ان",
+      "asr": "أن",
+      "time": [
+        151.5,
+        151.6
+      ],
+      "context": "الحماية. والقطر معناه إن كل ده ممكن"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 306,
+      "script": "هجمات",
+      "asr": "هاجمات",
+      "ratio": 0.91,
+      "time": [
+        153.78,
+        154.12
+      ],
+      "context": "ممكن يروح. فحصلت هجمات على العمال وعلى"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 333,
+      "script": "هيقل",
+      "asr": "حيقل",
+      "ratio": 0.75,
+      "time": [
+        165.62,
+        166.0
+      ],
+      "context": "ونفوذهم هو اللي هيقل. وفي سنة 1908"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 351,
+      "script": "ثوره",
+      "asr": "صورة",
+      "ratio": 0.75,
+      "time": [
+        175.3,
+        175.64
+      ],
+      "context": "نفس السنة قامت ثورة تركيا الفتاة، وبعدها"
+    },
+    {
+      "kind": "mismatch",
+      "listen": true,
+      "d": 363,
+      "script": "ما",
+      "asr": "مبقاش",
+      "ratio": 0.57,
+      "time": [
+        180.28,
+        180.56
+      ],
+      "context": "صاحب المشروع نفسه ما بقاش موجود في"
+    },
+    {
+      "kind": "mismatch",
+      "listen": true,
+      "d": 387,
+      "script": "ما",
+      "asr": "مخلصتش",
+      "ratio": 0.25,
+      "time": [
+        192.18,
+        192.74
+      ],
+      "context": "حكاية القطر لسه ما خلصتش. بعد كام"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 434,
+      "script": "اقطعوا",
+      "asr": "اقطاعوا",
+      "ratio": 0.92,
+      "time": [
+        218.12,
+        219.24
+      ],
+      "context": "والهدف كان واضح: اقطعوا السكة. كباري بتتنسف،"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 438,
+      "script": "وقضبان",
+      "asr": "وقطبان",
+      "ratio": 0.83,
+      "time": [
+        221.78,
+        222.58
+      ],
+      "context": "السكة. كباري بتتنسف، وقضبان بتتشال، وقطورات عسكرية"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 440,
+      "script": "وقطورات",
+      "asr": "وقطرات",
+      "ratio": 0.92,
+      "time": [
+        223.08,
+        223.94
+      ],
+      "context": "بتتنسف، وقضبان بتتشال، وقطورات عسكرية بتتلغّم. وهنا"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 449,
+      "script": "ضابط",
+      "asr": "ظابط",
+      "ratio": 0.75,
+      "time": [
+        229.08,
+        229.84
+      ],
+      "context": "مشهور: لورنس العرب، ضابط المخابرات البريطاني. بس"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 456,
+      "script": "لوحده",
+      "asr": "الوحده",
+      "ratio": 0.91,
+      "time": [
+        232.56,
+        232.96
+      ],
+      "context": "لورنس ما كانش لوحده، ولا كان البطل"
+    },
+    {
+      "kind": "mismatch",
+      "listen": true,
+      "d": 467,
+      "script": "قادها",
+      "asr": "قضها",
+      "ratio": 0.67,
+      "time": [
+        237.18,
+        237.66
+      ],
+      "context": "من حملة كبيرة قادها الأمير فيصل والأمير"
+    },
+    {
+      "kind": "mismatch",
+      "listen": true,
+      "d": 471,
+      "script": "عبد",
+      "asr": "عبدالله",
+      "ratio": 0.6,
+      "time": [
+        238.92,
+        239.4
+      ],
+      "context": "الأمير فيصل والأمير عبد الله، واشترك فيها"
+    },
+    {
+      "kind": "mismatch",
+      "listen": true,
+      "d": 478,
+      "script": "كل",
+      "asr": "كلما",
+      "ratio": 0.67,
+      "time": [
+        243.54,
+        244.5
+      ],
+      "context": "رجال القبائل. والعثمانيين؟ كل ما حتة تتكسر،"
+    },
+    {
+      "kind": "mismatch",
+      "listen": true,
+      "d": 479,
+      "script": "ما",
+      "asr": "حتت",
+      "ratio": 0.0,
+      "time": [
+        244.5,
+        244.84
+      ],
+      "context": "القبائل. والعثمانيين؟ كل ما حتة تتكسر، يصلّحوها"
+    },
+    {
+      "kind": "mismatch",
+      "listen": true,
+      "d": 480,
+      "script": "حته",
+      "asr": "الكسر",
+      "ratio": 0.0,
+      "time": [
+        244.84,
+        245.3
+      ],
+      "context": "والعثمانيين؟ كل ما حتة تتكسر، يصلّحوها بسرعة."
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 496,
+      "script": "صامده",
+      "asr": "صمدة",
+      "ratio": 0.89,
+      "time": [
+        253.26,
+        253.62
+      ],
+      "context": "وسبع شهور والمدينة صامدة. ووسط الحرب اتقرر"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 505,
+      "script": "لاسطنبول",
+      "asr": "لاستنبول",
+      "ratio": 0.88,
+      "time": [
+        257.68,
+        258.28
+      ],
+      "context": "المقدسة من المدينة لإسطنبول. الحرب نفسها خلصت"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 535,
+      "script": "اتقسمت",
+      "asr": "تقسمت",
+      "ratio": 0.91,
+      "time": [
+        275.83,
+        276.43
+      ],
+      "context": "بعد الحرب المنطقة اتقسمت، والخط اتقسم معاها."
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 537,
+      "script": "اتقسم",
+      "asr": "تقسم",
+      "ratio": 0.89,
+      "time": [
+        277.03,
+        277.41
+      ],
+      "context": "المنطقة اتقسمت، والخط اتقسم معاها. حتة تحت"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 538,
+      "script": "معاها",
+      "asr": "معها",
+      "ratio": 0.89,
+      "time": [
+        277.41,
+        277.85
+      ],
+      "context": "اتقسمت، والخط اتقسم معاها. حتة تحت الفرنسيين"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 585,
+      "script": "للصحرا",
+      "asr": "للصحرة",
+      "ratio": 0.83,
+      "time": [
+        297.87,
+        298.37
+      ],
+      "context": "في السعودية فاتساب للصحرا. ومحطة المدينة بقت"
+    },
+    {
+      "kind": "mismatch",
+      "listen": false,
+      "d": 590,
+      "script": "ولحد",
+      "asr": "والحد",
+      "ratio": 0.89,
+      "time": [
+        300.55,
+        301.83
+      ],
+      "context": "المدينة بقت متحف. ولحد سنة 2026، الحلم"
+    },
+    {
+      "kind": "missing",
+      "listen": true,
+      "d": 270,
+      "script": "فيش",
+      "time": [
+        138.12,
+        138.12
+      ],
+      "context": "وقف هنا؟ ما فيش سبب واحد. فيه"
+    },
+    {
+      "kind": "missing",
+      "listen": true,
+      "d": 287,
+      "script": "عايشة",
+      "time": [
+        145.16,
+        145.16
+      ],
+      "context": "في الحجاز كانت عايشة على الحج: بتأجر"
+    },
+    {
+      "kind": "missing",
+      "listen": true,
+      "d": 364,
+      "script": "بقاش",
+      "time": [
+        180.56,
+        180.56
+      ],
+      "context": "المشروع نفسه ما بقاش موجود في الحكم."
+    },
+    {
+      "kind": "missing",
+      "listen": true,
+      "d": 388,
+      "script": "خلصتش.",
+      "time": [
+        192.74,
+        192.74
+      ],
+      "context": "القطر لسه ما خلصتش. بعد كام سنة،"
+    },
+    {
+      "kind": "missing",
+      "listen": true,
+      "d": 472,
+      "script": "الله،",
+      "time": [
+        239.4,
+        239.4
+      ],
+      "context": "فيصل والأمير عبد الله، واشترك فيها رجال"
+    },
+    {
+      "kind": "missing",
+      "listen": true,
+      "d": 481,
+      "script": "تتكسر،",
+      "time": [
+        245.3,
+        245.3
+      ],
+      "context": "كل ما حتة تتكسر، يصلّحوها بسرعة. وفي"
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "سنة",
+      "alt": "في",
+      "time": [
+        0.0,
+        0.24
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "1908",
+      "alt": "سنة",
+      "time": [
+        0.24,
+        1.0
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "المدينة",
+      "alt": "1908",
+      "time": [
+        1.0,
+        2.3
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "الناس",
+      "alt": "المنورة",
+      "time": [
+        2.82,
+        4.04
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "عند",
+      "alt": "متجمعة",
+      "time": [
+        4.46,
+        4.66
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "باب",
+      "alt": "عند",
+      "time": [
+        4.66,
+        4.98
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "شافتها",
+      "alt": "ما",
+      "time": [
+        7.28,
+        7.68
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "قطر",
+      "alt": "شفتها",
+      "time": [
+        7.68,
+        8.5
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "من",
+      "alt": "جاي",
+      "time": [
+        9.86,
+        10.0
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "دمشق",
+      "alt": "من",
+      "time": [
+        10.0,
+        10.38
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "كان",
+      "alt": "اللي",
+      "time": [
+        11.78,
+        11.88
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "الحج",
+      "alt": "كان",
+      "time": [
+        11.88,
+        12.24
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "على",
+      "alt": "بيطعو",
+      "time": [
+        12.72,
+        12.84
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "الجمل",
+      "alt": "على",
+      "time": [
+        12.84,
+        13.24
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "حوالي",
+      "alt": "في",
+      "time": [
+        13.34,
+        13.66
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "40",
+      "alt": "حوالي",
+      "time": [
+        13.66,
+        13.86
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "يوم",
+      "alt": "40",
+      "time": [
+        13.86,
+        14.3
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "بقى",
+      "alt": "يوم",
+      "time": [
+        14.3,
+        14.98
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "يتقطع",
+      "alt": "بيطع",
+      "time": [
+        14.98,
+        15.4
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "4",
+      "alt": "في",
+      "time": [
+        15.52,
+        15.74
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "أو",
+      "alt": "4",
+      "time": [
+        15.74,
+        16.04
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "5",
+      "alt": "أو",
+      "time": [
+        16.04,
+        16.22
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "أيام",
+      "alt": "5",
+      "time": [
+        16.22,
+        16.74
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "ما",
+      "alt": "ده",
+      "time": [
+        18.64,
+        18.72
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "كانش",
+      "alt": "ما",
+      "time": [
+        18.72,
+        19.0
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "هنا",
+      "alt": "يوقف",
+      "time": [
+        19.62,
+        19.82
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "كان",
+      "alt": "هنا",
+      "time": [
+        19.82,
+        20.6
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "حصل؟",
+      "alt": "اللي",
+      "time": [
+        24.12,
+        24.52
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "سنة",
+      "alt": "كم",
+      "time": [
+        26.04,
+        26.26
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "الوراء",
+      "alt": "سنة",
+      "time": [
+        26.26,
+        26.54
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "كانتش",
+      "alt": "ما",
+      "time": [
+        27.8,
+        28.1
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "جديدة",
+      "alt": "كانتش",
+      "time": [
+        28.1,
+        28.44
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "سنة",
+      "alt": "من",
+      "time": [
+        29.5,
+        29.76
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "1864",
+      "alt": "سنة",
+      "time": [
+        29.76,
+        30.54
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "لكن",
+      "alt": "1864",
+      "time": [
+        30.54,
+        31.86
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "بتأجلها",
+      "alt": "كانت",
+      "time": [
+        33.78,
+        34.32
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "لحد",
+      "alt": "بتأجلها",
+      "time": [
+        34.32,
+        35.08
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "ما",
+      "alt": "لحد",
+      "time": [
+        35.08,
+        35.22
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "عبد",
+      "alt": "السلطان",
+      "time": [
+        35.62,
+        35.8
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "سنة",
+      "alt": "قرر",
+      "time": [
+        36.86,
+        37.1
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "1900",
+      "alt": "سنة",
+      "time": [
+        37.1,
+        37.5
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "أنها",
+      "alt": "1900",
+      "time": [
+        37.5,
+        37.96
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "الحجاج",
+      "alt": "خدمة",
+      "time": [
+        40.72,
+        41.18
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "بس",
+      "alt": "الحجاج",
+      "time": [
+        41.18,
+        42.02
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "كانش",
+      "alt": "ما",
+      "time": [
+        42.14,
+        42.32
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "عايز",
+      "alt": "كان",
+      "time": [
+        44.26,
+        44.52
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "الخلافة",
+      "alt": "حوالين",
+      "time": [
+        46.64,
+        47.1
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "وكان",
+      "alt": "الخلافة",
+      "time": [
+        47.1,
+        47.9
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "بسرعة",
+      "alt": "واليمن",
+      "time": [
+        49.68,
+        50.1
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "من",
+      "alt": "بسرعة",
+      "time": [
+        50.1,
+        50.76
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "غير",
+      "alt": "من",
+      "time": [
+        50.76,
+        51.0
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "ما",
+      "alt": "غير",
+      "time": [
+        51.0,
+        51.06
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "على",
+      "alt": "تعتمد",
+      "time": [
+        51.38,
+        51.46
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "قناة",
+      "alt": "على",
+      "time": [
+        51.46,
+        51.76
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "السويس",
+      "alt": "قناة",
+      "time": [
+        51.76,
+        52.16
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "اللي",
+      "alt": "السويس",
+      "time": [
+        52.16,
+        52.64
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "بقت",
+      "alt": "اللي",
+      "time": [
+        52.64,
+        52.78
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "احتلال",
+      "alt": "بعد",
+      "time": [
+        53.98,
+        54.32
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "سنة",
+      "alt": "مصر",
+      "time": [
+        54.56,
+        54.82
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "1882",
+      "alt": "سنة",
+      "time": [
+        54.82,
+        55.64
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "قبول",
+      "alt": "1882",
+      "time": [
+        55.64,
+        56.96
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "الأهم",
+      "alt": "القرار",
+      "time": [
+        58.86,
+        59.16
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "من",
+      "alt": "الأهم",
+      "time": [
+        59.16,
+        59.98
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "غير",
+      "alt": "من",
+      "time": [
+        59.98,
+        60.26
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "أجنبية",
+      "alt": "قرود",
+      "time": [
+        60.52,
+        60.96
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "المسلمين",
+      "alt": "من",
+      "time": [
+        62.28,
+        62.84
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "من",
+      "alt": "المسلمين",
+      "time": [
+        62.84,
+        63.48
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "وغيرهم",
+      "alt": "ومصر",
+      "time": [
+        64.3,
+        64.68
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "تبرع",
+      "alt": "نفسه",
+      "time": [
+        65.92,
+        66.24
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "ومعها",
+      "alt": "تبرع",
+      "time": [
+        66.24,
+        67.16
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "من",
+      "alt": "فلوس",
+      "time": [
+        67.46,
+        67.6
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "خزانة",
+      "alt": "من",
+      "time": [
+        67.6,
+        67.9
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "الدولة",
+      "alt": "خزانة",
+      "time": [
+        67.9,
+        68.36
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "وخصم",
+      "alt": "الدولة",
+      "time": [
+        68.36,
+        69.2
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "من",
+      "alt": "وخصمه",
+      "time": [
+        69.2,
+        69.34
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "مرتبات",
+      "alt": "من",
+      "time": [
+        69.34,
+        69.78
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "الحجاز",
+      "alt": "طابع",
+      "time": [
+        72.16,
+        72.58
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "تتجمع",
+      "alt": "بدأت",
+      "time": [
+        74.18,
+        74.6
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "فاض",
+      "alt": "صفاد",
+      "time": [
+        75.62,
+        75.92
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "1900",
+      "alt": "سنة",
+      "time": [
+        80.68,
+        81.18
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "من",
+      "alt": "بدأ",
+      "time": [
+        82.86,
+        83.0
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "المزريب",
+      "alt": "من",
+      "time": [
+        83.0,
+        83.52
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "في",
+      "alt": "المزريب",
+      "time": [
+        83.52,
+        83.86
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "حوران",
+      "alt": "في",
+      "time": [
+        83.86,
+        84.34
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "دمشق",
+      "alt": "جنوب",
+      "time": [
+        85.02,
+        85.4
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "وعلى",
+      "alt": "دمشق",
+      "time": [
+        85.4,
+        86.26
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "مايسنر",
+      "alt": "اسمه",
+      "time": [
+        88.26,
+        88.86
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "شالوا",
+      "alt": "اللي",
+      "time": [
+        92.6,
+        92.84
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "على",
+      "alt": "الشغل",
+      "time": [
+        93.16,
+        93.26
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "كتافهم",
+      "alt": "على",
+      "time": [
+        93.26,
+        93.74
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "العثماني",
+      "alt": "الجيش",
+      "time": [
+        95.24,
+        95.78
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "آلاف",
+      "alt": "آه",
+      "time": [
+        96.36,
+        97.38
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "بدري",
+      "alt": "خدمتهم",
+      "time": [
+        101.34,
+        101.68
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "وليلة",
+      "alt": "أو",
+      "time": [
+        102.78,
+        103.18
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "فحفروا",
+      "alt": "الليلة",
+      "time": [
+        103.18,
+        104.0
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "مصارف",
+      "alt": "لها",
+      "time": [
+        108.28,
+        108.78
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "القطبان",
+      "alt": "على",
+      "time": [
+        110.94,
+        111.32
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "حجر",
+      "alt": "حواجز",
+      "time": [
+        113.8,
+        114.14
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "كله",
+      "alt": "ده",
+      "time": [
+        116.26,
+        116.6
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "كوليرا",
+      "alt": "كله",
+      "time": [
+        116.6,
+        117.58
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "قلة",
+      "alt": "من",
+      "time": [
+        119.06,
+        119.3
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "المدينة",
+      "alt": "من",
+      "time": [
+        121.76,
+        122.2
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "ما",
+      "alt": "المسلمين",
+      "time": [
+        124.68,
+        125.0
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "كانش",
+      "alt": "ما",
+      "time": [
+        125.0,
+        125.32
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "سنة",
+      "alt": "وفي",
+      "time": [
+        130.48,
+        130.7
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "1908",
+      "alt": "سنة",
+      "time": [
+        130.7,
+        131.4
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "للمدينة",
+      "alt": "وصل",
+      "time": [
+        132.88,
+        133.4
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "فاضل",
+      "alt": "المدينة",
+      "time": [
+        133.4,
+        134.64
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "هنا",
+      "alt": "وقف",
+      "time": [
+        137.5,
+        137.68
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "مفيش",
+      "alt": "هنا؟",
+      "time": [
+        137.68,
+        138.12
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "واحد",
+      "alt": "سبب",
+      "time": [
+        138.46,
+        138.82
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "فيه",
+      "alt": "واحد",
+      "time": [
+        138.82,
+        139.38
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "بعض",
+      "alt": "على",
+      "time": [
+        140.64,
+        141.02
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "أولها",
+      "alt": "بعض",
+      "time": [
+        141.02,
+        142.16
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "العيش",
+      "alt": "لقمة",
+      "time": [
+        142.7,
+        143.06
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "أباي",
+      "alt": "العيش",
+      "time": [
+        143.06,
+        143.9
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "على",
+      "alt": "كتعيشة",
+      "time": [
+        145.16,
+        145.28
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "الحج",
+      "alt": "على",
+      "time": [
+        145.28,
+        145.64
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "معناه",
+      "alt": "معنى",
+      "time": [
+        150.96,
+        151.5
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "كل",
+      "alt": "أن",
+      "time": [
+        151.6,
+        151.74
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "ده",
+      "alt": "كل",
+      "time": [
+        151.74,
+        152.1
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "ممكن",
+      "alt": "ده",
+      "time": [
+        152.1,
+        152.54
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "على",
+      "alt": "هاجمات",
+      "time": [
+        154.12,
+        154.2
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "الخط",
+      "alt": "وعلى",
+      "time": [
+        155.04,
+        155.48
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "أن",
+      "alt": "شايفين",
+      "time": [
+        160.44,
+        160.52
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "القطر",
+      "alt": "إن",
+      "time": [
+        160.52,
+        160.9
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "مش",
+      "alt": "الأطر",
+      "time": [
+        160.9,
+        161.06
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "جاي",
+      "alt": "مش",
+      "time": [
+        161.06,
+        161.38
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "ده",
+      "alt": "بس",
+      "time": [
+        162.1,
+        162.62
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "اللي",
+      "alt": "هو",
+      "time": [
+        165.42,
+        165.62
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "حيقل",
+      "alt": "اللي",
+      "time": [
+        165.62,
+        166.0
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "سنة",
+      "alt": "وفي",
+      "time": [
+        166.68,
+        166.88
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "1908",
+      "alt": "سنة",
+      "time": [
+        166.88,
+        167.76
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "بيحصل",
+      "alt": "كان",
+      "time": [
+        172.74,
+        173.1
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "السنة",
+      "alt": "نفس",
+      "time": [
+        174.44,
+        174.86
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "الفتاة",
+      "alt": "تركيا",
+      "time": [
+        175.96,
+        176.36
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "الحميد",
+      "alt": "عبد",
+      "time": [
+        178.14,
+        178.5
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "اتخلع",
+      "alt": "الحميدة",
+      "time": [
+        178.5,
+        178.86
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "صاحب",
+      "alt": "خلع",
+      "time": [
+        178.86,
+        179.6
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "في",
+      "alt": "موجود",
+      "time": [
+        180.82,
+        180.94
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "الحكم",
+      "alt": "في",
+      "time": [
+        180.94,
+        181.22
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "الأرض",
+      "alt": "على",
+      "time": [
+        183.7,
+        184.12
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "النفوذ",
+      "alt": "على",
+      "time": [
+        184.8,
+        185.24
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "جوة",
+      "alt": "من",
+      "time": [
+        186.5,
+        186.84
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "آخر",
+      "alt": "بقت",
+      "time": [
+        188.7,
+        189.0
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "سنة",
+      "alt": "كام",
+      "time": [
+        193.62,
+        193.88
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "الطريق",
+      "alt": "سنة",
+      "time": [
+        193.88,
+        194.48
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "1914",
+      "alt": "سنة",
+      "time": [
+        197.96,
+        198.78
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "الدولة",
+      "alt": "1914",
+      "time": [
+        198.78,
+        200.28
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "من",
+      "alt": "واكل",
+      "time": [
+        207.92,
+        208.44
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "الشام",
+      "alt": "من",
+      "time": [
+        208.44,
+        208.96
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "الجنوب",
+      "alt": "لحد",
+      "time": [
+        209.42,
+        210.02
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "وفي",
+      "alt": "الجنوب",
+      "time": [
+        210.02,
+        211.28
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "بدعم",
+      "alt": "العربية",
+      "time": [
+        215.18,
+        215.78
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "من",
+      "alt": "بدعمه",
+      "time": [
+        215.78,
+        215.94
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "الإنجليز",
+      "alt": "من",
+      "time": [
+        215.94,
+        216.4
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "واضح",
+      "alt": "كان",
+      "time": [
+        217.64,
+        218.12
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "وقطرات",
+      "alt": "وأطراط",
+      "time": [
+        223.08,
+        223.94
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "مشهور",
+      "alt": "اسمه",
+      "time": [
+        227.2,
+        227.72
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "بس",
+      "alt": "البريطاني",
+      "time": [
+        230.98,
+        231.84
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "ما",
+      "alt": "لورنس",
+      "time": [
+        232.26,
+        232.36
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "كانش",
+      "alt": "ما",
+      "time": [
+        232.36,
+        232.56
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "الوحده",
+      "alt": "كانش",
+      "time": [
+        232.56,
+        232.96
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "ولا",
+      "alt": "الوحده",
+      "time": [
+        232.96,
+        233.54
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "كان",
+      "alt": "ولا",
+      "time": [
+        233.54,
+        233.78
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "الوحيد",
+      "alt": "البطل",
+      "time": [
+        234.2,
+        234.7
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "من",
+      "alt": "جزء",
+      "time": [
+        236.36,
+        236.48
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "حملة",
+      "alt": "من",
+      "time": [
+        236.48,
+        236.78
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "فيصل",
+      "alt": "الأمير",
+      "time": [
+        237.96,
+        238.3
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "القبائل",
+      "alt": "رجال",
+      "time": [
+        240.76,
+        241.32
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "كلما",
+      "alt": "كل",
+      "time": [
+        243.54,
+        244.5
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "حتت",
+      "alt": "لما",
+      "time": [
+        244.5,
+        244.84
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "الكسر",
+      "alt": "حتة",
+      "time": [
+        244.84,
+        245.3
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "وفي",
+      "alt": "بسرعة",
+      "time": [
+        246.52,
+        247.44
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "باشا",
+      "alt": "فخري",
+      "time": [
+        249.2,
+        249.48
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "صمدة",
+      "alt": "والمدينة",
+      "time": [
+        253.26,
+        253.62
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "ووسط",
+      "alt": "صمدة",
+      "time": [
+        253.62,
+        254.78
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "لاستنبول",
+      "alt": "المدينة",
+      "time": [
+        257.68,
+        258.28
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "في",
+      "alt": "بهدنة",
+      "time": [
+        261.1,
+        261.22
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "آخر",
+      "alt": "في",
+      "time": [
+        261.22,
+        261.54
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "1918",
+      "alt": "آخر",
+      "time": [
+        261.54,
+        261.96
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "لسه",
+      "alt": "باشا",
+      "time": [
+        263.98,
+        264.54
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "ما",
+      "alt": "لسه",
+      "time": [
+        264.54,
+        264.66
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "التسليم",
+      "alt": "ماسلمش",
+      "time": [
+        265.08,
+        266.46
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "ما",
+      "alt": "التسليم",
+      "time": [
+        266.46,
+        266.56
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "في",
+      "alt": "غير",
+      "time": [
+        267.08,
+        267.16
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "يناير",
+      "alt": "في",
+      "time": [
+        267.16,
+        267.58
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "1919",
+      "alt": "يناير",
+      "time": [
+        267.58,
+        267.98
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "بتنهار",
+      "alt": "العثمانية",
+      "time": [
+        272.11,
+        272.57
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "طب",
+      "alt": "بتنهار",
+      "time": [
+        272.57,
+        273.79
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "بعد",
+      "alt": "والقطر؟",
+      "time": [
+        274.35,
+        274.79
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "معها",
+      "alt": "تقسم",
+      "time": [
+        277.41,
+        277.85
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "حتة",
+      "alt": "معها",
+      "time": [
+        277.85,
+        278.69
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "سوريا",
+      "alt": "في",
+      "time": [
+        279.61,
+        279.95
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "الأردن",
+      "alt": "في",
+      "time": [
+        281.37,
+        281.71
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "الحجاز",
+      "alt": "في",
+      "time": [
+        283.23,
+        283.69
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "كان",
+      "alt": "اللي",
+      "time": [
+        286.01,
+        286.13
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "دمشق",
+      "alt": "من",
+      "time": [
+        286.67,
+        286.99
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "للمدينة",
+      "alt": "دمشقر",
+      "time": [
+        286.99,
+        287.61
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "ما",
+      "alt": "المدينة",
+      "time": [
+        287.61,
+        288.01
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "يعدي",
+      "alt": "مبقاش",
+      "time": [
+        288.27,
+        288.69
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "في",
+      "alt": "يعدي",
+      "time": [
+        288.69,
+        289.61
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "اتربط",
+      "alt": "اطربت",
+      "time": [
+        293.29,
+        293.81
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "خط",
+      "alt": "بيها",
+      "time": [
+        293.99,
+        294.23
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "أما",
+      "alt": "للعقبة",
+      "time": [
+        295.45,
+        296.17
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "اللي",
+      "alt": "الجزء",
+      "time": [
+        296.47,
+        296.57
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "في",
+      "alt": "اللي",
+      "time": [
+        296.57,
+        296.65
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "السعودية",
+      "alt": "في",
+      "time": [
+        296.65,
+        297.13
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "بقت",
+      "alt": "باعت",
+      "time": [
+        299.71,
+        300.07
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "من",
+      "alt": "بيتفتح",
+      "time": [
+        305.17,
+        305.29
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "تاني",
+      "alt": "من",
+      "time": [
+        305.29,
+        305.59
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "تركيا",
+      "alt": "بين",
+      "time": [
+        312.05,
+        312.45
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "دلوقتي",
+      "alt": "الحد",
+      "time": [
+        314.99,
+        315.45
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "ده",
+      "alt": "دلوقتي",
+      "time": [
+        315.45,
+        315.99
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "ما",
+      "alt": "لسه",
+      "time": [
+        316.23,
+        316.35
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "بقاش",
+      "alt": "ما",
+      "time": [
+        316.35,
+        316.61
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "ماشي",
+      "alt": "قطر",
+      "time": [
+        316.87,
+        317.11
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "على",
+      "alt": "ماشي",
+      "time": [
+        317.11,
+        317.23
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "الأرض",
+      "alt": "على",
+      "time": [
+        317.23,
+        317.59
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "وخلي",
+      "alt": "الأرض",
+      "time": [
+        317.59,
+        318.53
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "من",
+      "alt": "بالمدينة",
+      "time": [
+        321.59,
+        321.65
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "سنة",
+      "alt": "من",
+      "time": [
+        321.65,
+        321.93
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "2018",
+      "alt": "سنة",
+      "time": [
+        321.93,
+        322.25
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "خالص",
+      "alt": "تاني",
+      "time": [
+        323.69,
+        324.07
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "في",
+      "alt": "مكة",
+      "time": [
+        326.25,
+        326.33
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "الآخر",
+      "alt": "في",
+      "time": [
+        326.33,
+        326.65
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "بس",
+      "alt": "الآخر",
+      "time": [
+        326.65,
+        327.47
+      ]
+    },
+    {
+      "kind": "model_disagree_matched",
+      "listen": true,
+      "main": "القطر",
+      "alt": "مش",
+      "time": [
+        327.57,
+        327.93
+      ]
+    }
+  ]
+}
