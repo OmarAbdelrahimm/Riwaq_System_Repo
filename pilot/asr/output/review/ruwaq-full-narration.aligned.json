@@ -43,22 +43,22 @@
     "i": 5,
     "word": "متجمعة",
     "start": 4.04,
-    "end": 4.48,
-    "state": "ok",
+    "end": 4.46,
+    "state": "mismatch",
     "source": "asr"
   },
   {
     "i": 6,
     "word": "عند",
-    "start": 4.48,
-    "end": 4.72,
+    "start": 4.46,
+    "end": 4.66,
     "state": "ok",
     "source": "asr"
   },
   {
     "i": 7,
     "word": "باب",
-    "start": 4.72,
+    "start": 4.66,
     "end": 4.98,
     "state": "ok",
     "source": "asr"
@@ -75,22 +75,22 @@
     "i": 9,
     "word": "ومستنية",
     "start": 5.52,
-    "end": 6.34,
-    "state": "ok",
+    "end": 6.4,
+    "state": "mismatch",
     "source": "asr"
   },
   {
     "i": 10,
     "word": "حاجة",
-    "start": 6.34,
-    "end": 6.72,
+    "start": 6.4,
+    "end": 6.7,
     "state": "ok",
     "source": "asr"
   },
   {
     "i": 11,
     "word": "عمرها",
-    "start": 6.72,
+    "start": 6.7,
     "end": 7.12,
     "state": "ok",
     "source": "asr"
@@ -155,14 +155,14 @@
     "i": 19,
     "word": "الطريق",
     "start": 10.38,
-    "end": 11.6,
+    "end": 11.62,
     "state": "ok",
     "source": "asr"
   },
   {
     "i": 20,
     "word": "اللي",
-    "start": 11.6,
+    "start": 11.62,
     "end": 11.78,
     "state": "ok",
     "source": "asr"
@@ -435,14 +435,14 @@
     "i": 54,
     "word": "كام",
     "start": 25.86,
-    "end": 26.02,
-    "state": "ok",
+    "end": 26.04,
+    "state": "mismatch",
     "source": "asr"
   },
   {
     "i": 55,
     "word": "سنة",
-    "start": 26.02,
+    "start": 26.04,
     "end": 26.26,
     "state": "ok",
     "source": "asr"
@@ -483,14 +483,14 @@
     "i": 60,
     "word": "جديدة،",
     "start": 28.1,
-    "end": 28.44,
+    "end": 28.46,
     "state": "ok",
     "source": "asr"
   },
   {
     "i": 61,
     "word": "اتطرحت",
-    "start": 28.44,
+    "start": 28.46,
     "end": 29.36,
     "state": "mismatch",
     "source": "asr"
@@ -515,14 +515,14 @@
     "i": 64,
     "word": "1864.",
     "start": 29.76,
-    "end": 30.52,
+    "end": 30.56,
     "state": "ok",
     "source": "asr"
   },
   {
     "i": 65,
     "word": "لكن",
-    "start": 30.52,
+    "start": 30.56,
     "end": 31.86,
     "state": "ok",
     "source": "asr"
@@ -603,14 +603,14 @@
     "i": 75,
     "word": "الحميد",
     "start": 35.8,
-    "end": 36.14,
+    "end": 36.18,
     "state": "ok",
     "source": "asr"
   },
   {
     "i": 76,
     "word": "التاني",
-    "start": 36.14,
+    "start": 36.18,
     "end": 36.52,
     "state": "mismatch",
     "source": "asr"
@@ -651,14 +651,14 @@
     "i": 81,
     "word": "تتنفذ.",
     "start": 37.96,
-    "end": 38.48,
+    "end": 38.5,
     "state": "ok",
     "source": "asr"
   },
   {
     "i": 82,
     "word": "الهدف",
-    "start": 38.48,
+    "start": 38.5,
     "end": 39.76,
     "state": "ok",
     "source": "asr"
@@ -836,7 +836,7 @@
     "word": "الحجاز",
     "start": 48.78,
     "end": 49.32,
-    "state": "mismatch",
+    "state": "ok",
     "source": "asr"
   },
   {
@@ -995,14 +995,14 @@
     "i": 124,
     "word": "طب",
     "start": 55.64,
-    "end": 56.94,
+    "end": 56.96,
     "state": "mismatch",
     "source": "asr"
   },
   {
     "i": 125,
     "word": "والفلوس؟",
-    "start": 56.94,
+    "start": 56.96,
     "end": 57.4,
     "state": "mismatch",
     "source": "asr"
@@ -1011,14 +1011,14 @@
     "i": 126,
     "word": "هنا",
     "start": 57.4,
-    "end": 58.26,
+    "end": 58.28,
     "state": "ok",
     "source": "asr"
   },
   {
     "i": 127,
     "word": "القرار",
-    "start": 58.26,
+    "start": 58.28,
     "end": 58.84,
     "state": "ok",
     "source": "asr"
@@ -1115,14 +1115,14 @@
     "i": 139,
     "word": "وغيرهم،",
     "start": 64.3,
-    "end": 64.68,
+    "end": 64.7,
     "state": "ok",
     "source": "asr"
   },
   {
     "i": 140,
     "word": "والسلطان",
-    "start": 64.68,
+    "start": 64.7,
     "end": 65.66,
     "state": "ok",
     "source": "asr"
@@ -1163,14 +1163,14 @@
     "i": 145,
     "word": "من",
     "start": 67.46,
-    "end": 67.6,
+    "end": 67.58,
     "state": "ok",
     "source": "asr"
   },
   {
     "i": 146,
     "word": "خزانة",
-    "start": 67.6,
+    "start": 67.58,
     "end": 67.88,
     "state": "ok",
     "source": "asr"
@@ -1211,14 +1211,14 @@
     "i": 151,
     "word": "الموظفين،",
     "start": 69.78,
-    "end": 70.4,
+    "end": 70.42,
     "state": "ok",
     "source": "asr"
   },
   {
     "i": 152,
     "word": "وطابع",
-    "start": 70.4,
+    "start": 70.42,
     "end": 71.46,
     "state": "ok",
     "source": "asr"
@@ -1243,22 +1243,22 @@
     "i": 155,
     "word": "الحجاز.",
     "start": 72.16,
-    "end": 72.56,
+    "end": 72.58,
     "state": "ok",
     "source": "asr"
   },
   {
     "i": 156,
     "word": "الفلوس",
-    "start": 72.56,
-    "end": 73.92,
+    "start": 72.58,
+    "end": 73.9,
     "state": "ok",
     "source": "asr"
   },
   {
     "i": 157,
     "word": "بدأت",
-    "start": 73.92,
+    "start": 73.9,
     "end": 74.18,
     "state": "ok",
     "source": "asr"
@@ -1275,14 +1275,14 @@
     "i": 159,
     "word": "بس",
     "start": 74.6,
-    "end": 75.64,
+    "end": 75.62,
     "state": "ok",
     "source": "asr"
   },
   {
     "i": 160,
     "word": "فاضل",
-    "start": 75.64,
+    "start": 75.62,
     "end": 75.92,
     "state": "mismatch",
     "source": "asr"
@@ -1322,7 +1322,7 @@
   {
     "i": 165,
     "word": "أول",
-    "start": 79.54,
+    "start": 79.56,
     "end": 80.5,
     "state": "ok",
     "source": "asr"
@@ -1395,14 +1395,14 @@
     "i": 174,
     "word": "حوران،",
     "start": 84.46,
-    "end": 84.94,
+    "end": 84.92,
     "state": "ok",
     "source": "asr"
   },
   {
     "i": 175,
     "word": "جنوب",
-    "start": 84.94,
+    "start": 84.92,
     "end": 85.62,
     "state": "ok",
     "source": "asr"
@@ -1475,30 +1475,30 @@
     "i": 184,
     "word": "ومعاه",
     "start": 89.46,
-    "end": 90.08,
+    "end": 90.06,
     "state": "mismatch",
     "source": "asr"
   },
   {
     "i": 185,
     "word": "مهندسين",
-    "start": 90.08,
-    "end": 90.56,
+    "start": 90.06,
+    "end": 90.54,
     "state": "ok",
     "source": "asr"
   },
   {
     "i": 186,
     "word": "عثمانيين",
-    "start": 90.56,
-    "end": 91.34,
+    "start": 90.54,
+    "end": 91.24,
     "state": "ok",
     "source": "asr"
   },
   {
     "i": 187,
     "word": "وأجانب.",
-    "start": 91.34,
+    "start": 91.24,
     "end": 92.08,
     "state": "ok",
     "source": "asr"
@@ -1660,14 +1660,14 @@
     "word": "الميّه",
     "start": 102.28,
     "end": 103.38,
-    "state": "ok",
+    "state": "mismatch",
     "source": "asr"
   },
   {
     "i": 208,
     "word": "قليلة،",
     "start": 103.38,
-    "end": 103.56,
+    "end": 103.78,
     "state": "mismatch",
     "source": "asr"
   },
@@ -1859,14 +1859,14 @@
     "i": 232,
     "word": "كوليرا،",
     "start": 117.2,
-    "end": 118.24,
+    "end": 118.18,
     "state": "ok",
     "source": "asr"
   },
   {
     "i": 233,
     "word": "وإسقربوط",
-    "start": 118.24,
+    "start": 118.18,
     "end": 119.36,
     "state": "mismatch",
     "source": "asr"
@@ -3652,7 +3652,7 @@
     "word": "لوحده،",
     "start": 234.36,
     "end": 234.76,
-    "state": "mismatch",
+    "state": "ok",
     "source": "asr"
   },
   {
@@ -3731,14 +3731,14 @@
     "i": 466,
     "word": "كبيرة",
     "start": 238.58,
-    "end": 238.98,
+    "end": 239.0,
     "state": "ok",
     "source": "asr"
   },
   {
     "i": 467,
     "word": "قادها",
-    "start": 238.98,
+    "start": 239.0,
     "end": 239.46,
     "state": "mismatch",
     "source": "asr"
@@ -3771,22 +3771,22 @@
     "i": 471,
     "word": "عبد",
     "start": 240.72,
-    "end": 241.2,
+    "end": 241.18,
     "state": "mismatch",
     "source": "asr"
   },
   {
     "i": 472,
     "word": "الله،",
-    "start": 241.2,
-    "end": 241.2,
+    "start": 241.18,
+    "end": 241.18,
     "state": "missing",
     "source": "interpolated"
   },
   {
     "i": 473,
     "word": "واشترك",
-    "start": 241.2,
+    "start": 241.18,
     "end": 242.0,
     "state": "ok",
     "source": "asr"
@@ -3818,15 +3818,15 @@
   {
     "i": 477,
     "word": "والعثمانيين؟",
-    "start": 244.38,
-    "end": 245.34,
+    "start": 244.42,
+    "end": 245.36,
     "state": "ok",
     "source": "asr"
   },
   {
     "i": 478,
     "word": "كل",
-    "start": 245.34,
+    "start": 245.36,
     "end": 246.3,
     "state": "mismatch",
     "source": "asr"
@@ -4763,8 +4763,8 @@
     "i": 595,
     "word": "بيتفتح",
     "start": 306.59,
-    "end": 306.97,
-    "state": "ok",
+    "end": 306.77,
+    "state": "mismatch",
     "source": "asr"
   },
   {
