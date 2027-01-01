@@ -1,0 +1,6 @@
+versions 1.2.1 4.9.5 13.1.0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[large-v3] loaded in 16s
+[large-v3] ch45: 251 words, 131.09s audio, took 180s
+[medium] loaded in 11s
+[medium] ch45: 251 words, 131.09s audio, took 107s
