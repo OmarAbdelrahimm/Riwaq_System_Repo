@@ -1,10 +1,11 @@
 import React from "react";
-import {AbsoluteFill, Audio, Easing, Sequence, interpolate, staticFile, useCurrentFrame} from "remotion";
+import {AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, staticFile, useCurrentFrame} from "remotion";
 import {FONT} from "./fonts";
 import data from "./data.json";
 import {T, DUO, rgba} from "./theme";
 
-// Riwaq EP1 pilot, v6 layout. First 30 s. 1920x1080, 30 fps.
+// Riwaq EP1 pilot, v7 layout. First 30 s. 1920x1080, 30 fps.
+// Logo: public/brand/ruwaq-logo.png, top-left, 110 px wide, 48 px from the edges, never recoloured.
 // Safe area: content stays inside x 110..1810, y 90..860 (captions sit below 880).
 // Photos come from public/photos (copied from pilot/images/approved by scripts/sync-assets.mjs).
 // Audio is added only when the render is given {"hasAudio": true} (see README).
@@ -24,8 +25,9 @@ const CAR = {start: F(8.0) - S2.from, end: F(13.5) - S2.from};
 const MECCA_ON = F(21.72) - S3.from;
 const T4 = {nerja: F(25.5) - S4.from, lora: F(26.26) - S4.from, fekra: F(27.06) - S4.from, y1864: F(28.44) - S4.from};
 
-// Scene 1 cards enter by sliding in, about every 2.5 s, in the first 8 s.
-const ENTER = {main: F(0.4), bijar: F(2.9), buiding: F(5.5)};
+// Scene 1: the main card and 1908 are on screen from frame 0. The two other cards slide in at 2.9 s and 5.5 s.
+const ENTER = {bijar: F(2.9), buiding: F(5.5)};
+const LOGO = {left: 48, top: 48, width: 110};
 
 // ---------- geography (approximate coordinates, equirectangular with cos 28°) ----------
 type Rect = {x: number; y: number; w: number; h: number};
@@ -143,14 +145,15 @@ const PhotoSlot: React.FC<{src: string; w: number; h: number}> = ({src, w, h}) =
 // enterAt: frame at which the card slides in from the right (optional).
 const PhotoCard: React.FC<{
   src: string; label: string; credit: string; w: number; photoH: number; fs: number;
-  style: React.CSSProperties; enterAt?: number;
-}> = ({src, label, credit, w, photoH, fs, style, enterAt}) => {
+  style: React.CSSProperties; enterAt?: number; lines?: number;
+}> = ({src, label, credit, w, photoH, fs, style, enterAt, lines = 1}) => {
   const frame = useCurrentFrame();
   const slide = enterAt === undefined ? 0 : interpolate(frame, [enterAt, enterAt + 16], [900, 0], {...CLAMP, easing: Easing.out(Easing.cubic)});
   const op = enterAt === undefined ? 1 : interpolate(frame, [enterAt, enterAt + 6], [0, 1], CLAMP);
   const {transform, ...rest} = style as {transform?: string} & React.CSSProperties;
-  const textH = Math.round(fs * 2.5 + 30);
   const creditFs = Math.max(16, Math.round(fs * 0.72));
+  // text block: label lines + one credit line (+ small slack); card height = photo + padding + margin + text
+  const textH = Math.round(lines * fs * 1.25 + 4 + creditFs * 1.25 + 6);
   return (
     <Card style={{width: w, height: photoH + 28 + textH, ...rest, transform: `translateX(${slide}px) ${transform ?? ""}`, opacity: op}}>
       <PhotoSlot src={staticFile(`photos/${src}`)} w={w - 28} h={photoH} />
@@ -220,15 +223,13 @@ const MapLayer: React.FC<{
 // ---------- Scene 1: 1908. Three photo cards enter one after another in the first 8 s ----------
 const Scene1: React.FC = () => {
   const f = useCurrentFrame();
-  const yearX = interpolate(f, [0, 18], [-220, 0], {...CLAMP, easing: Easing.out(Easing.cubic)});
-  const yearO = interpolate(f, [0, 6], [0, 1], CLAMP);
   const titleO = interpolate(f, [24, 40], [0, 1], CLAMP);
   return (
     <>
-      <div style={{position: "absolute", left: 110, top: 150, transform: `translateX(${yearX}px)`, opacity: yearO, fontFamily: FONT, fontWeight: 900, fontSize: 250, color: T.gold, lineHeight: 1}}>1908</div>
-      <div style={{position: "absolute", left: 110, top: 440, opacity: titleO, fontFamily: FONT, fontWeight: 900, fontSize: 96, color: T.gold, direction: "rtl"}}>المدينة المنورة</div>
+      <div style={{position: "absolute", left: 110, top: 200, fontFamily: FONT, fontWeight: 900, fontSize: 250, color: T.gold, lineHeight: 1}}>1908</div>
+      <div style={{position: "absolute", left: 110, top: 480, opacity: titleO, fontFamily: FONT, fontWeight: 900, fontSize: 96, color: T.gold, direction: "rtl"}}>المدينة المنورة</div>
       {/* main card: about 40% of the frame width */}
-      <PhotoCard src="Medina_Railway_Station_2016.jpg" enterAt={ENTER.main}
+      <PhotoCard src="Medina_Railway_Station_2016.jpg"
         label="صورة حديثة · محطة المدينة" credit="تصوير: الدبوني · CC BY-SA 4.0 · معدلة لونياً" w={768} photoH={300} fs={30}
         style={{left: 1000, top: 70, transform: "rotate(-3deg)"}} />
       <PhotoCard src="Bij_r_Na_f_Befestigte_Station_der_i_zbahn_74_km_n_rdlich_von.jpg" enterAt={ENTER.bijar}
@@ -254,21 +255,21 @@ const Scene2: React.FC = () => {
   return (
     <>
       <MapLayer rect={MAP2} p={P2} routeP={1} mecca={0} note={0} caravan={caravan} caravanO={caravanO} countries={false} />
-      <div style={{position: "absolute", left: 110, top: 50, fontFamily: FONT, fontWeight: 700, fontSize: 24, color: T.white, direction: "rtl"}}>المصدر: MDPI Religions 2026</div>
+      <div style={{position: "absolute", left: 110, top: 206, fontFamily: FONT, fontWeight: 700, fontSize: 24, color: T.white, direction: "rtl"}}>المصدر: MDPI Religions 2026</div>
       {/* number and unit sit in one row, so the unit can never cover the number */}
-      <div style={{position: "absolute", left: 110, top: 100, display: "flex", flexDirection: "row", alignItems: "baseline", gap: 36, direction: "ltr", opacity: shown ? 1 : 0}}>
-        <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 380, color: T.gold, lineHeight: 1, fontVariantNumeric: "tabular-nums"}}>{val}</div>
+      <div style={{position: "absolute", left: 110, top: 236, display: "flex", flexDirection: "row", alignItems: "baseline", gap: 36, direction: "ltr", opacity: shown ? 1 : 0}}>
+        <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 280, color: T.gold, lineHeight: 1, fontVariantNumeric: "tabular-nums"}}>{val}</div>
         <div style={{fontFamily: FONT, fontWeight: 700, fontSize: 64, color: T.gold, direction: "rtl"}}>{label}</div>
       </div>
-      <div style={{position: "absolute", left: 120, top: 490, width: 700, height: 44, background: rgba(T.offWhite, 0.12)}}>
-        <div style={{width: (700 * (shown ? barVal : 40)) / 40, height: 44, background: T.gold, opacity: shown ? 1 : 0}} />
+      <div style={{position: "absolute", left: 120, top: 492, width: 700, height: 36, background: rgba(T.offWhite, 0.12)}}>
+        <div style={{width: (700 * (shown ? barVal : 40)) / 40, height: 36, background: T.gold, opacity: shown ? 1 : 0}} />
       </div>
       <PhotoCard src="SHR_Strecke_Dar_a_Bosra.jpg"
-        label="صورة حديثة · خط درعا–بصرى" credit="تصوير: Reinhard Dietrich · CC BY-SA 3.0" w={400} photoH={170} fs={24}
-        style={{left: 110, top: 560, transform: "rotate(-2deg)"}} />
+        label="صورة حديثة · خط درعا–بصرى" credit="تصوير: Reinhard Dietrich · CC BY-SA 3.0" w={560} photoH={160} fs={30} lines={1}
+        style={{left: 110, top: 548, transform: "rotate(-2deg)"}} />
       <PhotoCard src="Buiding_the_Hejaz_Railway.jpg"
-        label="عمال يبنون سكة الحجاز (نحو 1905)" credit="تصوير: James Nicholson · الملك العام" w={400} photoH={170} fs={24}
-        style={{left: 540, top: 540, transform: "rotate(2deg)"}} />
+        label="عمال يبنون سكة الحجاز (نحو 1905)" credit="تصوير: James Nicholson · الملك العام" w={560} photoH={160} fs={30} lines={2}
+        style={{left: 520, top: 530, transform: "rotate(2deg)"}} />
     </>
   );
 };
@@ -283,11 +284,11 @@ const Scene3: React.FC = () => {
     <>
       <MapLayer rect={MAP3} p={P3} routeP={routeP} mecca={mecca} note={note} caravan={0} caravanO={0} countries />
       <PhotoCard src="Abandoned_Hijaz_Railway_station_north_western_Saudi_Arabia.jpg"
-        label="صورة حديثة · محطة مهجورة على خط الحجاز" credit="تصوير: Richard Mortel · CC BY 2.0" w={440} photoH={230} fs={24}
-        style={{left: 1330, top: 110, transform: "rotate(-2deg)"}} />
+        label="صورة حديثة · محطة مهجورة على خط الحجاز" credit="تصوير: Richard Mortel · CC BY 2.0" w={616} photoH={280} fs={34} lines={2}
+        style={{left: 1150, top: 110, transform: "rotate(-2deg)"}} />
       <PhotoCard src="Wadi_Rum_railway_track_Hejaz_railway_Jordan.jpg"
-        label="صورة حديثة · سكة حديد الحجاز في وادي رم (الأردن)" credit="تصوير: Vyacheslav Argenberg · CC BY 4.0" w={440} photoH={230} fs={24}
-        style={{left: 1340, top: 500, transform: "rotate(2deg)"}} />
+        label="صورة حديثة · سكة حديد الحجاز في وادي رم (الأردن)" credit="تصوير: Vyacheslav Argenberg · CC BY 4.0" w={616} photoH={280} fs={34} lines={2}
+        style={{left: 1190, top: 330, transform: "rotate(2deg)"}} />
     </>
   );
 };
@@ -304,7 +305,7 @@ const Scene4: React.FC = () => {
   const leftO = interpolate(f, [T4.fekra, T4.fekra + 10], [0, 1], CLAMP);
   const yearO = interpolate(f, [T4.y1864, T4.y1864 + 6], [0, 1], CLAMP);
   const yearS = interpolate(f, [T4.y1864, T4.y1864 + 10], [1.25, 1], {...CLAMP, easing: Easing.out(Easing.cubic)});
-  const LINE_Y = 500;
+  const LINE_Y = 460;
   const ticks = Array.from({length: 38}, (_, i) => 200 + i * 40);
   return (
     <AbsoluteFill>
@@ -314,22 +315,27 @@ const Scene4: React.FC = () => {
       ))}
       <div style={{position: "absolute", left: headX, top: LINE_Y - 9, width: RX - headX, height: 18, background: T.gold, opacity: backP > 0 && f < T4.fekra + 60 ? 1 : 0}} />
       <div style={{position: "absolute", left: RX - 16, top: LINE_Y - 16, width: 32, height: 32, borderRadius: 16, background: T.gold, opacity: rightO}} />
-      <div style={{position: "absolute", left: RX - 200, top: 400, width: 400, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 56, color: T.gold, opacity: rightO, direction: "rtl"}}>القطر</div>
+      <div style={{position: "absolute", left: RX - 200, top: 360, width: 400, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 56, color: T.gold, opacity: rightO, direction: "rtl"}}>القطر</div>
       <div style={{position: "absolute", left: LX - 16, top: LINE_Y - 16, width: 32, height: 32, borderRadius: 16, background: T.white, opacity: leftO}} />
-      <div style={{position: "absolute", left: LX - 320, top: 400, width: 640, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 56, color: T.white, opacity: leftO, direction: "rtl"}}>الفكرة القديمة</div>
-      <div style={{position: "absolute", left: LX - 320, top: 200, width: 640, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 130, color: T.gold, opacity: yearO, transform: `scale(${yearS})`}}>1864</div>
+      <div style={{position: "absolute", left: LX - 320, top: 360, width: 640, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 56, color: T.white, opacity: leftO, direction: "rtl"}}>الفكرة القديمة</div>
+      <div style={{position: "absolute", left: LX - 320, top: 170, width: 640, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 130, color: T.gold, opacity: yearO, transform: `scale(${yearS})`}}>1864</div>
       <PhotoCard src="Hejaz_Revenue_1913.jpg"
-        label="طابع إيرادات سكة الحجاز (1913)" credit="الحكومة العثمانية · الملك العام" w={340} photoH={150} fs={22}
-        style={{left: 200, top: 585}} />
+        label="طابع إيرادات سكة الحجاز (1913)" credit="الحكومة العثمانية · الملك العام" w={476} photoH={170} fs={30} lines={2}
+        style={{left: 260, top: 530}} />
       <PhotoCard src="Turkey_1917_Sul5267.jpg"
-        label="طابع إيرادات الحجاز (1917)" credit="الحكومة التركية · الملك العام" w={340} photoH={150} fs={22}
-        style={{left: 700, top: 585}} />
+        label="طابع إيرادات الحجاز (1917)" credit="الحكومة التركية · الملك العام" w={476} photoH={170} fs={30} lines={2}
+        style={{left: 700, top: 530}} />
       <PhotoCard src="Buiding_the_Hejaz_Railway.jpg"
-        label="عمال يبنون سكة الحجاز (نحو 1905)" credit="James Nicholson · الملك العام" w={340} photoH={150} fs={22}
-        style={{left: 1200, top: 585}} />
+        label="عمال يبنون سكة الحجاز (نحو 1905)" credit="James Nicholson · الملك العام" w={476} photoH={170} fs={30} lines={2}
+        style={{left: 1140, top: 530}} />
     </AbsoluteFill>
   );
 };
+
+// ---------- Logo: fixed top-left for the whole video (not inside any camera or scene) ----------
+const Logo: React.FC = () => (
+  <Img src={staticFile("brand/ruwaq-logo.png")} style={{position: "absolute", left: LOGO.left, top: LOGO.top, width: LOGO.width, height: "auto"}} />
+);
 
 // ---------- Captions: script text on an off-white strip; word-by-word reveal at the aligned times ----------
 type Cue = {a: number; b: number; t: string; w: string[]; wt: number[]};
@@ -367,6 +373,7 @@ export const Pilot: React.FC<{hasAudio?: boolean}> = ({hasAudio = false}) => (
     <Sequence from={S3.from} durationInFrames={S3.len}><Camera len={S3.len}><Scene3 /></Camera></Sequence>
     <Sequence from={S4.from} durationInFrames={S4.len}><Camera len={S4.len}><Scene4 /></Camera></Sequence>
     {SWEEPS.map((c) => <Sweep key={c} center={c} />)}
+    <Logo />
     <Captions />
     {hasAudio ? <Audio src={staticFile("audio/vo_0_30_v2.wav")} /> : null}
   </AbsoluteFill>
