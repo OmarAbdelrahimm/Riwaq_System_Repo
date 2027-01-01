@@ -1,8 +1,8 @@
 versions 1.2.1 4.9.5 13.1.0
-[large-v3] loaded in 7s
+[large-v3] loaded in 5s
 using 8 pause-based segments from pilot/asr/reference/cuts.json
-[large-v3] ruwaq-full-narration: 645 words, 328.19s audio, took 467s
+[large-v3] ruwaq-full-narration: 648 words, 329.99s audio, took 322s
 [medium] loaded in 2s
 using 8 pause-based segments from pilot/asr/reference/cuts.json
-[medium] ruwaq-full-narration: 645 words, 328.19s audio, took 281s
-{"script_units_compared": 681, "script_units_total": 681, "audio_units": 675, "script_words_total": 651, "ok": 584, "low_prob": 1, "mismatch_words": 60, "missing_words": 6, "after_audio_words": 0, "extra_in_audio": 0, "audio_duration_s": 328.19, "listen_items": 246, "close_variants_not_listed": 49}
+[medium] ruwaq-full-narration: 629 words, 329.99s audio, took 292s
+{"script_units_compared": 681, "script_units_total": 681, "audio_units": 678, "script_words_total": 651, "ok": 592, "low_prob": 0, "mismatch_words": 55, "missing_words": 4, "after_audio_words": 0, "extra_in_audio": 1, "audio_duration_s": 329.99, "listen_items": 15, "close_variants_not_listed": 45}
