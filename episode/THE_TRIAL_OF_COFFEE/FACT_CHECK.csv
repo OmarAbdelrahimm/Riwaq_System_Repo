@@ -1,0 +1,43 @@
+claim_id,claim,evidence,sources,date_or_page,confidence,visual_treatment,status
+C01,"Night before Friday 23 Rabiʿ I 917 AH (1511): Khayr Beg saw a gathering passing a cup around","Jaziri's account as relayed by Arabic and English summaries","S01 via S03, S05, S10, S18","917 AH / 1511",high,"R01 AI reconstruction (faces in shadow, no holy sites) — docs-only label",VERIFIED
+C02,"They put out the lanterns as he approached; the drink was coffee, newly arrived","Same account; Hattox: out of Yemen ≤20 yrs","S03, S06, S18","—",high,"R01 → lamps out cut",VERIFIED
+C03,"Next day a council of judges and jurists was convened","Jaziri/Hattox","S03, S17, S18","24 Rabiʿ I 917",high,"AI council reconstruction",VERIFIED
+C04,"15th-c. Yemen: Sufis drank coffee to stay awake for night dhikr","Hattox: early use 'almost always' Sufi","S02, S04, S18","15th c.",high,"silhouette dhikr circle (AI) + Köhler plate",VERIFIED
+C05,"The drink was boiled from the fruit of the bunn plant","standard","S03, S10","—",high,"Köhler plate KB",VERIFIED
+C06,"Traditions credit al-Dhabhani (mufti of Aden) or Ali b. Umar al-Shadhili","Jaziri; al-Ahdal via S10","S01, S04, S10","—",medium (traditions),"named as 'روايات'",VERIFIED_AS_TRADITION
+C07,"The goatherd/dancing goats story is first written in Rome in 1671 (Naironi)","Naironi, De saluberrima potione Cahue (1671)","S21","1671",high,"paper cutout, folded away — narrated as legend",LEGEND_LABELLED
+C08,"No evidence of coffee drinking before the 15th c.; early drinkers mostly Sufis","Hattox","S02, S04","—",high,"timeline tick 1450",VERIFIED
+C09,"Coffee travelled from Mocha to Mecca and Cairo; Yemeni students at al-Azhar","Al Jazeera 2026 summarising Hattox/Jaziri","S04, S18","c.1500–1510",high,"atlas route in brown ink",VERIFIED
+C10,"Coffee houses in Mecca: talk, chess, sometimes drum and rebab","Jaziri via Arabic summaries","S03, S05, S11, taminwamasaref (cited in S05 family)","by 1511",high,"AI coffee-house interior",VERIFIED
+C11,"Khayr Beg al-Miʿmar: Mamluk emir, muhtasib of Mecca under al-Ghawri","Hattox; Arabic summaries","S03, S10, S18","1511",high,"silhouette card on paper board",VERIFIED
+C12,"Hattox: what first alarmed Khayr Beg was most likely the clandestine nocturnal meetings","Hattox's own synthesis (quoted)","S18","Hattox ch. on Mecca",high (as interpretation),"VO: «يرى المؤرخ»",VERIFIED_AS_INTERPRETATION
+C13,"Two questions: gatherings banned quickly; jurists hesitated on the drink (basic permissibility)","Hattox 30–37","S17, S18","—",high,"two-column paper card",VERIFIED
+C14,"Two Persian physicians, the Kazaruni brothers, testified coffee is 'cold and dry', harmful","Hattox; Al Jazeera 2017","S03, S17, S18","—",high,"kinetic «باردة يابسة»",VERIFIED
+C15,"Some present said they had drunk it and suffered changes","Hattox quote","S18, S06","—",high,"—",VERIFIED
+C16,"The mufti Nur al-Din ibn Nasir al-Shafiʿi dissented ('البن مباح مفيد'), was rebuked and almost prosecuted","Hattox; S10; S05","S05, S10, S18","—",high,"lone silhouette among the jurists",VERIFIED
+C17,"The ban was proclaimed in Mecca on 28 Rabiʿ I 917","Al Jazeera 2017 (Jaziri)","S03, S05","28 Rabiʿ I 917",high,"crier sound + typewriter date",VERIFIED
+C18,"Coffee burned in the streets; sellers/drinkers beaten","Hattox","S17, S18","—",high,"AI fire on beans (no faces)",VERIFIED
+C19,"A record (mahdar) was sent to Cairo seeking a general ban","Hattox; Al Jazeera 2017","S03, S17, S18","—",high,"Coffee Ring lands on the mahdar; route Mecca→Cairo",VERIFIED
+C20,"The reply came from Cairo weeks later","Atlas Obscura: 'ended within weeks'","S22, S18","—",medium (timing approximate),"—",VERIFIED_APPROX
+C21,"Decree text: drinking 'on the manner of wine'; Zamzam drunk that way would be haram","Jaziri via Dar al-Fikr","S05 (+S01)","917 AH",medium-high (wording varies between retellings),"SIGNATURE folio — rewritten text, logged as non-original",VERIFIED_WORDING_PER_S05
+C22,"The decree condemned the gatherings but did not prohibit the drink; Meccans drank openly again","Hattox","S17, S18, S04, S06","—",high,"R01 warm relit",VERIFIED
+C23,"Khayr Beg removed the next year (1512); successor (Qutlubay) drank it a lot","Hattox; S10","S04, S10, S18","1512",high,"silhouette fades from board",VERIFIED
+C24,"1525: Ibn ʿArraq closed Mecca's coffee houses for the activities, not the drink","Hattox","S17, S06","1525–26",high,"paper card",VERIFIED
+C25,"c.1534–35 Cairo: al-Sunbati's sermons; listeners attacked coffee houses; pro-coffee crowds answered","Hattox p.39; Foda","S17, S19, S14","941 AH",high,"AI alley riot (parallax)",VERIFIED
+C26,"Judge Muhyi al-Din ibn Ilyas settled it by having coffee drunk before him; ruled it does not intoxicate","Foda; Hattox via S03(test by al-Ansari is a separate story)","S19, S17","c.1534–35",medium-high (name from S19 only),"silhouette + hourglass kinetic",VERIFIED
+C27,"1544: word of an Ottoman ban; Jaziri: observed for about a day","Hattox quoting Jaziri","S18, S17","1544",high (as Jaziri's remark),"typewriter line",VERIFIED
+C28,"962 AH (1554–55): Hakam of Aleppo and Shams of Damascus opened a coffee house in Tahtakale","Peçevi","S20, S04, S07","962 AH",high,"antique Istanbul map + Melling engraving",VERIFIED
+C29,"Peçevi: groups of 20–30 reading, chess/backgammon, debating new poems","Peçevi via TDV","S20","Târih I, 363",high,"CBL miniature forensic KB",VERIFIED
+C30,"Coffee houses called «mekteb-i irfan» (school of the wise)","Kâtib Çelebi via TDV","S20","—",high,"kinetic «مكتب العرفان»",VERIFIED
+C31,"Before coffee houses few spaces existed to gather across social lines and talk","Zilfi via Atlas Obscura; TDV 'kamusal alan'","S22, S20","—",medium (interpretation),"VO framed as a question",VERIFIED_AS_INTERPRETATION
+C32,"Ebussuud's fatwas targeted coffee houses, not the drink; closures under several sultans","KÜRE","S07","1550s–1590s",medium-high,"fatwa paper + ring",VERIFIED
+C33,"1633: after the great fire and under Kadızadeli pressure Murad IV closed coffee houses, taverns, banned tobacco","KÜRE; TDV","S07, S20","1633",high,"AI fire (no faces) + firman paper",VERIFIED
+C34,"Murad IV patrolled in disguise and punished coffee drinkers personally","popular retellings","S15","—",low,"ink silhouette struck through — narrated as legend",LEGEND_LABELLED
+C35,"1633 was the last large-scale closure; later policy selective and tax-driven","KÜRE","S07","post-1633",medium-high,"typewriter tax ledger",VERIFIED
+C36,"From the mid-17th c. London coffee houses spread; a penny or two; papers and politics","Gazette article","S09","1652→",high,"London coffee house engraving KB",VERIFIED
+C37,"29 Dec 1675 Charles II's proclamation suppressing coffee houses; reason: false, malicious and scandalous reports defaming the government","London Gazette no. 1055","S09","29 Dec 1675",high,"Gazette page highlight (archive)",VERIFIED
+C38,"Withdrawn on 8 Jan 1676 after an outcry from the public and coffee/tea/chocolate merchants, 2 days before taking effect — 10 days after publication","Gazette article","S09","8 Jan 1676",high,"calendar typewriter 29 DEC → 8 JAN",VERIFIED
+C39,"Today coffee is near-universal; the majority of jurists concluded it is permissible","—","S04, S07","—",high,"table of rings pull-back",VERIFIED
+C40,"FORBIDDEN: 'Khayr Beg was killed'","no source","—","—",—,"do not use",REJECTED
+C41,"FORBIDDEN: 'Suleiman lifted the ban in 1524 with Ebussuud's fatwa'","Ebussuud became Şeyhülislam only in 1545","—","—",—,"do not use",REJECTED
+C42,"FORBIDDEN: '11 days' as an exact span (it is 10 days after publication; withdrawn before taking effect)","S09 dates","S09","—",—,"use «عشرة أيام»",REJECTED

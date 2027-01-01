@@ -1,0 +1,690 @@
+{
+ "source": "src/compositions/E4Review.tsx",
+ "clock": "lines_edit_v1.json (+1.7 s title gap after 80.5 s)",
+ "duration_s": 681.0600000000001,
+ "shots": [
+  {
+   "i": 1,
+   "start": 0.0,
+   "end": 3.6,
+   "dur": 3.6,
+   "name": "L1 panel first frame"
+  },
+  {
+   "i": 2,
+   "start": 3.6,
+   "end": 7.94,
+   "dur": 4.34,
+   "name": "L1 map pin"
+  },
+  {
+   "i": 3,
+   "start": 7.94,
+   "end": 12.64,
+   "dur": 4.7,
+   "name": "L2 panel full"
+  },
+  {
+   "i": 4,
+   "start": 12.64,
+   "end": 17.1,
+   "dur": 4.46,
+   "name": "L2 one camel size"
+  },
+  {
+   "i": 5,
+   "start": 17.1,
+   "end": 22.48,
+   "dur": 5.38,
+   "name": "L3 two phases"
+  },
+  {
+   "i": 6,
+   "start": 22.48,
+   "end": 28.08,
+   "dur": 5.6,
+   "name": "L4 cliff heights"
+  },
+  {
+   "i": 7,
+   "start": 28.08,
+   "end": 32.92,
+   "dur": 4.84,
+   "name": "L4 seen from ground"
+  },
+  {
+   "i": 8,
+   "start": 32.92,
+   "end": 38.92,
+   "dur": 6.0,
+   "name": "L5 ledge photo"
+  },
+  {
+   "i": 9,
+   "start": 38.92,
+   "end": 45.02,
+   "dur": 6.1,
+   "name": "L5 ledge + drone"
+  },
+  {
+   "i": 10,
+   "start": 45.02,
+   "end": 48.88,
+   "dur": 3.86,
+   "name": "L6 panel dim"
+  },
+  {
+   "i": 11,
+   "start": 48.88,
+   "end": 55.5,
+   "dur": 6.62,
+   "name": "L7 question"
+  },
+  {
+   "i": 12,
+   "start": 55.5,
+   "end": 59.26,
+   "dur": 3.76,
+   "name": "L8 foot of the cliff"
+  },
+  {
+   "i": 13,
+   "start": 59.26,
+   "end": 71.4,
+   "dur": 12.14,
+   "name": "L9 three tags"
+  },
+  {
+   "i": 14,
+   "start": 71.4,
+   "end": 75.8,
+   "dur": 4.4,
+   "name": "L10 Arnaan camel"
+  },
+  {
+   "i": 15,
+   "start": 75.8,
+   "end": 80.35,
+   "dur": 4.55,
+   "name": "L10 ibex/aurochs"
+  },
+  {
+   "i": 16,
+   "start": 80.35,
+   "end": 82.62,
+   "dur": 2.27,
+   "name": "TITLE"
+  },
+  {
+   "i": 17,
+   "start": 82.62,
+   "end": 88.22,
+   "dur": 5.6,
+   "name": "L11 rock surface"
+  },
+  {
+   "i": 18,
+   "start": 88.22,
+   "end": 93.74,
+   "dur": 5.52,
+   "name": "L11 varnish 1"
+  },
+  {
+   "i": 19,
+   "start": 93.74,
+   "end": 104.1,
+   "dur": 10.36,
+   "name": "L12 varnish 2-3"
+  },
+  {
+   "i": 20,
+   "start": 104.1,
+   "end": 110.3,
+   "dur": 6.2,
+   "name": "L13 lines re-darkened"
+  },
+  {
+   "i": 21,
+   "start": 110.3,
+   "end": 116.7,
+   "dur": 6.4,
+   "name": "L13 Jubbah Shuwaymis map"
+  },
+  {
+   "i": 22,
+   "start": 116.7,
+   "end": 124.32,
+   "dur": 7.62,
+   "name": "L13 8000 estimate"
+  },
+  {
+   "i": 23,
+   "start": 124.32,
+   "end": 129.32,
+   "dur": 5.0,
+   "name": "L14 indicator not a date"
+  },
+  {
+   "i": 24,
+   "start": 129.32,
+   "end": 134.48,
+   "dur": 5.16,
+   "name": "L14 go dig"
+  },
+  {
+   "i": 25,
+   "start": 134.48,
+   "end": 140.48,
+   "dur": 6.0,
+   "name": "L15 map Misma–Arnaan"
+  },
+  {
+   "i": 26,
+   "start": 140.48,
+   "end": 146.22,
+   "dur": 5.74,
+   "name": "L15 Misma not dated"
+  },
+  {
+   "i": 27,
+   "start": 146.22,
+   "end": 151.22,
+   "dur": 5.0,
+   "name": "L16 Arnaan panels"
+  },
+  {
+   "i": 28,
+   "start": 151.22,
+   "end": 157.33,
+   "dur": 6.11,
+   "name": "L16 trench cut"
+  },
+  {
+   "i": 29,
+   "start": 157.33,
+   "end": 162.93,
+   "dur": 5.6,
+   "name": "L17 sand covers legs"
+  },
+  {
+   "i": 30,
+   "start": 162.93,
+   "end": 168.16,
+   "dur": 5.23,
+   "name": "L17 engraving older than layers"
+  },
+  {
+   "i": 31,
+   "start": 168.16,
+   "end": 174.16,
+   "dur": 6.0,
+   "name": "L18 tools"
+  },
+  {
+   "i": 32,
+   "start": 174.16,
+   "end": 182.46,
+   "dur": 8.3,
+   "name": "L18 hammerstone"
+  },
+  {
+   "i": 33,
+   "start": 182.46,
+   "end": 194.89,
+   "dur": 12.43,
+   "name": "L19 OSL explainer"
+  },
+  {
+   "i": 34,
+   "start": 194.89,
+   "end": 207.26,
+   "dur": 12.37,
+   "name": "L20 OSL dates"
+  },
+  {
+   "i": 35,
+   "start": 207.26,
+   "end": 213.26,
+   "dur": 6.0,
+   "name": "L21 hearth trench"
+  },
+  {
+   "i": 36,
+   "start": 213.26,
+   "end": 219.74,
+   "dur": 6.48,
+   "name": "L21 C14 date"
+  },
+  {
+   "i": 37,
+   "start": 219.74,
+   "end": 232.7,
+   "dur": 12.96,
+   "name": "L22 measured vs estimated"
+  },
+  {
+   "i": 38,
+   "start": 232.7,
+   "end": 238.1,
+   "dur": 5.4,
+   "name": "L23 buried legs"
+  },
+  {
+   "i": 39,
+   "start": 238.1,
+   "end": 245.1,
+   "dur": 7.0,
+   "name": "L23 no other engravings 200 m"
+  },
+  {
+   "i": 40,
+   "start": 245.1,
+   "end": 252.72,
+   "dur": 7.62,
+   "name": "L23 at least one camel"
+  },
+  {
+   "i": 41,
+   "start": 252.72,
+   "end": 258.92,
+   "dur": 6.2,
+   "name": "L24 alternative"
+  },
+  {
+   "i": 42,
+   "start": 258.92,
+   "end": 264.18,
+   "dur": 5.26,
+   "name": "L24 other panels"
+  },
+  {
+   "i": 43,
+   "start": 264.18,
+   "end": 274.88,
+   "dur": 10.7,
+   "name": "L25 outside experts"
+  },
+  {
+   "i": 44,
+   "start": 274.88,
+   "end": 281.28,
+   "dur": 6.4,
+   "name": "L26 Levant arrow"
+  },
+  {
+   "i": 45,
+   "start": 281.28,
+   "end": 287.27,
+   "dur": 5.99,
+   "name": "L26 point icon"
+  },
+  {
+   "i": 46,
+   "start": 287.27,
+   "end": 294.54,
+   "dur": 7.27,
+   "name": "L27 beads pigment grinding"
+  },
+  {
+   "i": 47,
+   "start": 294.54,
+   "end": 298.14,
+   "dur": 3.6,
+   "name": "L28 shell bead"
+  },
+  {
+   "i": 48,
+   "start": 298.14,
+   "end": 305.72,
+   "dur": 7.58,
+   "name": "L28 Red Sea arrow"
+  },
+  {
+   "i": 49,
+   "start": 305.72,
+   "end": 311.52,
+   "dur": 5.8,
+   "name": "L29 mobile groups"
+  },
+  {
+   "i": 50,
+   "start": 311.52,
+   "end": 317.02,
+   "dur": 5.5,
+   "name": "L29 neighbours"
+  },
+  {
+   "i": 51,
+   "start": 317.02,
+   "end": 323.62,
+   "dur": 6.6,
+   "name": "L30 playa behind the spur"
+  },
+  {
+   "i": 52,
+   "start": 323.62,
+   "end": 330.9,
+   "dur": 7.28,
+   "name": "L30 basin"
+  },
+  {
+   "i": 53,
+   "start": 330.9,
+   "end": 338.3,
+   "dur": 7.4,
+   "name": "L31 water returns"
+  },
+  {
+   "i": 54,
+   "start": 338.3,
+   "end": 345.2,
+   "dur": 6.9,
+   "name": "L31 after hyper-arid"
+  },
+  {
+   "i": 55,
+   "start": 345.2,
+   "end": 354.36,
+   "dur": 9.16,
+   "name": "L32 seasonal"
+  },
+  {
+   "i": 56,
+   "start": 354.36,
+   "end": 363.36,
+   "dur": 9.0,
+   "name": "L33 fauna"
+  },
+  {
+   "i": 57,
+   "start": 363.36,
+   "end": 372.36,
+   "dur": 9.0,
+   "name": "L33 dry-adapted"
+  },
+  {
+   "i": 58,
+   "start": 372.36,
+   "end": 378.96,
+   "dur": 6.6,
+   "name": "L34 rut neck"
+  },
+  {
+   "i": 59,
+   "start": 378.96,
+   "end": 385.56,
+   "dur": 6.6,
+   "name": "L34 winter rain"
+  },
+  {
+   "i": 60,
+   "start": 385.56,
+   "end": 390.98,
+   "dur": 5.42,
+   "name": "L34 kneeling camel"
+  },
+  {
+   "i": 61,
+   "start": 390.98,
+   "end": 401.42,
+   "dur": 10.44,
+   "name": "L35 high cliff"
+  },
+  {
+   "i": 62,
+   "start": 401.42,
+   "end": 410.66,
+   "dur": 9.24,
+   "name": "L36 not a green paradise"
+  },
+  {
+   "i": 63,
+   "start": 410.66,
+   "end": 426.84,
+   "dur": 16.18,
+   "name": "L37 timeline gap"
+  },
+  {
+   "i": 64,
+   "start": 426.84,
+   "end": 437.98,
+   "dur": 11.14,
+   "name": "L38 abandonment?"
+  },
+  {
+   "i": 65,
+   "start": 437.98,
+   "end": 454.5,
+   "dur": 16.52,
+   "name": "L39 source"
+  },
+  {
+   "i": 66,
+   "start": 454.5,
+   "end": 464.56,
+   "dur": 10.06,
+   "name": "L40 filled gap"
+  },
+  {
+   "i": 67,
+   "start": 464.56,
+   "end": 473.56,
+   "dur": 9.0,
+   "name": "L41 wide map"
+  },
+  {
+   "i": 68,
+   "start": 473.56,
+   "end": 480.56,
+   "dur": 7.0,
+   "name": "L42 Alathar pin"
+  },
+  {
+   "i": 69,
+   "start": 480.56,
+   "end": 487.56,
+   "dur": 7.0,
+   "name": "L42 footprints"
+  },
+  {
+   "i": 70,
+   "start": 487.56,
+   "end": 494.34,
+   "dur": 6.78,
+   "name": "L42 age"
+  },
+  {
+   "i": 71,
+   "start": 494.34,
+   "end": 501.34,
+   "dur": 7.0,
+   "name": "L43 KAM pin"
+  },
+  {
+   "i": 72,
+   "start": 501.34,
+   "end": 507.66,
+   "dur": 6.32,
+   "name": "L43 400 ka"
+  },
+  {
+   "i": 73,
+   "start": 507.66,
+   "end": 519.98,
+   "dur": 12.32,
+   "name": "L44 not one civilisation"
+  },
+  {
+   "i": 74,
+   "start": 519.98,
+   "end": 527.98,
+   "dur": 8.0,
+   "name": "L45 Rub' al Khali lake"
+  },
+  {
+   "i": 75,
+   "start": 527.98,
+   "end": 534.98,
+   "dur": 7.0,
+   "name": "L45 later, elsewhere"
+  },
+  {
+   "i": 76,
+   "start": 534.98,
+   "end": 540.78,
+   "dur": 5.8,
+   "name": "L45 distance"
+  },
+  {
+   "i": 77,
+   "start": 540.78,
+   "end": 549.84,
+   "dur": 9.06,
+   "name": "L46 needs fieldwork"
+  },
+  {
+   "i": 78,
+   "start": 549.84,
+   "end": 556.94,
+   "dur": 7.1,
+   "name": "L47 the question again"
+  },
+  {
+   "i": 79,
+   "start": 556.94,
+   "end": 559.78,
+   "dur": 2.84,
+   "name": "L48 recap: not the engraving alone"
+  },
+  {
+   "i": 80,
+   "start": 559.78,
+   "end": 565.02,
+   "dur": 5.24,
+   "name": "L48 recap sand layer"
+  },
+  {
+   "i": 81,
+   "start": 565.02,
+   "end": 566.4,
+   "dur": 1.38,
+   "name": "L48 recap hearth"
+  },
+  {
+   "i": 82,
+   "start": 566.4,
+   "end": 569.06,
+   "dur": 2.66,
+   "name": "L48 recap tool"
+  },
+  {
+   "i": 83,
+   "start": 569.06,
+   "end": 571.7,
+   "dur": 2.64,
+   "name": "L48 recap playa"
+  },
+  {
+   "i": 84,
+   "start": 571.7,
+   "end": 587.44,
+   "dur": 15.74,
+   "name": "L49 activity not each engraving"
+  },
+  {
+   "i": 85,
+   "start": 587.44,
+   "end": 599.72,
+   "dur": 12.28,
+   "name": "L50 separate windows, water"
+  },
+  {
+   "i": 86,
+   "start": 599.72,
+   "end": 612.96,
+   "dur": 13.24,
+   "name": "L51 proves / does not"
+  },
+  {
+   "i": 87,
+   "start": 612.96,
+   "end": 621.36,
+   "dur": 8.4,
+   "name": "L52 transect"
+  },
+  {
+   "i": 88,
+   "start": 621.36,
+   "end": 630.64,
+   "dur": 9.28,
+   "name": "L52 55/125 · 0 tools"
+  },
+  {
+   "i": 89,
+   "start": 630.64,
+   "end": 639.04,
+   "dur": 8.4,
+   "name": "L53 one line, older lakes"
+  },
+  {
+   "i": 90,
+   "start": 639.04,
+   "end": 645.5,
+   "dur": 6.46,
+   "name": "L53 lake ≠ people"
+  },
+  {
+   "i": 91,
+   "start": 645.5,
+   "end": 652.1,
+   "dur": 6.6,
+   "name": "L54 back at Misma"
+  },
+  {
+   "i": 92,
+   "start": 652.1,
+   "end": 659.16,
+   "dur": 7.06,
+   "name": "L54 JMI8 card"
+  },
+  {
+   "i": 93,
+   "start": 659.16,
+   "end": 665.68,
+   "dur": 6.52,
+   "name": "L55 yes, people"
+  },
+  {
+   "i": 94,
+   "start": 665.68,
+   "end": 671.68,
+   "dur": 6.0,
+   "name": "L55 open question"
+  },
+  {
+   "i": 95,
+   "start": 671.68,
+   "end": 681.06,
+   "dur": 9.38,
+   "name": "L55 last image (Fig. 3A — fallback for morning light)"
+  }
+ ],
+ "overlays": [
+  {
+   "start": 134.49,
+   "name": "L15 kicker"
+  },
+  {
+   "start": 274.89,
+   "name": "L26 kicker"
+  },
+  {
+   "start": 410.67,
+   "name": "L37 kicker"
+  },
+  {
+   "start": 464.57,
+   "name": "L41 kicker"
+  }
+ ]
+}

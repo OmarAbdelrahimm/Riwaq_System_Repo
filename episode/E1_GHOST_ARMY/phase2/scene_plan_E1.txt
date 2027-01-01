@@ -1,0 +1,338 @@
+# E1 Ghost Army — Scene Plan (source for scripts/scene_map_build.py)
+# Format:  "L<script_line>" starts a line block; each shot is one row:
+#   TECH | ASSET_ID(s, + separated) | visual + motion (Arabic/English) | SFX (one per event, or -) | ON-SCREEN text (or -)
+# TECH codes: KB forensic Ken Burns · PX parallax 2.5D · MAP Vox/antique map · TL timeline · ARC archive insert/evidence desk
+#             KT kinetic type · HL highlight/annotation · LOG typewriter log · PC paper cutout · STOCK licensed live footage
+# Assets: see assets_E1.csv (A = verified licence, C = candidate to verify, B = built in Remotion, R = AI reconstruction "إعادة تصور")
+# Shots inside a line are spread over the line's time span, cut on cue boundaries; builder enforces ≤5 s per shot.
+
+## ───────── HOOK (Sinister Cathedral, energy 3) ─────────
+L1
+KB | A02 | First frame = strongest image: inflatable M4 (real WWII photo), slow forensic push 1.00→1.06 toward the gun barrel, grain .30 | - | -
+HL | A02 | Same frame freezes; thin gold line traces the barrel to the horizon, «الأفق» handwritten | quill_scratch_02 | -
+L2
+PX | R01 | Four GIs lift the inflatable Sherman at dawn (FG soldiers 100→106%, BG fog 100→102%) | - | «إعادة تصور» corner tag + F45 lower-third 4 s: «المشاهد الدرامية إعادة تمثيل. الوقائع موثّقة.»
+KB | R01 | Tight on hands gripping the rubber hull, slow pull-back | - | «إعادة تصور»
+L3
+KT | B03 | «30 طنًّا» in steel serif, struck through in red | stamp_hit_01 | 30 طنًّا
+KT | B03 | «42 كجم» lands in gold, scale icon tips | impact_soft_bright | 42 كجم
+PX | R02 | Air valve hisses; rubber skin tightens (macro parallax) | - | «إعادة تصور»
+L4
+KB | A02 | Back to the archive tank, drifting left, vignette deepens | - | -
+HL | A02 | Red single-accent: binocular reticle frames the tank «أن يراها العدو» | whoosh_air_03 | -
+L5
+PC | B06 | Paper cut-out: 1,100 tiny soldier silhouettes stacked on parchment | paper_rustle_short | 1,100
+KT | B12 | Counter rolls 1,100 → 30,000 (gold numerals) | - | 30,000
+PX | R01+B11 | Silhouettes multiply into a phantom division across a misty field | - | «إعادة تصور»
+L6
+MAP | B01 | Antique map: camera dives from Western Europe to the Rhine, March 1945 date typewritten | typewriter_short | مارس 1945
+MAP | B02 | Rhine line glows; red dashed question mark over the river | - | -
+ARC | B05 | Evidence desk: a folded German map, edge only, under a sealed envelope (tease) | paper_rustle_long | -
+HL | B05 | Red stamp «يُكشف لاحقًا» on the envelope | stamp_hit_02 | -
+L7
+TL | B04 | Timeline whip 1945 → 1996: «سرّي» bar stretches 51 years | whoosh_deep_01 | 1945 ← 51 عامًا → 1996
+STOCK | C17 | Modern: a phone screen glowing in a dark room (you) | - | -
+KT | B03 | «أنت؟» typed, cursor blinks | typewriter_short | أنت؟
+L8
+ARC | C13 | Official History title page (typeset facsimile if scan licence fails), slow KB | - | 23rd Headquarters Special Troops
+KB | A01 | Ghost Army insignia emerges from black, gold rim light | - | -
+KT | B03 | Title «الجيش الشبح» in Amiri, grain + vignette; reverse swell into Ch1 | reverse_swell_1s | الجيش الشبح
+
+## ───────── CH1 جيشٌ من الوهم (Dark Tranquility steady section, energy 2) ─────────
+L9
+TL | B04 | Chapter card (ArcadeProgress ≤1.5 s) → timeline lands on 20 يناير 1944 | page_flip_01 | الفصل 1 · جيشٌ من الوهم
+KB | C03 | Camp Forrest, Tennessee (archive photo), slow lateral drift | - | معسكر فورست · تينيسي
+MAP | B01 | US map pin drops on Tennessee | - | -
+L10
+KT | B03 | «20 رجلًا فقط؟» viral-style card | - | 20 رجلًا؟
+HL | B03 | Red strike-through + «خطأ» stamp | stamp_hit_03 | خطأ
+ARC | C13 | Official History roster page, KB to the strength figures | paper_rustle_short | -
+KT | B12 | 82 ضابطًا + 1,023 مجندًا count up | - | 82 · 1,023
+PC | B06 | The 1,105 figures arrange into a small square block | - | -
+L11
+PC | B06 | The small block sits inside a huge empty outline of a 30,000-man front | - | 30,000
+KT | B03 | «كيف؟» centre, long hold of silence in music | - | كيف؟
+L12
+PC | B06+B11 | Org chart unfolds: four arms with sense icons (eye / ear / antenna / shield) | page_flip_02 | -
+HL | B06 | Eye branch lights gold: Camouflage battalion | - | 603rd Camouflage Engineers
+HL | B06 | Ear + antenna light: sonic & signal companies | - | 3132 Signal Service Co. · Signal Co. Special
+HL | B06 | Shield lights: 406th Combat Engineers guard the stage | - | 406th Combat Engineers
+L13
+PX | R09 | Artist-soldier sketching in a barn by lantern light (no real artwork shown) | - | «إعادة تصور»
+KB | C04 | Bill Blass portrait (licensed), slow push | - | بيل بلاس
+KB | C05 | Ellsworth Kelly portrait (licensed photo only — no artworks) | - | إلسورث كيلي
+PX | R09 | Sketchbook pages flutter: perspective lines, shadows | paper_rustle_short | «إعادة تصور»
+L15
+MAP | B01 | Animated route Normandy → Rhine, 20+ operation pins pop in sequence | whoosh_air_01 | +20 عملية
+MAP | B01 | Route settles; Rhine pin pulses red | - | -
+L16
+PC | B11 | Signature «ثلاث قنوات للخداع»: eye, ear, antenna cut-outs slide in (1st use) | - | عين · أذن · إشارة
+HL | B11 | Gold ring around the eye icon | - | -
+L17
+PX | B11 | Push into the eye icon → match-cut to dawn field | whoosh_air_02 | -
+
+## ───────── CH2 العين (A Hand In The Dark, energy 3) ─────────
+L18
+STOCK | C15 | Chapter card ≤1.5 s, then empty misty field at dawn (licensed stock) | amb_wind_desert_loop (bed −42) | الفصل 2 · العين
+PX | C15 | Fog layers drift (BG 100→102%), mud foreground | - | -
+L19
+PX | R02 | Ordinary trucks arrive; rubber bundles unloaded | - | «إعادة تصور»
+KB | R02 | Close: folded rubber canvas with stencil marks | - | «إعادة تصور»
+L20
+PX | R02 | Bundle unrolled on mud; compressor starts | - | «إعادة تصور»
+PX | R02 | Hull rises, turret takes shape | riser_1s | «إعادة تصور»
+KB | A03 | Museum replica full view — hull, turret, barrel (CC0) | impact_soft_low | نسخة متحفية حديثة
+L21
+KT | B03 | Split screen: steel «30+ طنًّا» vs rubber «93 رطلًا» | - | 93 رطلًا
+KT | B03 | «≈ 42 كجم» resolves in gold | - | ≈ 42 كجم
+ARC | C13 | Fox History line on weight, highlighted | paper_rustle_short | -
+L22
+PX | R01 | Four soldiers carry the tank a few steps sideways | - | «إعادة تصور»
+HL | R01 | Shadow angle line rotates (sun arc graphic) | - | «إعادة تصور»
+ARC | B05 | Quote card (ex-23, F51): Fox on officers vs «كتيبة من المطاط» | typewriter_short | «ضباط اعتادوا دبابات من 32 طنًّا شعروا بالعجز أمام كتيبة من المطاط» — فريد فوكس
+L24
+KB | A02 | Lone archive tank in an open field, camera pulls far back (isolation) | - | -
+KT | B03 | «هل كنت ستصدّقها؟» | - | هل كنت ستصدّقها؟
+L25
+PX | R05 | German photo-interpreter silhouette over a light table (Hans POV) | - | «إعادة تصور»
+KB | C10 | WWII aerial recon print, magnifier passes over it | - | صورة استطلاع جوي (توضيحية)
+HL | C10 | Annotations draw: track marks lead to each vehicle | quill_scratch_01 | آثار جنازير
+HL | C10 | Tents and fuel drums circled in gold | - | خيام · براميل وقود
+PC | B06 | Paper cut-out ammo crates stack up (empty) | - | -
+L26
+KT | B03 | «التمويه الناقص… عمدًا» — word «عمدًا» stamped red | stamp_hit_01 | عمدًا
+PX | R02 | Net and branches thrown over the hull | - | «إعادة تصور»
+L27
+PX | R02 | Turret edge left visible on purpose | - | «إعادة تصور»
+HL | R02 | Red circle on the exposed turret | - | «إعادة تصور»
+L28
+PC | B06 | Two cut-out tanks: fully exposed (✗ suspicious) vs fully hidden (✗ invisible) | - | -
+PC | B06 | Middle tank half-hidden gets the gold ✓ | - | -
+PX | R05 | Pilot's view through the canopy, smug smile implied (no face) | whoosh_deep_02 | «إعادة تصور»
+HL | C10 | Pilot's photo: one exposed turret circled «اكتشاف!» | - | -
+L30
+KB | C10 | From altitude: ropes and folds vanish; only shape + long shadow remain | - | -
+KT | B03 | «خدعة بصرية مثالية» | - | -
+STOCK | C16 | Night falls on a tree line (licensed stock) — sound drops out | - | -
+
+## ───────── CH3 الأذن (no melody: drone_tension_low + night ambience, energy 2→3) ─────────
+L31
+STOCK | C16 | Chapter card ≤1.5 s, then black-blue night tree line | amb_night_crickets_loop (bed −42) | الفصل 3 · الأذن
+PX | R03 | YOUR POV: German listening post, helmet rim in foreground | - | «إعادة تصور»
+L32
+PX | R03 | Beyond the trees: faint headlight glow, dust | - | «إعادة تصور»
+HL | B07 | Sound-wave graphic grows from the tree line | - | -
+L33
+KT | B08 | Typewriter log starts: «تقرير الليلة: ...» cursor waits | typewriter_short | تقرير الليلة:
+L34
+PC | B11 | Ear icon slides in (signature, 2nd use) | - | سرية الصوت
+KB | C07 | M3 half-track archive photo, slow push | - | -
+L36
+ARC | B05 | Disc-recording studio insert: labelled sound discs (tanks / trucks / bridges) | - | ex-35: تدريب: فورت درام · مكتبة أصوات حقيقية
+KT | B07 | Three waveform lanes labelled: دبابات · شاحنات · جسور | - | -
+PX | R04 | Half-track with large speaker on its bed, night | - | «إعادة تصور»
+HL | R04 | Range rings radiate from the speaker | - | «إعادة تصور»
+L37
+MAP | B01 | Tactical diagram: wind arrow, humidity gauge, tree line | - | الريح · الرطوبة · خط الأشجار
+MAP | B01 | Wind flips → sound arcs bounce back toward the speaker (red) | whoosh_air_03 | -
+KT | B07 | Convoy waveform stops abruptly — no brake squeal | - | -
+HL | B07 | Red flag «بلا مكابح؟» | - | بلا مكابح؟
+L39
+PX | R04 | Camera rises above the trees (crane up) | - | «إعادة تصور»
+PX | R04 | From above: a few vehicles, cables in mud, empty land | - | «إعادة تصور»
+HL | R04 | Labels: «بضع مركبات» · «أسلاك» | - | «إعادة تصور»
+L40
+PC | B11 | Eye ✓ ear ✓ — signature updates | - | -
+PC | B11 | Third icon (antenna) flickers red | riser_2s | -
+KT | B03 | «حاسة ثالثة» | impact_soft_bright | حاسة ثالثة
+
+## ───────── CH4 الأثير (Medieval Astrology, energy 3) ─────────
+L41
+KT | B03 | Chapter card ≤1.5 s → «صمتُه.» on black | - | الفصل 4 · الأثير
+L42
+KB | C06 | WWII field radio set (archive photo), slow push | - | -
+KT | B07 | Radio traffic streams: تموين · حركة · نداءات | - | -
+LOG | B08 | Scrolling message log, mundane entries | typewriter_long | -
+L43
+KT | B07 | Traffic flatlines — silence graphic | - | -
+KT | B03 | «هذه ليست فرقة. هذه مسرحية.» | - | مسرحية
+L44
+PC | B11 | Antenna icon slides in (signature, 3rd use) | - | سرية الإشارة الخاصة
+KT | B12 | «≈ 296 رجلًا» | - | ≈ 296
+MAP | B01 | Fake network nodes link across a sector map | - | -
+L45
+PX | R11 | Radio operator taps a Morse key in a tent | - | «إعادة تصور»
+KT | B10 | Morse rhythm visualised as a unique dot-dash fingerprint | - | -
+KT | B03 | «الفِست» | typewriter_short | FIST
+L46
+PX | R05 | German intercept operator with headphones, silhouette | - | «إعادة تصور»
+KT | B10 | Fingerprint match: «مشغّل معروف» | - | -
+STOCK | C17 | Analogy: phone lights up with a familiar caller (modern) | - | -
+L47
+KT | B10 | Two Morse fingerprints overlay and merge (imitation) | - | -
+PX | R11 | Operator copies the rhythm, intense focus | - | «إعادة تصور»
+L48
+KT | B03 | «المؤثرات الخاصة» | - | -
+KB | C20 | Division shoulder patches (licensed SVG) on uniform | - | -
+PX | R08 | Bumper numbers painted on a truck | - | «إعادة تصور»
+PX | R07 | MP waves a convoy that loops in circles | - | «إعادة تصور»
+L50
+PX | R05 | You = analyst. Desk with three sources | - | «إعادة تصور»
+ARC | C10 | Source 1: aerial photo «الفرقة هنا» | stamp_hit_01 | الفرقة هنا
+ARC | B08 | Source 2: intercept slip «الفرقة هنا» | stamp_hit_02 | الفرقة هنا
+LOG | B08 | Source 3: road report + ON-SCREEN analysis log (line 49, F21 dramatization) | typewriter_line_bell | سجل تحليل: «الصورة تؤكد الإشارة. الإشارة تؤكد الطرق.» (تمثيل درامي)
+L51
+PC | B11 | Three channels converge into one red pin | - | -
+KT | B03 | «هل كنت سترفضه؟» | - | هل كنت سترفضه؟
+L52
+PC | B05 | Theatre curtain cut-out over the map | - | -
+PC | B05 | Curtain tears — smoke behind it (motivated torn wipe) | paper_tear_01 | -
+KT | B03 | «الجبهة لم تكن مسرحًا» | - | -
+
+## ───────── CH5 ثمنُ الوهم (Sinister, energy 4 → memorial drop) ─────────
+L54
+MAP | B01 | Chapter card ≤1.5 s → Normandy map, 1–4 Jul 1944 | page_flip_01 | الفصل 5 · ثمنُ الوهم
+KB | C09 | Normandy July 1944 archive photo (hedgerows), slow drift | - | -
+KB | C21 | 2nd Armored Division insignia | - | الفرقة المدرعة الثانية
+TL | B04 | Timeline marker «إيليفانت» | typewriter_short | Operation ELEPHANT
+L55
+KT | B12 | Pie fills only 37% | - | 37%
+PC | B06 | Ear icon greyed «لم تصل بعد» | - | -
+PC | B06 | Late rubber tanks arrive; gaps remain in the line | - | -
+L57
+TL | B04 | Timeline jumps eight months → 11–13 Mar 1945 | whoosh_deep_01 | 11–13 مارس 1945
+MAP | C18 | Bouzonville on the Saar front (map) | - | بوزونفيل
+KB | C18 | Bouzonville archive view (if licensed) else map detail | - | -
+L58
+KT | B03 | «المفارقة» | - | -
+PC | B06 | Phantom division looks huge and threatening on the map | - | -
+L59
+KT | B03 | Hard cut to black: «سيقصفك.» (0.5 s silence before, then hit) | impact_distant_boom | -
+L60
+PX | R06 | Night shelling over a village: flashes on clouds, no gore | - | «إعادة تصور»
+PX | R06 | Smoke drifts across rubber hulls | - | «إعادة تصور»
+KT | B12 | قتيلان · 15 جريحًا (music drops out) | - | قتيلان · 15 جريحًا
+L61
+ARC | B05 | Memorial card: Capt. Thomas Wells — typewritten | typewriter_short | الكابتن توماس ويلز
+ARC | B05 | Memorial card: Sgt. George Peddle — typewritten | - | الرقيب جورج بيدِل
+L62
+PX | R06 | Slow push on a deflated rubber tank in smoke | - | «إعادة تصور»
+KT | B03 | «مطاط ↔ فولاذ» | - | -
+L63
+TL | B04 | Calendar pages flip a few days | page_flip_02 | -
+MAP | B02 | The Rhine appears; riser into Ch6 | riser_3s | -
+
+## ───────── CH6a فيرسن (Warzone temp, energy 4→5) ─────────
+L64
+MAP | B02 | Chapter card ≤1.5 s → 3D map tilt onto the Rhine | - | الفصل 6 · فيرسن
+KB | A05 | 9th Army pontoon bridge on the Rhine (archive), slow push | - | -
+MAP | B02 | «آخر حاجز طبيعي» label on the river | - | -
+L65
+KB | C19 | Ninth Army insignia | - | الجيش التاسع
+MAP | B02 | Exposed crossing: red casualty heat on the river | - | -
+KT | B03 | «خسائر فادحة» | - | -
+L66
+MAP | B02 | Three possible crossing arrows flicker | - | من أين؟
+HL | B02 | Red ? on each arrow | - | -
+L67
+ARC | C13 | Operation Viersen page header (History), KB | stamp_hit_02 | Operation VIERSEN · 18–24 مارس
+TL | B04 | Seven-day bar 18 → 24 March | - | -
+L68
+MAP | B02 | Ink (real): 30th + 79th move north to XVI Corps | - | 30 · 79 → XVI
+KB | C20 | 30th and 79th division insignia side by side | - | -
+MAP | B02 | Real crossing zone outlined in ink | - | العبور الحقيقي
+L69
+MAP | B02 | Gold (decoy): Ghost Army takes the south, XIII Corps sector | whoosh_air_01 | XIII
+MAP | B02 | Gold ghost copies of the 30th/79th appear in the south | - | -
+HL | B02 | Red dashed: «تقدير ألماني» arrow points to the wrong sector | - | تقدير ألماني
+L70
+KT | B03 | «للأمانة» | - | -
+MAP | B02 | Wider Ninth Army plan layers in: artillery real + dummy | - | مدفعية حقيقية ووهمية
+MAP | B02 | Engineer and medical unit icons | - | هندسة · طب
+MAP | B02 | Deliberate recon flights trace the sky | - | طلعات استطلاع
+L71
+PC | B11 | All three signature channels fire together | riser_2s | -
+PX | R01+B11 | Phantom division rises along the river at dusk | - | «إعادة تصور»
+L73
+PX | R04 | Night: speakers play bridge-building and armour | - | «إعادة تصور»
+KT | B10 | Morse fingerprints of the two divisions pulse | - | -
+MAP | B02 | Radio nets light the decoy sector | - | -
+L74
+PX | R08 | Daylight: soldiers wearing the divisions' patches | - | «إعادة تصور»
+PX | R07 | Vehicles with the phantom markings drive toward the river | - | «إعادة تصور»
+L75
+MAP | B02 | Ink columns crawl north at night, radio icons crossed out | - | صمت لاسلكي
+PX | R07 | Blacked-out convoy in darkness (no lights) | - | «إعادة تصور»
+L76
+KT | B03 | «خطأ واحد» | heartbeat_62bpm | -
+PC | B06 | Generator stops · convoy late · stray signal — quick cut-outs | - | -
+KT | B03 | Everything collapses to black (1.0 s silence follows) | - | -
+
+## ───────── CH6b الكشف (silence → A Hand In The Dark 2nd half, energy 5→3) ─────────
+L77
+LOG | B08 | Reveal hit; US G-2 style log: reserves move toward the deceived sector | impact_soft_low | 18–20 مارس
+MAP | B02 | Red dashed German reserves shift south; two paratroop divisions stay | - | فرقتان مظليتان
+HL | B02 | Label «مؤشرات» (inference, not proof) | - | مؤشرات (استدلال)
+L78
+KT | B03 | «هل الخدعة وحدها السبب؟» | - | -
+KT | B03 | «الوثائق لا تسمح بالجزم» in stone grey | - | -
+L79
+TL | B04 | 24 March stamp | stamp_hit_01 | 24 مارس 1945
+KB | A05 | Real crossing: 9th Army bridge (archive) | - | -
+MAP | B02 | Ink arrows cross the Rhine in the XVI Corps sector | - | -
+L80
+ARC | B05 | The sealed envelope from the hook opens (loop paid off) | paper_rustle_long | -
+ARC | C01 | Captured German order-of-battle map (reference: USMA atlas) on the desk | - | خريطة ترتيب قتال ألمانية
+L81
+HL | C01 | 79th placed roughly where the Ghost Army portrayed it — gold ring | quill_scratch_01 | 79
+HL | C01 | 30th missing from the real attack zone — red empty outline | - | 30 ؟
+MAP | B02 | Overlay: German estimate vs reality | - | -
+L82
+ARC | B08 | POW interrogation slip: «لم نتوقع الهجوم من هناك» | typewriter_short | -
+ARC | C13 | Ninth Army G-2 assessment line highlighted | - | «ساعدت ماديًّا في تضليل العدو»
+HL | C13 | Gold underline sweep | - | -
+L83
+KB | C12 | Gen. William H. Simpson portrait (archive) | - | الجنرال ويليام سيمبسون
+ARC | C13 | Commendation letter, 29 March 1945, KB to signature | stamp_hit_03 | 29 مارس 1945
+HL | C13 | «الدقة والانضباط» highlighted | - | -
+L84
+PC | B11 | The three channels return (signature) | - | -
+PX | R05 | Analyst silhouette faces three agreeing sources | - | «إعادة تصور»
+KT | B03 | Comment prompt card | - | اكتبْ رأيك في التعليقات
+
+## ───────── CH7 ما بقي من الوهم (Humoresque → Sinister Cathedral reprise, energy 2) ─────────
+L86
+KT | B03 | Chapter card ≤1.5 s → «الوعد الأول» | page_flip_01 | الفصل 7 · ما بقي من الوهم
+ARC | B05 | Box of files labelled «سرّي» | amb_projector_loop (bed −42) | -
+L87
+ARC | C13 | Fox's Official History, Sept 1945 — page turn | page_flip_02 | سبتمبر 1945
+KB | C13 | Typed pages, slow push to «SECRET» | - | -
+ARC | B05 | File closes; red seal | stamp_hit_02 | -
+L88
+KT | B03 | «الصمت» — reasons list: أساليب صالحة لحروب قادمة | - | -
+TL | B04 | Timeline 1945 → 1996 declassified | typewriter_short | 1996
+ARC | B05 | «DECLASSIFIED» stamp lifts the seal | - | -
+KT | B03 | «كثيرٌ منهم تجاوز السبعين» | - | -
+L89
+KB | A04 | Congressional Gold Medal (CC BY-SA, credited) | - | 2024
+ARC | C14 | Congressional Record page (S13), highlight 23rd + 3133rd | - | -
+KT | B03 | ex-85 correction card 4 s | - | السرية 3133 وحدة شقيقة مستقلة عملت في إيطاليا — ليست جزءًا من الفوج 23
+L90
+KT | B03 | «أنقذوا آلاف الأرواح؟» with ? in red | - | -
+ARC | C13 | Officers' wording: «ساعد على المفاجأة وإنقاذ الأرواح» | - | -
+KT | B03 | «كم روحًا؟ لا أحد يقيس بدقة» | - | -
+HL | B03 | Number field stays empty (grey) | - | ؟
+L91
+KT | B03 | «الوعد الثاني… أنت» | - | أنت
+L92
+PC | B11 | Signature final: image + sound + signal converge on a brain outline | - | الصورة · الصوت · الإشارة
+KT | B03 | «الإدراك ساحة معركة» | - | -
+PX | A03 | Rubber tank deflates slowly (replica + parallax) | - | -
+L94
+KB | A02 | 1945: the archive tank and «1,000 رجل» | - | 1945 · 1,000 رجل
+STOCK | C17 | Today: a single phone screen in the dark | - | اليوم
+STOCK | C17 | Slow push into the screen until it fills the frame (the viewer's screen) | - | -
+L95
+KT | B03 | «الطاعة… حتى ضدّ الضمير؟» | - | -
+KT | B03 | Next-episode tease card + end-screen safe area | impact_soft_bright | الحلقة القادمة
+KB | A01 | Insignia fades into the Riwaq mark (outro, theme reprise) | - | رِواق

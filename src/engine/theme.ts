@@ -12,6 +12,10 @@ export interface ThemeCtx {
   color: (key: string) => string;
   headlineFont: string;
   bodyFont: string;
+  /** brand 2.0: handwritten notes (Aref Ruqaa) */
+  handFont: string;
+  /** brand 2.0: typewriter dates/references (IBM Plex Mono, Latin digits) */
+  monoFont: string;
 }
 
 const Ctx = createContext<ThemeCtx | null>(null);
@@ -67,6 +71,8 @@ export const ThemeProvider: React.FC<{
     color: (key: string) => brand.theme.colors[key]?.hex ?? "#FF00FF",
     headlineFont: `"${brand.theme.fonts.headline.family}", serif`,
     bodyFont: `"${brand.theme.fonts.body.family}", sans-serif`,
+    handFont: `"${brand.theme.fonts.hand?.family ?? "Aref Ruqaa"}", "${brand.theme.fonts.headline.family}", serif`,
+    monoFont: `"${brand.theme.fonts.mono?.family ?? "IBM Plex Mono"}", "${brand.theme.fonts.body.family}", monospace`,
   };
   return React.createElement(Ctx.Provider, { value }, children);
 };

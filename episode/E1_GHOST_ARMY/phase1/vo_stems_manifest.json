@@ -1,0 +1,101 @@
+[
+ {
+  "stem": "00_hook",
+  "offset": 0,
+  "end": 78.609,
+  "tempo": 1.017,
+  "cue_dir": "phase1_tmp/cue/00",
+  "lines": [
+   1,
+   8
+  ]
+ },
+ {
+  "stem": "01_illusion_army",
+  "offset": 79.609,
+  "end": 166.827,
+  "tempo": 1.07,
+  "cue_dir": "phase1_tmp/cue/01",
+  "lines": [
+   9,
+   17
+  ]
+ },
+ {
+  "stem": "02_sight",
+  "offset": 167.627,
+  "end": 284.174,
+  "tempo": 1.07,
+  "cue_dir": "phase1_tmp/cue/02",
+  "lines": [
+   18,
+   30
+  ]
+ },
+ {
+  "stem": "03_sound",
+  "offset": 284.974,
+  "end": 366.441,
+  "tempo": 1.07,
+  "cue_dir": "phase1_tmp/cue/03",
+  "lines": [
+   31,
+   40
+  ]
+ },
+ {
+  "stem": "04_signal",
+  "offset": 367.241,
+  "end": 481.804,
+  "tempo": 1.035,
+  "cue_dir": "phase1_tmp/cue/04",
+  "lines": [
+   41,
+   52
+  ]
+ },
+ {
+  "stem": "05_price",
+  "offset": 482.604,
+  "end": 565.364,
+  "tempo": 1.059,
+  "cue_dir": "phase1_tmp/cue/05",
+  "lines": [
+   53,
+   63
+  ]
+ },
+ {
+  "stem": "06a_viersen",
+  "offset": 566.164,
+  "end": 685.534,
+  "tempo": 1.07,
+  "cue_dir": "phase1_tmp/cue/06",
+  "lines": [
+   64,
+   76
+  ]
+ },
+ {
+  "stem": "06b_viersen_reveal",
+  "offset": 686.534,
+  "end": 770.637,
+  "tempo": 1.0,
+  "cue_dir": "phase1_tmp/cue/07",
+  "lines": [
+   77,
+   84
+  ]
+ },
+ {
+  "stem": "07_legacy",
+  "offset": 771.437,
+  "end": 872.667,
+  "tempo": 1.0,
+  "cue_dir": "phase1_tmp/cue/08",
+  "lines": [
+   85,
+   95
+  ]
+ }
+]

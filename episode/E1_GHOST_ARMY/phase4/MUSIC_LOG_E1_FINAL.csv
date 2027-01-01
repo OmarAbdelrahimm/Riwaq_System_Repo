@@ -1,0 +1,22 @@
+segment,start_s,end_s,scene,source,title,license,credit_required
+s01,0.0,42.5,Hook — the rubber tank,ORIGINAL score_forge.py,hook_mystery 76 BPM (D minor leitmotif),Original — Riwaq (procedural; generated in-repo),no
+s02,42.5,79.6,The secret + title,ORIGINAL score_forge.py,build_to_title 76 BPM,Original — Riwaq,no
+s03,79.6,109.6,Start of the story / the 20-men myth,ORIGINAL score_forge.py,curious_pluck 84 BPM,Original — Riwaq,no
+s04,109.6,167.8,Organisation + the artists,ORIGINAL score_forge.py,wonder 72 BPM,Original — Riwaq,no
+s05,167.8,216.9,Dawn field — inflating the tank,LIBRARY,12 Mornings — Audionautix,CC BY 4.0,YES: «Music: 12 Mornings by Audionautix (audionautix.com) CC BY 4.0»
+s06,216.9,280.0,The German analyst,LIBRARY,A Hand In The Dark — Underbelly & Ty Mayer,YouTube Audio Library (free; no attribution),no
+s07,280.0,367.4,Night listening post,ORIGINAL score_forge.py,night 62 BPM,Original — Riwaq,no
+s08,367.4,449.7,The airwaves / Morse,ORIGINAL score_forge.py,signal_pulse 96 BPM,Original — Riwaq,no
+s09,449.7,482.6,Three sources agree,ORIGINAL score_forge.py,analyst_build 96 BPM,Original — Riwaq,no
+s10,482.8,527.2,Elephant → Bouzonville,ORIGINAL score_forge.py,military 84 BPM,Original — Riwaq,no
+s11,527.2,535.2,The irony → 0.5 s silence,ORIGINAL score_forge.py,riser,Original — Riwaq,no
+s12,537.2,557.8,Shelling + memorial,ORIGINAL score_forge.py,memorial 60 BPM (solo piano),Original — Riwaq,no
+s13,557.8,566.3,New order: the Rhine,ORIGINAL score_forge.py,riser 90 BPM,Original — Riwaq,no
+s14,566.3,640.4,Viersen plan,ORIGINAL score_forge.py,climax_build 100 BPM,Original — Riwaq,no
+s15,640.4,685.6,All senses at once → hard cut + 1.0 s silence,ORIGINAL score_forge.py,climax 100 BPM,Original — Riwaq,no
+s16,687.0,717.5,The reveal,ORIGINAL score_forge.py,suspense 70 BPM,Original — Riwaq,no
+s17,717.5,760.3,Captured map + Simpson,ORIGINAL score_forge.py,payoff 72 BPM (leitmotif warm),Original — Riwaq,no
+s18,760.3,771.6,Question to the viewer,ORIGINAL score_forge.py,suspense,Original — Riwaq,no
+s19,771.6,833.7,Secret / silence / medal,ORIGINAL score_forge.py,reflective 72 BPM,Original — Riwaq,no
+s20,833.7,849.9,The second promise: you,ORIGINAL score_forge.py,suspense,Original — Riwaq,no
+s21,849.9,876.6,Outro — opening theme reprise (2026-12-08: music-only end screen, no VO after 861.4 s),ORIGINAL score_forge.py,outro_theme 76 BPM (leitmotif),Original — Riwaq,no

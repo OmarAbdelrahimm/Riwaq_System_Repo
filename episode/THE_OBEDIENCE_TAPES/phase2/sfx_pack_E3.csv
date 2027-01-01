@@ -1,0 +1,48 @@
+file,category,use,license,generator,e3_status
+whoosh_air_01.wav,whoosh,motivated cut / text-in; start 15 ms before the cut,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::whoosh_air_01,IN_PACK
+whoosh_air_02.wav,whoosh,lighter variant,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::whoosh_air_02,IN_PACK
+whoosh_air_03.wav,whoosh,right→left variant (RTL),Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::whoosh_air_03,IN_PACK
+whoosh_deep_01.wav,whoosh,WhipPan / map wipe / CloudPass,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::whoosh_deep_01,IN_PACK
+whoosh_deep_02.wav,whoosh,WhipPan variant,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::whoosh_deep_02,IN_PACK
+riser_1s.wav,riser,short build into a stamp/reveal,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::riser_1s,IN_PACK
+riser_2s.wav,riser,build into reveal (ends at peak → hit),Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::riser_2s,IN_PACK
+riser_3s.wav,riser,long build into chapter climax,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::riser_3s,IN_PACK
+reverse_swell_1s.wav,riser,suck-in right before a reveal (after the 0.5–1 s silence),Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::reverse_swell_1s,IN_PACK
+impact_soft_low.wav,impact,reveal hit / key year,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::impact_soft_low,IN_PACK
+impact_soft_bright.wav,impact,title/chapter hit,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::impact_soft_bright,IN_PACK
+impact_distant_boom.wav,impact,"siege/cannon far away, war chapters",Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::impact_distant_boom,IN_PACK
+stamp_hit_01.wav,stamp,StampHit: decree/verdict/date,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::stamp_hit_01,IN_PACK
+stamp_hit_02.wav,stamp,variant,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::stamp_hit_02,IN_PACK
+stamp_hit_03.wav,stamp,variant,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::stamp_hit_03,IN_PACK
+paper_rustle_short.wav,paper,archive insert enters,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::paper_rustle_short,IN_PACK
+paper_rustle_long.wav,paper,documents handled,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::paper_rustle_long,IN_PACK
+paper_tear_01.wav,paper,TornWipe / torn insert,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::paper_tear_01,IN_PACK
+paper_tear_02.wav,paper,short tear,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::paper_tear_02,IN_PACK
+page_flip_01.wav,paper,PageFlip transition,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::page_flip_01,IN_PACK
+page_flip_02.wav,paper,variant,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::page_flip_02,IN_PACK
+typewriter_short.wav,typewriter,TypewriterText (short date),Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::typewriter_short,IN_PACK
+typewriter_line_bell.wav,typewriter,full line + bell + return,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::typewriter_line_bell,IN_PACK
+typewriter_long.wav,typewriter,longer quote typing,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::typewriter_long,IN_PACK
+carriage_return_bell.wav,typewriter,end of a typed line,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::carriage_return_bell,IN_PACK
+quill_scratch_01.wav,ink,HandNote / manuscript writing,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::quill_scratch_01,IN_PACK
+quill_scratch_02.wav,ink,short note,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::quill_scratch_02,IN_PACK
+heartbeat_62bpm.wav,tension,suspense before a decision (sparingly),Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::heartbeat_62bpm,IN_PACK
+bell_toll_low.wav,tonal,"city/church/fortress bell, end of an era",Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::bell_toll_low,IN_PACK
+amb_projector_loop.wav,ambience,archive sections bed (−40…−44 LUFS in mix),Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::amb_projector_loop,IN_PACK
+amb_wind_desert_loop.wav,ambience,desert/steppe/open plains,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::amb_wind_desert_loop,IN_PACK
+amb_wind_mountain_loop.wav,ambience,"mountain fortress, cold",Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::amb_wind_mountain_loop,IN_PACK
+amb_river_loop.wav,ambience,"Tigris/Nile banks, gardens",Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::amb_river_loop,IN_PACK
+amb_night_crickets_loop.wav,ambience,"night camp, palace gardens",Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::amb_night_crickets_loop,IN_PACK
+drone_tension_low.wav,drone,"sustained tension bed (instrumental, no melody)",Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge.py::drone_tension_low,IN_PACK
+switch_click_01.wav,foley,heavy lever switch thrown (generator) — the one sound of step ④,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::switch_click_01,READY
+switch_click_02.wav,foley,lighter switch variant,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::switch_click_02,READY
+relay_clunk_01.wav,foley,relay clunk + short electrical buzz of the device (never a body/scream),Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::relay_clunk_01,READY
+tape_start_01.wav,foley,reel-to-reel start: transport clunk + motor spin-up,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::tape_start_01,READY
+tape_stop_01.wav,foley,reel-to-reel stop / slow-down,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::tape_stop_01,READY
+reel_spin_loop.wav,ambience,"reels turning + soft hiss (bed under tape shots, −40 LUFS)",Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::reel_spin_loop,READY
+splice_cut_01.wav,transition,tape splice: blade snip + tape slap (signature TapeSplice),Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::splice_cut_01,READY
+room_drop_01.wav,tension,room tone cuts to silence (learner falls silent / reveals),Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::room_drop_01,READY
+fluorescent_hum_loop.wav,ambience,1961 lab fluorescent hum,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::fluorescent_hum_loop,READY
+stopwatch_tick_loop.wav,foley,mechanical stopwatch ticking,Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::stopwatch_tick_loop,READY
+courtroom_tone_loop.wav,ambience,large hall room tone + distant murmur (wordless),Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::courtroom_tone_loop,READY
+headphones_on_01.wav,foley,headphones placed on / cable rustle (2026 listening),Original procedural work (Riwaq) — no third-party material,scripts/sfx_forge_e3.py::headphones_on_01,READY

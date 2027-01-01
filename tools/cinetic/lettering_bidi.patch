@@ -1,0 +1,127 @@
+--- a/skills/cinetic-studio/scripts/lettering.py	2026-12-20 08:12:07.131956110 +0000
++++ b/skills/cinetic-studio/scripts/lettering.py	2026-12-20 08:12:07.135956141 +0000
+@@ -455,25 +455,116 @@
+     return _line(*_identity(file), text, tracking, tuple(sorted(opts.items())), variation)
+ 
+ 
++def _bidi_runs(text):
++    """Visual-order runs [(start, end, rtl)] of one line: a compact Unicode bidi pass (W/N/L2 essentials).
++    Riwaq patch: harfbuzz shapes one direction per buffer, so a number or Latin word inside Arabic must be its own
++    left-to-right run, or "60" shows as "06". Lines without R/AL characters never reach this function."""
++    import unicodedata
++    cls = []
++    for ch in text:
++        b = unicodedata.bidirectional(ch)
++        if b in ("R", "AL"):
++            cls.append("R")
++        elif b == "L":
++            cls.append("L")
++        elif b in ("EN", "AN"):
++            cls.append("N")
++        elif b in ("ET", "ES", "CS"):
++            cls.append("T")
++        elif b == "NSM":
++            cls.append(cls[-1] if cls else "O")
++        else:
++            cls.append("O")
++    n = len(cls)
++    raw = [unicodedata.bidirectional(ch) for ch in text]
++    for i in range(1, n - 1):  # W4: one separator between two digits of the same kind joins them ("1,974", "٣٫٥")
++        if cls[i] == "T" and cls[i - 1] == "N" and cls[i + 1] == "N" and raw[i - 1] == raw[i + 1] and (
++                raw[i] == "CS" or (raw[i] == "ES" and raw[i - 1] == "EN")):
++            cls[i], raw[i] = "N", raw[i - 1]
++    changed = True
++    while changed:  # W5: terminators touching a European number belong to it ("60%", "$5"); not to ٠–٩ (AN),
++        changed = False  # so "٦٠٪" shows "٪٦٠" exactly as Chrome (and the Remotion cards) draw it
++        for i, c in enumerate(cls):
++            if c == "T" and raw[i] == "ET" and ((i > 0 and cls[i - 1] == "N" and raw[i - 1] == "EN")
++                                                 or (i + 1 < n and cls[i + 1] == "N" and raw[i + 1] == "EN")):
++                cls[i], raw[i] = "N", "EN"
++                changed = True
++    cls = ["O" if c == "T" else c for c in cls]
++    base = 1  # Riwaq: a line that holds Arabic is an Arabic line (dir=rtl), even when it opens on a Latin name
++    strong = lambda c: "L" if c == "L" else "R"   # numbers act as R for neutrals (N1)
++    levels = []
++    for i, c in enumerate(cls):
++        if c == "R":
++            levels.append(1)
++        elif c == "L":
++            levels.append(2 if base else 0)
++        elif c == "N":
++            prior = next((cls[j] for j in range(i - 1, -1, -1) if cls[j] in "LR"), "R" if base else "L")
++            levels.append(2 if (base or prior == "R") else 0)
++        else:
++            left = next((strong(cls[j]) for j in range(i - 1, -1, -1) if cls[j] != "O"), "R" if base else "L")
++            right = next((strong(cls[j]) for j in range(i + 1, n) if cls[j] != "O"), "R" if base else "L")
++            d = left if left == right else ("R" if base else "L")
++            levels.append(1 if d == "R" else (2 if base else 0))
++    runs = []
++    for i, lv in enumerate(levels):
++        if runs and runs[-1][2] == lv:
++            runs[-1][1] = i + 1
++        else:
++            runs.append([i, i + 1, lv])
++    top = max(r[2] for r in runs)
++    low_odd = min(lv for lv in (r[2] for r in runs) if lv % 2) if any(r[2] % 2 for r in runs) else top + 1
++    for lv in range(top, low_odd - 1, -1):  # L2: reverse every maximal sequence at or above each level
++        i = 0
++        while i < len(runs):
++            if runs[i][2] >= lv:
++                j = i
++                while j < len(runs) and runs[j][2] >= lv:
++                    j += 1
++                runs[i:j] = runs[i:j][::-1]
++                i = j
++            else:
++                i += 1
++    return [(a, b, lv % 2 == 1) for a, b, lv in runs]
++
++
++def _shape_runs(font, text, features):
++    """Glyph infos and positions in visual order; one buffer per bidi run, full text as context."""
++    if not any(__import__("unicodedata").bidirectional(ch) in ("R", "AL") for ch in text):
++        buf = hb.Buffer()
++        buf.add_str(text)
++        buf.guess_segment_properties()
++        hb.shape(font, buf, dict(features))
++        return list(buf.glyph_infos), list(buf.glyph_positions)
++    cps = [ord(ch) for ch in text]
++    infos, positions = [], []
++    for start, end, rtl in _bidi_runs(text):
++        buf = hb.Buffer()
++        buf.add_codepoints(cps, start, end - start)
++        buf.guess_segment_properties()
++        buf.direction = "rtl" if rtl else "ltr"
++        hb.shape(font, buf, dict(features))
++        infos += list(buf.glyph_infos)
++        positions += list(buf.glyph_positions)
++    return infos, positions
++
++
+ @lru_cache(maxsize=512)
+ def _line(file, stamp, text, tracking, features, axes):
+     font, vector, em = _instance(file, stamp, axes)
+-    buf = hb.Buffer()
+-    buf.add_str(text)
+-    buf.guess_segment_properties()
+-    hb.shape(font, buf, dict(features))
+-    ids = [g.codepoint for g in buf.glyph_infos]
++    glyph_infos, glyph_positions = _shape_runs(font, text, features)
++    ids = [g.codepoint for g in glyph_infos]
+     if 0 in ids:
+-        missing = buf.glyph_infos[ids.index(0)].cluster
++        missing = glyph_infos[ids.index(0)].cluster
+         raise ValueError(f"{Path(file).name} has no glyph at index {missing} in {text!a}.")
+     paths = vector.getPaths(ids)
+     run = sk.Path()
+-    indices = sorted({g.cluster for g in buf.glyph_infos}) + [len(text)]
++    indices = sorted({g.cluster for g in glyph_infos}) + [len(text)]
+     ends = dict(pairwise(indices))
+     groups = []
+     pos = 0.0
+     prev = None
+-    for glyph, offset, path in zip(buf.glyph_infos, buf.glyph_positions, paths):
++    for glyph, offset, path in zip(glyph_infos, glyph_positions, paths):
+         if prev is not None and glyph.cluster != prev:
+             pos += em * tracking
+         if glyph.cluster != prev:

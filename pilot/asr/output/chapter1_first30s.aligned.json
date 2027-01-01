@@ -1,0 +1,730 @@
+[
+  {
+    "i": 0,
+    "word": "سنة",
+    "start": 0.1,
+    "end": 0.58,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 1,
+    "word": "1908.",
+    "start": 0.58,
+    "end": 1.82,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 2,
+    "word": "المدينة",
+    "start": 1.82,
+    "end": 2.46,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 3,
+    "word": "المنورة.",
+    "start": 2.46,
+    "end": 3.0,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 4,
+    "word": "الناس",
+    "start": 3.84,
+    "end": 4.16,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 5,
+    "word": "متجمعة",
+    "start": 4.16,
+    "end": 4.64,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 6,
+    "word": "عند",
+    "start": 4.64,
+    "end": 4.84,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 7,
+    "word": "باب",
+    "start": 4.84,
+    "end": 5.04,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 8,
+    "word": "العنبرية،",
+    "start": 5.04,
+    "end": 5.84,
+    "source": "asr",
+    "state": "mismatch"
+  },
+  {
+    "i": 9,
+    "word": "ومستنية",
+    "start": 5.84,
+    "end": 6.54,
+    "source": "asr",
+    "state": "mismatch"
+  },
+  {
+    "i": 10,
+    "word": "حاجة",
+    "start": 6.54,
+    "end": 6.86,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 11,
+    "word": "عمرها",
+    "start": 6.86,
+    "end": 7.26,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 12,
+    "word": "ما",
+    "start": 7.26,
+    "end": 7.38,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 13,
+    "word": "شافتها..",
+    "start": 7.38,
+    "end": 8.24,
+    "source": "asr",
+    "state": "mismatch"
+  },
+  {
+    "i": 14,
+    "word": "قطر.",
+    "start": 8.24,
+    "end": 8.8,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 15,
+    "word": "قطر",
+    "start": 9.34,
+    "end": 9.8,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 16,
+    "word": "جاي",
+    "start": 9.8,
+    "end": 9.96,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 17,
+    "word": "من",
+    "start": 9.96,
+    "end": 10.1,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 18,
+    "word": "دمشق.",
+    "start": 10.1,
+    "end": 11.04,
+    "source": "asr",
+    "state": "mismatch"
+  },
+  {
+    "i": 19,
+    "word": "الطريق",
+    "start": 11.04,
+    "end": 11.76,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 20,
+    "word": "اللي",
+    "start": 11.76,
+    "end": 11.86,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 21,
+    "word": "كان",
+    "start": 11.86,
+    "end": 12.0,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 22,
+    "word": "الحاج",
+    "start": 12.0,
+    "end": 12.4,
+    "source": "asr",
+    "state": "mismatch"
+  },
+  {
+    "i": 23,
+    "word": "بيقطعه",
+    "start": 12.4,
+    "end": 12.9,
+    "source": "asr",
+    "state": "mismatch"
+  },
+  {
+    "i": 24,
+    "word": "على",
+    "start": 12.9,
+    "end": 13.0,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 25,
+    "word": "الجمل",
+    "start": 13.0,
+    "end": 13.3,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 26,
+    "word": "في",
+    "start": 13.3,
+    "end": 13.46,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 27,
+    "word": "حوالي",
+    "start": 13.46,
+    "end": 13.8,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 28,
+    "word": "أربعين",
+    "start": 13.8,
+    "end": 14.08,
+    "source": "asr",
+    "state": "mismatch"
+  },
+  {
+    "i": 29,
+    "word": "يوم،",
+    "start": 14.08,
+    "end": 14.82,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 30,
+    "word": "بقى",
+    "start": 14.82,
+    "end": 15.2,
+    "source": "asr",
+    "state": "mismatch"
+  },
+  {
+    "i": 31,
+    "word": "يتقطع",
+    "start": 15.2,
+    "end": 15.5,
+    "source": "asr",
+    "state": "mismatch"
+  },
+  {
+    "i": 32,
+    "word": "في",
+    "start": 15.5,
+    "end": 15.64,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 33,
+    "word": "أربع",
+    "start": 15.64,
+    "end": 15.96,
+    "source": "asr",
+    "state": "mismatch"
+  },
+  {
+    "i": 34,
+    "word": "أو",
+    "start": 15.96,
+    "end": 16.16,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 35,
+    "word": "خمس",
+    "start": 16.16,
+    "end": 16.44,
+    "source": "asr",
+    "state": "mismatch"
+  },
+  {
+    "i": 36,
+    "word": "أيام.",
+    "start": 16.44,
+    "end": 16.8,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 37,
+    "word": "بس",
+    "start": 17.76,
+    "end": 18.24,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 38,
+    "word": "القطر",
+    "start": 18.24,
+    "end": 18.6,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 39,
+    "word": "ده",
+    "start": 18.6,
+    "end": 18.78,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 40,
+    "word": "ما",
+    "start": 18.78,
+    "end": 18.92,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 41,
+    "word": "كانش",
+    "start": 18.92,
+    "end": 19.14,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 42,
+    "word": "المفروض",
+    "start": 19.14,
+    "end": 19.48,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 43,
+    "word": "يقف",
+    "start": 19.48,
+    "end": 19.76,
+    "source": "asr",
+    "state": "mismatch"
+  },
+  {
+    "i": 44,
+    "word": "هنا.",
+    "start": 19.76,
+    "end": 20.32,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 45,
+    "word": "كان",
+    "start": 20.32,
+    "end": 20.76,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 46,
+    "word": "المفروض",
+    "start": 20.76,
+    "end": 21.2,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 47,
+    "word": "يكمّل",
+    "start": 21.2,
+    "end": 21.64,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 48,
+    "word": "لحد",
+    "start": 21.64,
+    "end": 21.86,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 49,
+    "word": "مكة.",
+    "start": 21.86,
+    "end": 22.3,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 50,
+    "word": "فإيه",
+    "start": 23.36,
+    "end": 24.06,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 51,
+    "word": "اللي",
+    "start": 24.06,
+    "end": 24.2,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 52,
+    "word": "حصل؟",
+    "start": 24.2,
+    "end": 24.55,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 53,
+    "word": "نرجع",
+    "start": 25.26,
+    "end": 25.96,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 54,
+    "word": "كام",
+    "start": 25.96,
+    "end": 26.14,
+    "source": "asr",
+    "state": "mismatch"
+  },
+  {
+    "i": 55,
+    "word": "سنة",
+    "start": 26.14,
+    "end": 26.38,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 56,
+    "word": "لورا.",
+    "start": 26.38,
+    "end": 27.1,
+    "source": "asr",
+    "state": "mismatch"
+  },
+  {
+    "i": 57,
+    "word": "الفكرة",
+    "start": 27.1,
+    "end": 27.82,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 58,
+    "word": "ما",
+    "start": 27.82,
+    "end": 27.94,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 59,
+    "word": "كانتش",
+    "start": 27.94,
+    "end": 28.2,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 60,
+    "word": "جديدة،",
+    "start": 28.2,
+    "end": 28.76,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 61,
+    "word": "اتطرحت",
+    "start": 28.76,
+    "end": 29.48,
+    "source": "asr",
+    "state": "mismatch"
+  },
+  {
+    "i": 62,
+    "word": "من",
+    "start": 29.48,
+    "end": 29.64,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 63,
+    "word": "سنة",
+    "start": 29.64,
+    "end": 29.92,
+    "source": "asr",
+    "state": "ok"
+  },
+  {
+    "i": 64,
+    "word": "1864.",
+    "start": 29.92,
+    "end": 29.98,
+    "source": "asr",
+    "state": "mismatch"
+  },
+  {
+    "i": 65,
+    "word": "لكن",
+    "start": 29.98,
+    "end": 29.981,
+    "source": "interpolated",
+    "state": "after_audio"
+  },
+  {
+    "i": 66,
+    "word": "الفلوس",
+    "start": 29.981,
+    "end": 29.982,
+    "source": "interpolated",
+    "state": "after_audio"
+  },
+  {
+    "i": 67,
+    "word": "والصعوبات",
+    "start": 29.982,
+    "end": 29.982,
+    "source": "interpolated",
+    "state": "after_audio"
+  },
+  {
+    "i": 68,
+    "word": "الفنية",
+    "start": 29.982,
+    "end": 29.983,
+    "source": "interpolated",
+    "state": "after_audio"
+  },
+  {
+    "i": 69,
+    "word": "كانت",
+    "start": 29.983,
+    "end": 29.984,
+    "source": "interpolated",
+    "state": "after_audio"
+  },
+  {
+    "i": 70,
+    "word": "بتأجلها،",
+    "start": 29.984,
+    "end": 29.985,
+    "source": "interpolated",
+    "state": "after_audio"
+  },
+  {
+    "i": 71,
+    "word": "لحد",
+    "start": 29.985,
+    "end": 29.985,
+    "source": "interpolated",
+    "state": "after_audio"
+  },
+  {
+    "i": 72,
+    "word": "ما",
+    "start": 29.985,
+    "end": 29.986,
+    "source": "interpolated",
+    "state": "after_audio"
+  },
+  {
+    "i": 73,
+    "word": "السلطان",
+    "start": 29.986,
+    "end": 29.987,
+    "source": "interpolated",
+    "state": "after_audio"
+  },
+  {
+    "i": 74,
+    "word": "عبد",
+    "start": 29.987,
+    "end": 29.988,
+    "source": "interpolated",
+    "state": "after_audio"
+  },
+  {
+    "i": 75,
+    "word": "الحميد",
+    "start": 29.988,
+    "end": 29.988,
+    "source": "interpolated",
+    "state": "after_audio"
+  },
+  {
+    "i": 76,
+    "word": "التاني",
+    "start": 29.988,
+    "end": 29.989,
+    "source": "interpolated",
+    "state": "after_audio"
+  },
+  {
+    "i": 77,
+    "word": "قرر",
+    "start": 29.989,
+    "end": 29.99,
+    "source": "interpolated",
+    "state": "after_audio"
+  },
+  {
+    "i": 78,
+    "word": "سنة",
+    "start": 29.99,
+    "end": 29.991,
+    "source": "interpolated",
+    "state": "after_audio"
+  },
+  {
+    "i": 79,
+    "word": "1900",
+    "start": 29.991,
+    "end": 29.992,
+    "source": "interpolated",
+    "state": "after_audio"
+  },
+  {
+    "i": 80,
+    "word": "إنها",
+    "start": 29.992,
+    "end": 29.992,
+    "source": "interpolated",
+    "state": "after_audio"
+  },
+  {
+    "i": 81,
+    "word": "تتنفذ.",
+    "start": 29.992,
+    "end": 29.993,
+    "source": "interpolated",
+    "state": "after_audio"
+  },
+  {
+    "i": 82,
+    "word": "الهدف",
+    "start": 29.993,
+    "end": 29.994,
+    "source": "interpolated",
+    "state": "after_audio"
+  },
+  {
+    "i": 83,
+    "word": "المعلن:",
+    "start": 29.994,
+    "end": 29.995,
+    "source": "interpolated",
+    "state": "after_audio"
+  },
+  {
+    "i": 84,
+    "word": "خدمة",
+    "start": 29.995,
+    "end": 29.995,
+    "source": "interpolated",
+    "state": "after_audio"
+  },
+  {
+    "i": 85,
+    "word": "الحجاج.",
+    "start": 29.995,
+    "end": 29.996,
+    "source": "interpolated",
+    "state": "after_audio"
+  },
+  {
+    "i": 86,
+    "word": "بس",
+    "start": 29.996,
+    "end": 29.997,
+    "source": "interpolated",
+    "state": "after_audio"
+  },
+  {
+    "i": 87,
+    "word": "ما",
+    "start": 29.997,
+    "end": 29.998,
+    "source": "interpolated",
+    "state": "after_audio"
+  },
+  {
+    "i": 88,
+    "word": "كانش",
+    "start": 29.998,
+    "end": 29.998,
+    "source": "interpolated",
+    "state": "after_audio"
+  },
+  {
+    "i": 89,
+    "word": "الهدف",
+    "start": 29.998,
+    "end": 29.999,
+    "source": "interpolated",
+    "state": "after_audio"
+  },
+  {
+    "i": 90,
+    "word": "الوحيد.",
+    "start": 29.999,
+    "end": 30.0,
+    "source": "interpolated",
+    "state": "after_audio"
+  }
+]

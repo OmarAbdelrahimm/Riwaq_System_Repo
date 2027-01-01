@@ -12,3 +12,31 @@ node_modules/
 
 __pycache__/
 *.pyc
+
+# أسرار محلية — لا تُرفع أبدًا
+.env
+.env.*
+!.env.example
+google_drive/
+
+# Phase-0 reference grabs (third-party hosted copies; not licensed assets)
+image-search/
+public/projects/*/phase0_ref/
+
+# rendered mixes (large; delivered via Drive)
+public/projects/*/audio/*.wav
+_stills.mjs
+_thumbs.mjs
+
+# E2 VO master review copy (rebuild with episode/THE_TRIAL_OF_COFFEE/phase1/build_vo.py; backup on Dropbox)
+public/projects/*/vo/*_MASTER.mp3
+public/projects/*/vo/*_MASTER_v*.mp3
+
+# Popost / Cinetic local caches (scripts/setup_media_tools.sh)
+.popost/
+
+# Third-party reference material (study only, never published or committed)
+episode/*/reference_private/
+
+# E4 full VO master (rebuildable from vo/stems via build_vo_E4.py; delivered via Drive)
+episode/E4_WHAT_THE_SAND_KEEPS/vo/E4_VO_FULL_*.mp3

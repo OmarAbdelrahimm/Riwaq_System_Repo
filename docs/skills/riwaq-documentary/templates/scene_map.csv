@@ -1,0 +1,4 @@
+n,sentences,start,end,technique,asset,source,motion,sfx,music_note,onscreen_label,rehook
+1,1-2,0.00,4.20,forensic_ken_burns,A01,Commons PD-Art,KB 1.00→1.08 ends on the dyke breach (ease .2/.8/.2/1),none (VO enters on frame 0),Sinister Cathedral bed −27,بغداد · ١٢٥٨,1
+2,3,4.20,8.10,parallax,A02,AI,FG 100→106 / BG 100→102 over 3.9 s,whoosh −15 dB lead 15 ms,same bed,إعادة تصوّر,0
+3,4,8.10,9.80,chapter_card,—,brand,SlowPush 1.00→1.04,paper rustle,silence 0.8 s then hit,الفصل الأول,0

@@ -1,0 +1,941 @@
+{
+ "vo": "/tmp/e2/E2_VO_MASTER_48k24.wav",
+ "out_dir": "/tmp/e2/mix_final",
+ "bed_lufs": -27,
+ "duck_db": 9,
+ "gap_min_s": 0.8,
+ "music": [
+  {
+   "file": "/tmp/e2/score/score_s01_night_circle.wav",
+   "start": 0.0,
+   "end": 41.1,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.1,
+   "trim_db": -0.5,
+   "label": "s01 night_circle — L1–6 ليلة مكة، الكأس تدور، المحتسب يقترب — ناي بياتي + نبض دف خافت"
+  },
+  {
+   "file": "/tmp/e2/score/score_s02_title_theme.wav",
+   "start": 41.818,
+   "end": 77.6,
+   "src_offset": 0.0,
+   "fade_in": 0.05,
+   "fade_out": 1.5,
+   "trim_db": 1.0,
+   "label": "s02 title_theme — L7–10 «المتهم… الفنجان» ضربة → ثيم القهوة (حجاز) ناي + قانون + دف مقسوم"
+  },
+  {
+   "file": "/tmp/e2/score/score_s03_sufi_night.wav",
+   "start": 76.1,
+   "end": 116.1,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 1.5,
+   "trim_db": -0.5,
+   "label": "s03 sufi_night — L11–14 حلقات الذكر في اليمن — تقسيم ناي بياتي (بلا إنشاد)"
+  },
+  {
+   "file": "/tmp/e2/score/score_s04_legend_light.wav",
+   "start": 114.6,
+   "end": 142.1,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 1.5,
+   "trim_db": 0.0,
+   "label": "s04 legend_light — L15–16 أسطورة الماعز ← «المؤكد» — عود خفيف فضولي"
+  },
+  {
+   "file": "/tmp/e2/score/score_s05_caravan.wav",
+   "start": 140.6,
+   "end": 169.9,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 1.5,
+   "trim_db": 0.0,
+   "label": "s05 caravan — L17–19 المخا ← القوافل شمالًا — إيقاع ٦/٨ + عود + ناي"
+  },
+  {
+   "file": "/tmp/e2/score/score_s06_market.wav",
+   "start": 168.4,
+   "end": 194.2,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 1.5,
+   "trim_db": 0.0,
+   "label": "s06 market — L20–22 بيوت القهوة في مكة: حديث وشطرنج — مقسوم + عود + قانون"
+  },
+  {
+   "file": "/tmp/e2/score/score_s07_council.wav",
+   "start": 192.7,
+   "end": 228.5,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 1.5,
+   "trim_db": 0.0,
+   "label": "s07 council — L23–27 خاير بك يجمع المجلس، السؤالان — وتريات منخفضة"
+  },
+  {
+   "file": "/tmp/e2/score/score_s08_testimony.wav",
+   "start": 227.0,
+   "end": 255.5,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 1.5,
+   "trim_db": 0.0,
+   "label": "s08 testimony — L28–32 الطبيبان «باردة يابسة» — أوستيناتو يتصاعد"
+  },
+  {
+   "file": "/tmp/e2/score/score_s09_lone_voice.wav",
+   "start": 254.0,
+   "end": 271.5,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.1,
+   "trim_db": -1.5,
+   "label": "s09 lone_voice — L33–35 المفتي وحده — ناي منفرد ← صمت قبل الكشف"
+  },
+  {
+   "file": "/tmp/e2/score/score_s10_ban_fire.wav",
+   "start": 272.28,
+   "end": 303.5,
+   "src_offset": 0.0,
+   "fade_in": 0.05,
+   "fade_out": 1.5,
+   "trim_db": 1.0,
+   "label": "s10 ban_fire — L36–39 المنادي: القهوة ممنوعة، حرق البن — ضربة + بلدي + نحاس"
+  },
+  {
+   "file": "/tmp/e2/score/score_s11_cairo_answer.wav",
+   "start": 302.0,
+   "end": 317.5,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.1,
+   "trim_db": 0.0,
+   "label": "s11 cairo_answer — L40–41 جواب القاهرة — وتريات + ترعيد قانون"
+  },
+  {
+   "file": "/tmp/e2/score/score_s12_zamzam.wav",
+   "start": 318.26,
+   "end": 343.4,
+   "src_offset": 0.0,
+   "fade_in": 0.05,
+   "fade_out": 1.5,
+   "trim_db": -1.0,
+   "label": "s12 zamzam — L42–45 «ومعلومٌ أن ماء زمزم…» — كشف هادئ"
+  },
+  {
+   "file": "/tmp/e2/score/score_s13_resolution.wav",
+   "start": 341.9,
+   "end": 388.8,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 1.5,
+   "trim_db": 0.0,
+   "label": "s13 resolution — L46–51 «كانت في الهيئة»، العودة علنًا، هاتوكس — الثيم دافئًا على القانون"
+  },
+  {
+   "file": "/tmp/e2/score/score_s14_unrest.wav",
+   "start": 387.3,
+   "end": 416.3,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 1.5,
+   "trim_db": 0.0,
+   "label": "s14 unrest — L52–53 ابن عراق، واعظ القاهرة — توتر يتصاعد"
+  },
+  {
+   "file": "/tmp/e2/score/score_s15_riot.wav",
+   "start": 414.8,
+   "end": 436.5,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 1.5,
+   "trim_db": 1.5,
+   "label": "s15 riot — L54–56 الهجوم على بيوت القهوة، الشارع يحكم — إيقاع كامل"
+  },
+  {
+   "file": "/tmp/e2/score/score_s16_experiment.wav",
+   "start": 435.0,
+   "end": 468.2,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 1.5,
+   "trim_db": 0.0,
+   "label": "s16 experiment — L57–60 تجربة القاضي ← «لا تُسكر» — عود + نقرات"
+  },
+  {
+   "file": "/tmp/e2/score/score_s17_news_riser.wav",
+   "start": 466.7,
+   "end": 481.5,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.6,
+   "trim_db": 0.0,
+   "label": "s17 news_riser — L61 خبر منع السلطان العثماني — تصاعد إلى إسطنبول"
+  },
+  {
+   "file": "/tmp/e2/score/score_s18_istanbul.wav",
+   "start": 480.9,
+   "end": 535.5,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 1.5,
+   "trim_db": 0.5,
+   "label": "s18 istanbul — L62–66 تحت القلعة ١٥٥٤، مكتب العرفان — قانون + ساز + دف"
+  },
+  {
+   "file": "/tmp/e2/score/score_s19_fatwa_fire.wav",
+   "start": 534.0,
+   "end": 582.2,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 1.5,
+   "trim_db": 0.0,
+   "label": "s19 fatwa_fire — L67–70 أبو السعود ← حريق ١٦٣٣ ومراد الرابع ← الرواية الليلية"
+  },
+  {
+   "file": "/tmp/e2/score/score_s20_treasury.wav",
+   "start": 580.7,
+   "end": 600.1,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 1.5,
+   "trim_db": 0.0,
+   "label": "s20 treasury — L71–72 آخر إغلاق، القهوة تكسب للخزينة — دفء ساخر"
+  },
+  {
+   "file": "/tmp/e2/score/score_s21_london.wav",
+   "start": 598.6,
+   "end": 637.5,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 1.5,
+   "trim_db": 0.0,
+   "label": "s21 london — L73–76 لندن، إعلان ١٦٧٥ — هاربسيكورد + وتريات باروك (الثيم نفسه)"
+  },
+  {
+   "file": "/tmp/e2/score/score_s22_echo.wav",
+   "start": 636.0,
+   "end": 650.7,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.1,
+   "trim_db": 0.0,
+   "label": "s22 echo — L77–78 «هل تسمع الصدى؟» — الناي يرد على الهاربسيكورد"
+  },
+  {
+   "file": "/tmp/e2/score/score_s23_ten_days.wav",
+   "start": 651.375,
+   "end": 665.4,
+   "src_offset": 0.0,
+   "fade_in": 0.05,
+   "fade_out": 1.5,
+   "trim_db": 0.0,
+   "label": "s23 ten_days — L79–80 ٨ يناير: الملك يتراجع — هاربسيكورد مشرق"
+  },
+  {
+   "file": "/tmp/e2/score/score_s24_verdict.wav",
+   "start": 663.9,
+   "end": 703.9,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 1.5,
+   "trim_db": 0.0,
+   "label": "s24 verdict — L81–85 لماذا حوكمت؟ الخوف من المكان الجديد — عودة الثيم على الناي"
+  },
+  {
+   "file": "/tmp/e2/score/score_s25_question.wav",
+   "start": 702.4,
+   "end": 720.5,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.1,
+   "trim_db": -1.5,
+   "label": "s25 question — L86–87 سؤال للمشاهد — معلّق"
+  },
+  {
+   "file": "/tmp/e2/score/score_s26_outro_theme.wav",
+   "start": 721.158,
+   "end": 730.15,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.25,
+   "trim_db": -0.5,
+   "label": "s26 outro_theme — L88–89 + شاشة النهاية (موسيقى فقط) — الثيم الافتتاحي"
+  },
+  {
+   "file": "/tmp/e2/score/score_s26_outro_theme.wav",
+   "start": 729.9,
+   "end": 745.1,
+   "src_offset": 8.742,
+   "fade_in": 0.25,
+   "fade_out": 0.1,
+   "trim_db": 2.5,
+   "label": "s26 outro_theme — L88–89 + شاشة النهاية (موسيقى فقط) — الثيم الافتتاحي [end screen lift]"
+  }
+ ],
+ "ambience": [
+  {
+   "file": "/tmp/e2/mix_final/loops/harbour_gulls_loop_18s.wav",
+   "start": 148.962,
+   "end": 165.723,
+   "lufs": -37,
+   "fade": 1.2,
+   "label": "E2-040"
+  },
+  {
+   "file": "/tmp/e2/mix_final/loops/crowd_murmur_loop_4s.wav",
+   "start": 165.723,
+   "end": 168.366,
+   "lufs": -36,
+   "fade": 1.2,
+   "label": "E2-044"
+  },
+  {
+   "file": "/tmp/e2/mix_final/loops/fire_crackle_loop_19s.wav",
+   "start": 279.969,
+   "end": 297.9,
+   "lufs": -36,
+   "fade": 1.2,
+   "label": "E2-078"
+  },
+  {
+   "file": "/tmp/e2/mix_final/loops/amb_wind_desert_loop_10s.wav",
+   "start": 293.782,
+   "end": 302.018,
+   "lufs": -38,
+   "fade": 1.2,
+   "label": "E2-082"
+  },
+  {
+   "file": "/tmp/e2/mix_final/loops/drone_tension_low_6s.wav",
+   "start": 297.9,
+   "end": 302.018,
+   "lufs": -34,
+   "fade": 1.2,
+   "label": "E2-083"
+  },
+  {
+   "file": "/tmp/e2/mix_final/loops/crowd_murmur_loop_16s.wav",
+   "start": 345.859,
+   "end": 360.303,
+   "lufs": -36,
+   "fade": 1.2,
+   "label": "E2-095"
+  },
+  {
+   "file": "/tmp/e2/mix_final/loops/drone_tension_low_12s.wav",
+   "start": 376.505,
+   "end": 387.29,
+   "lufs": -34,
+   "fade": 1.2,
+   "label": "E2-103"
+  },
+  {
+   "file": "/tmp/e2/mix_final/loops/crowd_unrest_loop_18s.wav",
+   "start": 422.722,
+   "end": 438.726,
+   "lufs": -33,
+   "fade": 1.2,
+   "label": "E2-115"
+  },
+  {
+   "file": "/tmp/e2/mix_final/loops/harbour_gulls_loop_19s.wav",
+   "start": 493.239,
+   "end": 510.937,
+   "lufs": -37,
+   "fade": 1.2,
+   "label": "E2-133"
+  },
+  {
+   "file": "/tmp/e2/mix_final/loops/fire_crackle_loop_17s.wav",
+   "start": 551.386,
+   "end": 566.636,
+   "lufs": -36,
+   "fade": 1.2,
+   "label": "E2-147"
+  },
+  {
+   "file": "/tmp/e2/mix_final/loops/crowd_murmur_loop_18s.wav",
+   "start": 643.862,
+   "end": 659.922,
+   "lufs": -36,
+   "fade": 1.2,
+   "label": "E2-172"
+  }
+ ],
+ "sfx": [
+  {
+   "file": "/tmp/e2/sfx/coffee_pour_01.wav",
+   "at": 12.358,
+   "kind": "foley",
+   "peak_db": -17,
+   "lead_ms": 0,
+   "label": "E2-004"
+  },
+  {
+   "file": "/tmp/e2/sfx/lamp_snuff_01.wav",
+   "at": 19.264,
+   "kind": "foley",
+   "peak_db": -18,
+   "lead_ms": 0,
+   "label": "E2-006"
+  },
+  {
+   "file": "/tmp/e2/sfx/quill_scratch_02.wav",
+   "at": 26.108,
+   "kind": "ink",
+   "peak_db": -21,
+   "lead_ms": 0,
+   "label": "E2-008"
+  },
+  {
+   "file": "/tmp/e2/sfx/impact_soft_low.wav",
+   "at": 41.818,
+   "kind": "impact",
+   "peak_db": -11,
+   "lead_ms": 0,
+   "label": "E2-012"
+  },
+  {
+   "file": "/tmp/e2/sfx/cup_set_wood_01.wav",
+   "at": 44.84,
+   "kind": "foley",
+   "peak_db": -12,
+   "lead_ms": 0,
+   "label": "E2-013"
+  },
+  {
+   "file": "/tmp/e2/sfx/cup_set_wood_02.wav",
+   "at": 47.513,
+   "kind": "foley",
+   "peak_db": -12,
+   "lead_ms": 0,
+   "label": "E2-014"
+  },
+  {
+   "file": "/tmp/e2/sfx/whoosh_air_01.wav",
+   "at": 51.195,
+   "kind": "whoosh",
+   "peak_db": -16,
+   "lead_ms": 15,
+   "label": "E2-015"
+  },
+  {
+   "file": "/tmp/e2/sfx/paper_rustle_short.wav",
+   "at": 59.259,
+   "kind": "paper",
+   "peak_db": -19,
+   "lead_ms": 0,
+   "label": "E2-017"
+  },
+  {
+   "file": "/tmp/e2/sfx/paper_tear_01.wav",
+   "at": 67.646,
+   "kind": "paper",
+   "peak_db": -19,
+   "lead_ms": 0,
+   "label": "E2-019"
+  },
+  {
+   "file": "/tmp/e2/sfx/reverse_swell_1s.wav",
+   "at": 71.891,
+   "kind": "riser",
+   "peak_db": -15,
+   "lead_ms": 0,
+   "label": "E2-020"
+  },
+  {
+   "file": "/tmp/e2/sfx/page_flip_01.wav",
+   "at": 76.135,
+   "kind": "paper",
+   "peak_db": -18,
+   "lead_ms": 0,
+   "label": "E2-021"
+  },
+  {
+   "file": "/tmp/e2/sfx/whoosh_deep_01.wav",
+   "at": 78.253,
+   "kind": "whoosh",
+   "peak_db": -16,
+   "lead_ms": 15,
+   "label": "E2-022"
+  },
+  {
+   "file": "/tmp/e2/sfx/cup_set_wood_01.wav",
+   "at": 98.555,
+   "kind": "foley",
+   "peak_db": -12,
+   "lead_ms": 0,
+   "label": "E2-027"
+  },
+  {
+   "file": "/tmp/e2/sfx/paper_rustle_short.wav",
+   "at": 101.726,
+   "kind": "paper",
+   "peak_db": -19,
+   "lead_ms": 0,
+   "label": "E2-028"
+  },
+  {
+   "file": "/tmp/e2/sfx/quill_scratch_01.wav",
+   "at": 110.455,
+   "kind": "ink",
+   "peak_db": -21,
+   "lead_ms": 0,
+   "label": "E2-030"
+  },
+  {
+   "file": "/tmp/e2/sfx/page_flip_02.wav",
+   "at": 118.663,
+   "kind": "paper",
+   "peak_db": -18,
+   "lead_ms": 0,
+   "label": "E2-032"
+  },
+  {
+   "file": "/tmp/e2/sfx/whoosh_air_02.wav",
+   "at": 157.513,
+   "kind": "whoosh",
+   "peak_db": -16,
+   "lead_ms": 15,
+   "label": "E2-042"
+  },
+  {
+   "file": "/tmp/e2/sfx/page_flip_01.wav",
+   "at": 168.366,
+   "kind": "paper",
+   "peak_db": -18,
+   "lead_ms": 0,
+   "label": "E2-045"
+  },
+  {
+   "file": "/tmp/e2/sfx/quill_scratch_02.wav",
+   "at": 189.504,
+   "kind": "ink",
+   "peak_db": -21,
+   "lead_ms": 0,
+   "label": "E2-051"
+  },
+  {
+   "file": "/tmp/e2/sfx/lamp_snuff_01.wav",
+   "at": 195.732,
+   "kind": "foley",
+   "peak_db": -18,
+   "lead_ms": 0,
+   "label": "E2-053"
+  },
+  {
+   "file": "/tmp/e2/sfx/typewriter_short.wav",
+   "at": 200.907,
+   "kind": "typewriter",
+   "peak_db": -19,
+   "lead_ms": 0,
+   "label": "E2-055"
+  },
+  {
+   "file": "/tmp/e2/sfx/quill_scratch_01.wav",
+   "at": 211.059,
+   "kind": "ink",
+   "peak_db": -21,
+   "lead_ms": 0,
+   "label": "E2-058"
+  },
+  {
+   "file": "/tmp/e2/sfx/page_flip_02.wav",
+   "at": 237.259,
+   "kind": "paper",
+   "peak_db": -18,
+   "lead_ms": 0,
+   "label": "E2-066"
+  },
+  {
+   "file": "/tmp/e2/sfx/impact_soft_bright.wav",
+   "at": 270.197,
+   "kind": "impact",
+   "peak_db": -11,
+   "lead_ms": 0,
+   "label": "E2-075"
+  },
+  {
+   "file": "/tmp/e2/sfx/crier_distant_01.wav",
+   "at": 272.63,
+   "kind": "voice_fx",
+   "peak_db": -20,
+   "lead_ms": 0,
+   "label": "E2-076"
+  },
+  {
+   "file": "/tmp/e2/sfx/stamp_hit_02.wav",
+   "at": 276.475,
+   "kind": "stamp",
+   "peak_db": -13,
+   "lead_ms": 0,
+   "label": "E2-077"
+  },
+  {
+   "file": "/tmp/e2/sfx/cup_set_wood_02.wav",
+   "at": 285.201,
+   "kind": "foley",
+   "peak_db": -12,
+   "lead_ms": 0,
+   "label": "E2-079"
+  },
+  {
+   "file": "/tmp/e2/sfx/seal_press_01.wav",
+   "at": 287.083,
+   "kind": "foley",
+   "peak_db": -14,
+   "lead_ms": 0,
+   "label": "E2-080"
+  },
+  {
+   "file": "/tmp/e2/sfx/whoosh_air_03.wav",
+   "at": 290.805,
+   "kind": "whoosh",
+   "peak_db": -16,
+   "lead_ms": 15,
+   "label": "E2-081"
+  },
+  {
+   "file": "/tmp/e2/sfx/page_flip_01.wav",
+   "at": 302.018,
+   "kind": "paper",
+   "peak_db": -18,
+   "lead_ms": 0,
+   "label": "E2-084"
+  },
+  {
+   "file": "/tmp/e2/sfx/paper_rustle_long.wav",
+   "at": 305.878,
+   "kind": "paper",
+   "peak_db": -19,
+   "lead_ms": 0,
+   "label": "E2-085"
+  },
+  {
+   "file": "/tmp/e2/sfx/quill_scratch_01.wav",
+   "at": 322.732,
+   "kind": "ink",
+   "peak_db": -21,
+   "lead_ms": 0,
+   "label": "E2-089"
+  },
+  {
+   "file": "/tmp/e2/sfx/cup_set_wood_01.wav",
+   "at": 337.459,
+   "kind": "foley",
+   "peak_db": -12,
+   "lead_ms": 0,
+   "label": "E2-093"
+  },
+  {
+   "file": "/tmp/e2/sfx/paper_tear_02.wav",
+   "at": 350.189,
+   "kind": "paper",
+   "peak_db": -19,
+   "lead_ms": 0,
+   "label": "E2-096"
+  },
+  {
+   "file": "/tmp/e2/sfx/page_flip_02.wav",
+   "at": 360.303,
+   "kind": "paper",
+   "peak_db": -18,
+   "lead_ms": 0,
+   "label": "E2-099"
+  },
+  {
+   "file": "/tmp/e2/sfx/whoosh_deep_02.wav",
+   "at": 380.321,
+   "kind": "whoosh",
+   "peak_db": -16,
+   "lead_ms": 15,
+   "label": "E2-104"
+  },
+  {
+   "file": "/tmp/e2/sfx/page_flip_01.wav",
+   "at": 387.29,
+   "kind": "paper",
+   "peak_db": -18,
+   "lead_ms": 0,
+   "label": "E2-106"
+  },
+  {
+   "file": "/tmp/e2/sfx/paper_rustle_short.wav",
+   "at": 394.927,
+   "kind": "paper",
+   "peak_db": -19,
+   "lead_ms": 0,
+   "label": "E2-108"
+  },
+  {
+   "file": "/tmp/e2/sfx/pottery_smash_01.wav",
+   "at": 415.125,
+   "kind": "foley",
+   "peak_db": -13,
+   "lead_ms": 0,
+   "label": "E2-113"
+  },
+  {
+   "file": "/tmp/e2/sfx/impact_soft_bright.wav",
+   "at": 431.118,
+   "kind": "impact",
+   "peak_db": -11,
+   "lead_ms": 0,
+   "label": "E2-117"
+  },
+  {
+   "file": "/tmp/e2/sfx/coffee_pour_01.wav",
+   "at": 442.773,
+   "kind": "foley",
+   "peak_db": -17,
+   "lead_ms": 0,
+   "label": "E2-120"
+  },
+  {
+   "file": "/tmp/e2/sfx/quill_scratch_02.wav",
+   "at": 450.473,
+   "kind": "ink",
+   "peak_db": -21,
+   "lead_ms": 0,
+   "label": "E2-122"
+  },
+  {
+   "file": "/tmp/e2/sfx/paper_tear_01.wav",
+   "at": 455.107,
+   "kind": "paper",
+   "peak_db": -19,
+   "lead_ms": 0,
+   "label": "E2-123"
+  },
+  {
+   "file": "/tmp/e2/sfx/page_flip_01.wav",
+   "at": 480.879,
+   "kind": "paper",
+   "peak_db": -18,
+   "lead_ms": 0,
+   "label": "E2-130"
+  },
+  {
+   "file": "/tmp/e2/sfx/whoosh_air_01.wav",
+   "at": 484.999,
+   "kind": "whoosh",
+   "peak_db": -16,
+   "lead_ms": 15,
+   "label": "E2-131"
+  },
+  {
+   "file": "/tmp/e2/sfx/paper_rustle_short.wav",
+   "at": 510.937,
+   "kind": "paper",
+   "peak_db": -19,
+   "lead_ms": 0,
+   "label": "E2-137"
+  },
+  {
+   "file": "/tmp/e2/sfx/quill_scratch_01.wav",
+   "at": 538.821,
+   "kind": "ink",
+   "peak_db": -21,
+   "lead_ms": 0,
+   "label": "E2-144"
+  },
+  {
+   "file": "/tmp/e2/sfx/cup_set_wood_02.wav",
+   "at": 543.281,
+   "kind": "foley",
+   "peak_db": -12,
+   "lead_ms": 0,
+   "label": "E2-145"
+  },
+  {
+   "file": "/tmp/e2/sfx/stamp_hit_03.wav",
+   "at": 559.725,
+   "kind": "stamp",
+   "peak_db": -13,
+   "lead_ms": 0,
+   "label": "E2-149"
+  },
+  {
+   "file": "/tmp/e2/sfx/heartbeat_62bpm.wav",
+   "at": 566.636,
+   "kind": "tension",
+   "peak_db": -16,
+   "lead_ms": 0,
+   "label": "E2-151"
+  },
+  {
+   "file": "/tmp/e2/sfx/paper_rustle_short.wav",
+   "at": 569.901,
+   "kind": "paper",
+   "peak_db": -19,
+   "lead_ms": 0,
+   "label": "E2-152"
+  },
+  {
+   "file": "/tmp/e2/sfx/coins_clink_01.wav",
+   "at": 587.423,
+   "kind": "foley",
+   "peak_db": -16,
+   "lead_ms": 0,
+   "label": "E2-157"
+  },
+  {
+   "file": "/tmp/e2/sfx/whoosh_deep_01.wav",
+   "at": 598.62,
+   "kind": "whoosh",
+   "peak_db": -16,
+   "lead_ms": 15,
+   "label": "E2-160"
+  },
+  {
+   "file": "/tmp/e2/sfx/page_flip_01.wav",
+   "at": 603.238,
+   "kind": "paper",
+   "peak_db": -18,
+   "lead_ms": 0,
+   "label": "E2-161"
+  },
+  {
+   "file": "/tmp/e2/sfx/paper_rustle_short.wav",
+   "at": 610.066,
+   "kind": "paper",
+   "peak_db": -19,
+   "lead_ms": 0,
+   "label": "E2-163"
+  },
+  {
+   "file": "/tmp/e2/sfx/page_flip_02.wav",
+   "at": 620.227,
+   "kind": "paper",
+   "peak_db": -18,
+   "lead_ms": 0,
+   "label": "E2-166"
+  },
+  {
+   "file": "/tmp/e2/sfx/typewriter_short.wav",
+   "at": 626.894,
+   "kind": "typewriter",
+   "peak_db": -19,
+   "lead_ms": 0,
+   "label": "E2-168"
+  },
+  {
+   "file": "/tmp/e2/sfx/paper_tear_02.wav",
+   "at": 636.038,
+   "kind": "paper",
+   "peak_db": -19,
+   "lead_ms": 0,
+   "label": "E2-170"
+  },
+  {
+   "file": "/tmp/e2/sfx/whoosh_air_02.wav",
+   "at": 639.95,
+   "kind": "whoosh",
+   "peak_db": -16,
+   "lead_ms": 15,
+   "label": "E2-171"
+  },
+  {
+   "file": "/tmp/e2/sfx/paper_rustle_long.wav",
+   "at": 648.394,
+   "kind": "paper",
+   "peak_db": -19,
+   "lead_ms": 0,
+   "label": "E2-173"
+  },
+  {
+   "file": "/tmp/e2/sfx/impact_soft_bright.wav",
+   "at": 655.197,
+   "kind": "impact",
+   "peak_db": -11,
+   "lead_ms": 0,
+   "label": "E2-175"
+  },
+  {
+   "file": "/tmp/e2/sfx/cup_set_wood_01.wav",
+   "at": 660.272,
+   "kind": "foley",
+   "peak_db": -12,
+   "lead_ms": 0,
+   "label": "E2-176"
+  },
+  {
+   "file": "/tmp/e2/sfx/page_flip_01.wav",
+   "at": 663.923,
+   "kind": "paper",
+   "peak_db": -18,
+   "lead_ms": 0,
+   "label": "E2-177"
+  },
+  {
+   "file": "/tmp/e2/sfx/coffee_pour_01.wav",
+   "at": 668.692,
+   "kind": "foley",
+   "peak_db": -17,
+   "lead_ms": 0,
+   "label": "E2-178"
+  },
+  {
+   "file": "/tmp/e2/sfx/paper_rustle_short.wav",
+   "at": 677.975,
+   "kind": "paper",
+   "peak_db": -19,
+   "lead_ms": 0,
+   "label": "E2-181"
+  },
+  {
+   "file": "/tmp/e2/sfx/quill_scratch_02.wav",
+   "at": 682.171,
+   "kind": "ink",
+   "peak_db": -21,
+   "lead_ms": 0,
+   "label": "E2-182"
+  },
+  {
+   "file": "/tmp/e2/sfx/paper_tear_01.wav",
+   "at": 689.852,
+   "kind": "paper",
+   "peak_db": -19,
+   "lead_ms": 0,
+   "label": "E2-184"
+  },
+  {
+   "file": "/tmp/e2/sfx/cup_set_wood_02.wav",
+   "at": 724.595,
+   "kind": "foley",
+   "peak_db": -12,
+   "lead_ms": 0,
+   "label": "E2-193"
+  }
+ ],
+ "silences": [
+  {
+   "at": 41.818,
+   "dur": 0.8
+  },
+  {
+   "at": 272.28,
+   "dur": 0.8
+  },
+  {
+   "at": 318.26,
+   "dur": 0.8
+  },
+  {
+   "at": 651.375,
+   "dur": 0.8
+  },
+  {
+   "at": 721.158,
+   "dur": 0.8
+  }
+ ],
+ "target_lufs": -14,
+ "true_peak": -1.5,
+ "note": "E2 FINAL MIX — VO voice-03 + original score (score_forge_e2) + forged SFX/ambience. −14 LUFS / TP −1.5 / 48 kHz. Music fully original (no third-party material).",
+ "tail_s": 15.1
+}

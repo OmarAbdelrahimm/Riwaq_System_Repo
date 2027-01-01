@@ -1,0 +1,201 @@
+{
+ "vo": "/tmp/e4s/mix_v2/VO_edit_v1.wav",
+ "out_dir": "/tmp/e4s/mix_v2",
+ "vo_lufs": -16.0,
+ "bed_lufs": -28,
+ "duck_db": 8,
+ "gap_min_s": 0.8,
+ "tail_s": 4.6,
+ "music": [
+  {
+   "file": "/tmp/e4s/score_v2/score_s01_hook_mystery.wav",
+   "start": 0.0,
+   "end": 45.5,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.6,
+   "trim_db": 0.0,
+   "label": "s01 hook_mystery — L1–5 الجرف، الجمال بالحجم الطبيعي، الحافة الضيقة — غموض هادئ"
+  },
+  {
+   "file": "/tmp/e4s/score_v2/score_s02_build_to_title.wav",
+   "start": 45.0,
+   "end": 83.05,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.6,
+   "trim_db": 0.0,
+   "label": "s02 build_to_title — L6–10 كيف عرف الباحثون؟ سؤالنا اليوم ← العنوان"
+  },
+  {
+   "file": "/tmp/e4s/score_v2/score_s03_investigation.wav",
+   "start": 82.62,
+   "end": 134.98,
+   "src_offset": 0.0,
+   "fade_in": 0.05,
+   "fade_out": 0.6,
+   "trim_db": 0.0,
+   "label": "s03 investigation — L11–14 الدليل الأول: الطبقة الداكنة — مؤشر لا تاريخ"
+  },
+  {
+   "file": "/tmp/e4s/score_v2/score_s04_analyst_build.wav",
+   "start": 134.48,
+   "end": 182.96,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.6,
+   "trim_db": 0.0,
+   "label": "s04 analyst_build — L15–18 عرنان، الخندق، الرمل فوق الأرجل، الأداة"
+  },
+  {
+   "file": "/tmp/e4s/score_v2/score_s05_signal_pulse.wav",
+   "start": 182.46,
+   "end": 233.2,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.6,
+   "trim_db": -1.0,
+   "label": "s05 signal_pulse — L19–22 التألق الضوئي، الموقد، ما قِيس وما قُدِّر"
+  },
+  {
+   "file": "/tmp/e4s/score_v2/score_s06_suspense.wav",
+   "start": 232.7,
+   "end": 275.38,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.6,
+   "trim_db": 0.0,
+   "label": "s06 suspense — L23–25 استنتاج الجمل الواحد، احتمال بديل، خبراء من الخارج"
+  },
+  {
+   "file": "/tmp/e4s/score_v2/score_s07_curious_pluck.wav",
+   "start": 274.88,
+   "end": 317.52,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.6,
+   "trim_db": -1.5,
+   "label": "s07 curious_pluck — L26–29 رؤوس الخيام، الخرز، الصدف — جماعات تتنقّل"
+  },
+  {
+   "file": "/tmp/e4s/score_v2/score_s08_wonder.wav",
+   "start": 317.02,
+   "end": 372.86,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.6,
+   "trim_db": 0.0,
+   "label": "s08 wonder — L30–33 الماء الموسمي والحيوانات"
+  },
+  {
+   "file": "/tmp/e4s/score_v2/score_s09_dawn.wav",
+   "start": 372.36,
+   "end": 411.16,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.6,
+   "trim_db": 0.0,
+   "label": "s09 dawn — L34–36 مطر شتوي، علامات الماء، لم تكن جنة خضراء"
+  },
+  {
+   "file": "/tmp/e4s/score_v2/score_s10_reflective.wav",
+   "start": 410.66,
+   "end": 465.06,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.6,
+   "trim_db": 0.0,
+   "label": "s10 reflective — L37–40 الفجوة وافتراض الهجرة — الدراسة تملأ جزءًا منها"
+  },
+  {
+   "file": "/tmp/e4s/score_v2/score_s11_night.wav",
+   "start": 464.56,
+   "end": 520.48,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.6,
+   "trim_db": 0.0,
+   "label": "s11 night — L41–44 أقدم من ذلك: الأثر، خل عميشان — ليست حضارة واحدة"
+  },
+  {
+   "file": "/tmp/e4s/score_v2/score_s12_memorial.wav",
+   "start": 519.98,
+   "end": 550.34,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.6,
+   "trim_db": 0.0,
+   "label": "s12 memorial — L45–46 الربع الخالي — قصير ومحدود"
+  },
+  {
+   "file": "/tmp/e4s/score_v2/score_s13_payoff.wav",
+   "start": 549.84,
+   "end": 613.46,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.6,
+   "trim_db": -0.5,
+   "label": "s13 payoff — L47–51 كيف عرفنا؟ ما تثبته الأدلة وما لا تثبته"
+  },
+  {
+   "file": "/tmp/e4s/score_v2/score_s14_reflective.wav",
+   "start": 612.96,
+   "end": 646.0,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.6,
+   "trim_db": 0.0,
+   "label": "s14 reflective — L52–53 مسار الربع الخالي، بحيرة قديمة ليست دليلًا على بشر"
+  },
+  {
+   "file": "/tmp/e4s/score_v2/score_s15_outro_theme.wav",
+   "start": 645.5,
+   "end": 681.56,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 2.5,
+   "trim_db": 0.0,
+   "label": "s15 outro_theme — L54–55 العودة إلى المِسْمى، ضوء الصباح، تلاشٍ"
+  }
+ ],
+ "ambience": [],
+ "sfx": [],
+ "silences": [],
+ "room_tone": {
+  "lufs": -46.0,
+  "seed": 4
+ },
+ "master": "limiter",
+ "target_lufs": -14.0,
+ "limit_dbtp": -1.5,
+ "music_zones": [
+  {
+   "a": 224.0,
+   "b": 268.0,
+   "db": -3.0,
+   "fade": 1.5,
+   "label": "03:44–04:28 measured vs inferred (L22–L25)"
+  },
+  {
+   "a": 437.8,
+   "b": 446.0,
+   "db": -4.0,
+   "fade": 1.2,
+   "label": "07:18 source card (L39)"
+  },
+  {
+   "a": 633.0,
+   "b": 655.0,
+   "db": -4.0,
+   "fade": 1.5,
+   "label": "10:33–10:55 dating caveat (L53 end, L54)"
+  },
+  {
+   "a": 665.6,
+   "b": 670.8,
+   "db": -4.0,
+   "fade": 1.0,
+   "label": "last question (L55) — music rises only after it"
+  }
+ ]
+}

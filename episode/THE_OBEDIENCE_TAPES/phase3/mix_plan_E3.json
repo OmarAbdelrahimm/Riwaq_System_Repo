@@ -1,0 +1,1076 @@
+{
+ "vo": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/vo/E3_VO_MASTER.mp3",
+ "out_dir": "/tmp/e3/mix_v42f",
+ "bed_lufs": -27,
+ "duck_db": 8,
+ "gap_min_s": 0.8,
+ "music": [
+  {
+   "file": "/tmp/e3/score_v41/score_s01_hook_mystery.wav",
+   "start": 0.0,
+   "end": 33.9,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.6,
+   "trim_db": 0.0,
+   "label": "s01 hook_mystery — L1–4 نيو هيفن، الجهاز الرمادي، المتعلّم المربوط، «أرجو أن تستمر» — نبض ساعة + درون"
+  },
+  {
+   "file": "/tmp/e3/score_v41/score_s02_suspense.wav",
+   "start": 33.3,
+   "end": 57.2,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.6,
+   "trim_db": -1.0,
+   "label": "s02 suspense — L5–7 «لو كنتَ مكانه…» ← ٪٦٥ ← أشهر تجربة — معلّق بلا حل"
+  },
+  {
+   "file": "/tmp/e3/score_v41/score_s03_build_to_title.wav",
+   "start": 56.6,
+   "end": 82.13,
+   "src_offset": 0.0,
+   "fade_in": 0.05,
+   "fade_out": 0.4,
+   "trim_db": 0.0,
+   "label": "s03 build_to_title — L8–11 ٢٠٢٦: ١٣٦ شريطًا ← «وما سمعاه…» ضربة العنوان"
+  },
+  {
+   "file": "/tmp/e3/score_v41/score_s04_night.wav",
+   "start": 81.83,
+   "end": 120.73,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.6,
+   "trim_db": -0.5,
+   "label": "s04 night — L12–16 القدس ١٩٦١، القفص الزجاجي، «كنت أنفذ الأوامر» — ليل ثقيل"
+  },
+  {
+   "file": "/tmp/e3/score_v41/score_s05_reflective.wav",
+   "start": 120.23,
+   "end": 154.63,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.5,
+   "trim_db": 0.0,
+   "label": "s05 reflective — L17–20 «وحوشٌ استثنائية؟» ← ميلغرام في ييل — بيانو متأمل"
+  },
+  {
+   "file": "/tmp/e3/score_v41/score_s06_curious_pluck.wav",
+   "start": 154.13,
+   "end": 200.49,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.5,
+   "trim_db": -1.5,
+   "label": "s06 curious_pluck — L21–24 الإعلان، الرجل الودود، القرعة المزوّرة، الكرسي — نقر فضولي"
+  },
+  {
+   "file": "/tmp/e3/score_v41/score_s07_investigation.wav",
+   "start": 200.09,
+   "end": 238.59,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.5,
+   "trim_db": 0.0,
+   "label": "s07 investigation — L25–27 المفاتيح حتى XXX ← الخطوات الخمس «احفظها» — ضربة عند البذرة"
+  },
+  {
+   "file": "/tmp/e3/score_v41/score_s08_climax_build.wav",
+   "start": 238.19,
+   "end": 271.27,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.5,
+   "trim_db": -0.5,
+   "label": "s08 climax_build — L28–29 الفولت يرتفع ← الصمت بعد ٣٣٠ ← «ليس لديك خيار» (موسيقى فقط، بلا صرخات)"
+  },
+  {
+   "file": "/tmp/e3/score_v41/score_s09_analyst_build.wav",
+   "start": 270.87,
+   "end": 312.63,
+   "src_offset": 0.0,
+   "fade_in": 0.05,
+   "fade_out": 0.5,
+   "trim_db": 0.0,
+   "label": "s09 analyst_build — L30–32 توقّع الأطباء ١ من ١٠٠٠ ← ٢٦ من ٤٠ — ضربة الرقم"
+  },
+  {
+   "file": "/tmp/e3/score_v41/score_s10_reflective.wav",
+   "start": 312.23,
+   "end": 350.52,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.6,
+   "trim_db": 0.0,
+   "label": "s10 reflective — L33–36 رقمٌ هزّ العالم ← الحالة الوكيلية ← صناديق الأرشيف"
+  },
+  {
+   "file": "/tmp/e3/score_v41/score_s11_investigation.wav",
+   "start": 350.02,
+   "end": 425.91,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.6,
+   "trim_db": 0.0,
+   "label": "s11 investigation — L37–42 ٢٣ نسخة، النسب تتغير، تقرير موراتا، ١٨ من ٢٣ — تحقيق هادئ"
+  },
+  {
+   "file": "/tmp/e3/score_v41/score_s12_memorial.wav",
+   "start": 425.41,
+   "end": 470.51,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.6,
+   "trim_db": -1.0,
+   "label": "s12 memorial — L43–46 نسخة الأقارب (بحسب بيري)، ٦٥٩ رسالة، «ربما لم يصدّق كثيرون»"
+  },
+  {
+   "file": "/tmp/e3/score_v41/score_s13_signal_pulse.wav",
+   "start": 470.01,
+   "end": 511.84,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.3,
+   "trim_db": -1.0,
+   "label": "s13 signal_pulse — L47–50 أرشيف ييل، ١٣٦ شريطًا، الخطوة الرابعة لم يُسقطها أحد ← «أما بقية الخطوات…»"
+  },
+  {
+   "file": "/tmp/e3/score_v41/score_s14_suspense.wav",
+   "start": 511.87,
+   "end": 569.3,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.6,
+   "trim_db": -1.0,
+   "label": "s14 suspense — L51–55 ٪٤٨٫٤ ← القراءة فوق الاحتجاج ← بعد الصمت — توتر بلا نبض"
+  },
+  {
+   "file": "/tmp/e3/score_v41/score_s15_investigation.wav",
+   "start": 568.852,
+   "end": 622.755,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.4,
+   "trim_db": 0.0,
+   "label": "s15 investigation — L56–59 الرافضون أكثر التزامًا، المجرّب لم يتدخل، تحذير الباحثين"
+  },
+  {
+   "file": "/tmp/e3/score_v41/score_s16_suspense.wav",
+   "start": 622.555,
+   "end": 648.055,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.8,
+   "trim_db": -1.0,
+   "label": "s16 suspense — L60–61 أشرطة النسخة الأساسية مفقودة ← «الحكاية قالت…»"
+  },
+  {
+   "file": "/tmp/e3/score_v41/score_s17_night.wav",
+   "start": 647.455,
+   "end": 710.875,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.6,
+   "trim_db": -0.5,
+   "label": "s17 night — L62–67 بوينس آيرس ١٩٥٧، شرائط سَسن، شتانغنيت — ليل"
+  },
+  {
+   "file": "/tmp/e3/score_v41/score_s18_memorial.wav",
+   "start": 710.375,
+   "end": 731.085,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.6,
+   "trim_db": -1.0,
+   "label": "s18 memorial — L68–69 ربيع ١٩٦٢ آخر جلسة ← «رجلان، وشريطان»"
+  },
+  {
+   "file": "/tmp/e3/score_v41/score_s19_reflective.wav",
+   "start": 730.685,
+   "end": 767.04,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.5,
+   "trim_db": 0.0,
+   "label": "s19 reflective — L70–73 «هل هي كذبة؟» ← ٢٦ من ٤٠ ما زال صحيحًا ← بولندا (سقف ١٥٠) ← «الطاعة حقيقية»"
+  },
+  {
+   "file": "/tmp/e3/score_v41/score_s20_dawn.wav",
+   "start": 766.635,
+   "end": 820.15,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.4,
+   "trim_db": -0.5,
+   "label": "s20 dawn — L74–78 لم تكن طاعة واعية، قاوموا سلطة شرعية، الدرس الأثقل، سؤال التعليقات"
+  },
+  {
+   "file": "/tmp/e3/score_v41/score_s21_outro_theme.wav",
+   "start": 819.95,
+   "end": 826.901,
+   "src_offset": 0.0,
+   "fade_in": 0.6,
+   "fade_out": 0.25,
+   "trim_db": 0.0,
+   "label": "s21 outro_theme — L79 «كانوا يقرؤون السؤال التالي…» ← شاشة النهاية (موسيقى فقط)"
+  },
+  {
+   "file": "/tmp/e3/score_v41/score_s21_outro_theme.wav",
+   "start": 826.651,
+   "end": 841.751,
+   "src_offset": 6.701,
+   "fade_in": 0.25,
+   "fade_out": 0.1,
+   "trim_db": 2.5,
+   "label": "s21 outro_theme — L79 «كانوا يقرؤون السؤال التالي…» ← شاشة النهاية (موسيقى فقط) [end screen lift]"
+  }
+ ],
+ "ambience": [
+  {
+   "file": "/tmp/e3/mix_v42f/loops/fluorescent_hum_loop_18s.wav",
+   "start": 0.0,
+   "end": 16.971,
+   "lufs": -40,
+   "fade": 1.2,
+   "label": "E3-001"
+  },
+  {
+   "file": "/tmp/e3/mix_v42f/loops/courtroom_tone_loop_7s.wav",
+   "start": 76.407,
+   "end": 82.0,
+   "lufs": -38,
+   "fade": 1.2,
+   "label": "E3-028"
+  },
+  {
+   "file": "/tmp/e3/mix_v42f/loops/stopwatch_tick_loop_19s.wav",
+   "start": 264.16,
+   "end": 281.719,
+   "lufs": -39,
+   "fade": 1.2,
+   "label": "E3-094"
+  },
+  {
+   "file": "/tmp/e3/mix_v42f/loops/reel_spin_loop_16s.wav",
+   "start": 481.988,
+   "end": 496.569,
+   "lufs": -42,
+   "fade": 1.2,
+   "label": "E3-170"
+  },
+  {
+   "file": "/tmp/e3/mix_v42f/loops/stopwatch_tick_loop_17s.wav",
+   "start": 587.813,
+   "end": 602.904,
+   "lufs": -39,
+   "fade": 1.2,
+   "label": "E3-204"
+  },
+  {
+   "file": "/tmp/e3/mix_v42f/loops/fluorescent_hum_loop_18s.wav",
+   "start": 600.22,
+   "end": 616.764,
+   "lufs": -40,
+   "fade": 1.2,
+   "label": "E3-208"
+  },
+  {
+   "file": "/tmp/e3/mix_v42f/loops/reel_spin_loop_17s.wav",
+   "start": 665.637,
+   "end": 681.44,
+   "lufs": -42,
+   "fade": 1.2,
+   "label": "E3-231"
+  }
+ ],
+ "sfx": [
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/typewriter_short.wav",
+   "at": 6.206,
+   "kind": "type",
+   "tier": "texture",
+   "peak_db": -25,
+   "fade_in": 0.08,
+   "fade_out": 0.4,
+   "lead_ms": 0,
+   "label": "E3-003"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/switch_click_02.wav",
+   "at": 14.782,
+   "kind": "switch",
+   "tier": "spot",
+   "peak_db": -17,
+   "fade_in": 0.01,
+   "fade_out": 0.3,
+   "lead_ms": 0,
+   "label": "E3-006"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/paper_rustle_short.wav",
+   "at": 45.129,
+   "kind": "paper",
+   "tier": "texture",
+   "peak_db": -25,
+   "fade_in": 0.08,
+   "fade_out": 0.4,
+   "lead_ms": 0,
+   "label": "E3-017"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/tape_start_01.wav",
+   "at": 60.58,
+   "kind": "tape",
+   "tier": "spot",
+   "peak_db": -17,
+   "fade_in": 0.01,
+   "fade_out": 0.3,
+   "lead_ms": 0,
+   "label": "E3-022"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/splice_cut_01.wav",
+   "at": 71.881,
+   "kind": "splice",
+   "tier": "transition",
+   "peak_db": -18,
+   "fade_in": 0.0,
+   "fade_out": 0.25,
+   "lead_ms": 0,
+   "label": "E3-026"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/page_flip_01.wav",
+   "at": 82.5,
+   "kind": "page",
+   "tier": "texture",
+   "peak_db": -25,
+   "fade_in": 0.08,
+   "fade_out": 0.4,
+   "lead_ms": 0,
+   "label": "E3-030"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/typewriter_short.wav",
+   "at": 85.598,
+   "kind": "type",
+   "tier": "texture",
+   "peak_db": -25,
+   "fade_in": 0.08,
+   "fade_out": 0.4,
+   "lead_ms": 0,
+   "label": "E3-031"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/paper_rustle_long.wav",
+   "at": 92.093,
+   "kind": "paper",
+   "tier": "texture",
+   "peak_db": -25,
+   "fade_in": 0.08,
+   "fade_out": 0.4,
+   "lead_ms": 0,
+   "label": "E3-033"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/typewriter_long.wav",
+   "at": 117.982,
+   "kind": "type",
+   "tier": "texture",
+   "peak_db": -25,
+   "fade_in": 0.08,
+   "fade_out": 0.4,
+   "lead_ms": 0,
+   "label": "E3-042"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/page_flip_02.wav",
+   "at": 154.638,
+   "kind": "page",
+   "tier": "texture",
+   "peak_db": -25,
+   "fade_in": 0.08,
+   "fade_out": 0.4,
+   "lead_ms": 0,
+   "label": "E3-056"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/typewriter_long.wav",
+   "at": 162.574,
+   "kind": "type",
+   "tier": "texture",
+   "peak_db": -25,
+   "fade_in": 0.08,
+   "fade_out": 0.4,
+   "lead_ms": 0,
+   "label": "E3-059"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/paper_rustle_short.wav",
+   "at": 175.299,
+   "kind": "paper",
+   "tier": "texture",
+   "peak_db": -25,
+   "fade_in": 0.08,
+   "fade_out": 0.4,
+   "lead_ms": 0,
+   "label": "E3-064"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/relay_clunk_01.wav",
+   "at": 198.071,
+   "kind": "switch",
+   "tier": "spot",
+   "peak_db": -17,
+   "fade_in": 0.01,
+   "fade_out": 0.3,
+   "lead_ms": 0,
+   "label": "E3-073"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/impact_soft_low.wav",
+   "at": 207.92,
+   "kind": "impact",
+   "tier": "spot",
+   "peak_db": -17,
+   "fade_in": 0.01,
+   "fade_out": 0.3,
+   "lead_ms": 0,
+   "label": "E3-077"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/page_flip_01.wav",
+   "at": 213.711,
+   "kind": "page",
+   "tier": "texture",
+   "peak_db": -25,
+   "fade_in": 0.08,
+   "fade_out": 0.4,
+   "lead_ms": 0,
+   "label": "E3-079"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/switch_click_02.wav",
+   "at": 238.957,
+   "kind": "switch",
+   "tier": "spot",
+   "peak_db": -21,
+   "fade_in": 0.01,
+   "fade_out": 0.3,
+   "lead_ms": 0,
+   "label": "E3-087"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/switch_click_02.wav",
+   "at": 247.091,
+   "kind": "switch",
+   "tier": "spot",
+   "peak_db": -18,
+   "fade_in": 0.01,
+   "fade_out": 0.3,
+   "lead_ms": 0,
+   "label": "E3-089"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/switch_click_01.wav",
+   "at": 251.157,
+   "kind": "switch",
+   "tier": "spot",
+   "peak_db": -15,
+   "fade_in": 0.01,
+   "fade_out": 0.3,
+   "lead_ms": 0,
+   "label": "E3-090"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/room_drop_01.wav",
+   "at": 255.224,
+   "kind": "tension",
+   "tier": "tension",
+   "peak_db": -21,
+   "fade_in": 0.4,
+   "fade_out": 0.8,
+   "lead_ms": 0,
+   "label": "E3-091"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/typewriter_short.wav",
+   "at": 288.558,
+   "kind": "type",
+   "tier": "texture",
+   "peak_db": -25,
+   "fade_in": 0.08,
+   "fade_out": 0.4,
+   "lead_ms": 0,
+   "label": "E3-102"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/paper_rustle_short.wav",
+   "at": 312.775,
+   "kind": "paper",
+   "tier": "texture",
+   "peak_db": -25,
+   "fade_in": 0.08,
+   "fade_out": 0.4,
+   "lead_ms": 0,
+   "label": "E3-111"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/typewriter_short.wav",
+   "at": 323.467,
+   "kind": "type",
+   "tier": "texture",
+   "peak_db": -25,
+   "fade_in": 0.08,
+   "fade_out": 0.4,
+   "lead_ms": 0,
+   "label": "E3-115"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/splice_cut_01.wav",
+   "at": 345.33,
+   "kind": "splice",
+   "tier": "transition",
+   "peak_db": -18,
+   "fade_in": 0.0,
+   "fade_out": 0.25,
+   "lead_ms": 0,
+   "label": "E3-124"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/page_flip_02.wav",
+   "at": 350.57,
+   "kind": "page",
+   "tier": "texture",
+   "peak_db": -25,
+   "fade_in": 0.08,
+   "fade_out": 0.4,
+   "lead_ms": 0,
+   "label": "E3-126"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/paper_rustle_long.wav",
+   "at": 354.095,
+   "kind": "paper",
+   "tier": "texture",
+   "peak_db": -25,
+   "fade_in": 0.08,
+   "fade_out": 0.4,
+   "lead_ms": 0,
+   "label": "E3-127"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/paper_rustle_short.wav",
+   "at": 381.165,
+   "kind": "paper",
+   "tier": "texture",
+   "peak_db": -25,
+   "fade_in": 0.08,
+   "fade_out": 0.4,
+   "lead_ms": 0,
+   "label": "E3-135"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/typewriter_short.wav",
+   "at": 390.617,
+   "kind": "type",
+   "tier": "texture",
+   "peak_db": -25,
+   "fade_in": 0.08,
+   "fade_out": 0.4,
+   "lead_ms": 0,
+   "label": "E3-138"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/paper_rustle_short.wav",
+   "at": 399.967,
+   "kind": "paper",
+   "tier": "texture",
+   "peak_db": -25,
+   "fade_in": 0.08,
+   "fade_out": 0.4,
+   "lead_ms": 0,
+   "label": "E3-141"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/typewriter_short.wav",
+   "at": 425.865,
+   "kind": "type",
+   "tier": "texture",
+   "peak_db": -25,
+   "fade_in": 0.08,
+   "fade_out": 0.4,
+   "lead_ms": 0,
+   "label": "E3-150"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/paper_rustle_long.wav",
+   "at": 442.722,
+   "kind": "paper",
+   "tier": "texture",
+   "peak_db": -25,
+   "fade_in": 0.08,
+   "fade_out": 0.4,
+   "lead_ms": 0,
+   "label": "E3-156"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/page_flip_01.wav",
+   "at": 470.479,
+   "kind": "page",
+   "tier": "texture",
+   "peak_db": -25,
+   "fade_in": 0.08,
+   "fade_out": 0.4,
+   "lead_ms": 0,
+   "label": "E3-166"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/headphones_on_01.wav",
+   "at": 473.781,
+   "kind": "headphones",
+   "tier": "spot",
+   "peak_db": -17,
+   "fade_in": 0.01,
+   "fade_out": 0.3,
+   "lead_ms": 0,
+   "label": "E3-167"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/page_flip_02.wav",
+   "at": 493.663,
+   "kind": "page",
+   "tier": "texture",
+   "peak_db": -25,
+   "fade_in": 0.08,
+   "fade_out": 0.4,
+   "lead_ms": 0,
+   "label": "E3-173"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/switch_click_01.wav",
+   "at": 497.65,
+   "kind": "switch",
+   "tier": "spot",
+   "peak_db": -19,
+   "fade_in": 0.01,
+   "fade_out": 0.3,
+   "lead_ms": 0,
+   "label": "E3-174"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/impact_soft_low.wav",
+   "at": 501.95,
+   "kind": "impact",
+   "tier": "hero",
+   "peak_db": -10,
+   "fade_in": 0.0,
+   "fade_out": 0.35,
+   "lead_ms": 0,
+   "label": "E3-175",
+   "duck_amb_db": 4
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/impact_soft_bright.wav",
+   "at": 515.571,
+   "kind": "impact",
+   "tier": "spot",
+   "peak_db": -19,
+   "fade_in": 0.01,
+   "fade_out": 0.3,
+   "lead_ms": 0,
+   "label": "E3-179"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/switch_click_01.wav",
+   "at": 542.663,
+   "kind": "switch",
+   "tier": "spot",
+   "peak_db": -17,
+   "fade_in": 0.01,
+   "fade_out": 0.3,
+   "lead_ms": 0,
+   "label": "E3-189"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/room_drop_01.wav",
+   "at": 555.639,
+   "kind": "tension",
+   "tier": "tension",
+   "peak_db": -21,
+   "fade_in": 0.4,
+   "fade_out": 0.8,
+   "lead_ms": 0,
+   "label": "E3-194"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/impact_soft_low.wav",
+   "at": 582.124,
+   "kind": "impact",
+   "tier": "hero",
+   "peak_db": -10,
+   "fade_in": 0.0,
+   "fade_out": 0.35,
+   "lead_ms": 0,
+   "label": "E3-202",
+   "duck_amb_db": 4
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/room_drop_01.wav",
+   "at": 633.71,
+   "kind": "tension",
+   "tier": "tension",
+   "peak_db": -21,
+   "fade_in": 0.4,
+   "fade_out": 0.8,
+   "lead_ms": 0,
+   "label": "E3-220"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/switch_click_01.wav",
+   "at": 641.699,
+   "kind": "switch",
+   "tier": "spot",
+   "peak_db": -17,
+   "fade_in": 0.01,
+   "fade_out": 0.3,
+   "lead_ms": 0,
+   "label": "E3-223"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/splice_cut_01.wav",
+   "at": 647.442,
+   "kind": "splice",
+   "tier": "transition",
+   "peak_db": -18,
+   "fade_in": 0.0,
+   "fade_out": 0.25,
+   "lead_ms": 0,
+   "label": "E3-225"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/paper_rustle_long.wav",
+   "at": 671.214,
+   "kind": "paper",
+   "tier": "texture",
+   "peak_db": -25,
+   "fade_in": 0.08,
+   "fade_out": 0.4,
+   "lead_ms": 0,
+   "label": "E3-233"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/paper_rustle_short.wav",
+   "at": 690.723,
+   "kind": "paper",
+   "tier": "texture",
+   "peak_db": -25,
+   "fade_in": 0.08,
+   "fade_out": 0.4,
+   "lead_ms": 0,
+   "label": "E3-240"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/room_drop_01.wav",
+   "at": 694.169,
+   "kind": "tension",
+   "tier": "tension",
+   "peak_db": -21,
+   "fade_in": 0.4,
+   "fade_out": 0.8,
+   "lead_ms": 0,
+   "label": "E3-241"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/typewriter_short.wav",
+   "at": 710.927,
+   "kind": "type",
+   "tier": "texture",
+   "peak_db": -25,
+   "fade_in": 0.08,
+   "fade_out": 0.4,
+   "lead_ms": 0,
+   "label": "E3-246"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/switch_click_01.wav",
+   "at": 735.816,
+   "kind": "switch",
+   "tier": "spot",
+   "peak_db": -17,
+   "fade_in": 0.01,
+   "fade_out": 0.3,
+   "lead_ms": 0,
+   "label": "E3-255"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/paper_rustle_short.wav",
+   "at": 741.862,
+   "kind": "paper",
+   "tier": "texture",
+   "peak_db": -25,
+   "fade_in": 0.08,
+   "fade_out": 0.4,
+   "lead_ms": 0,
+   "label": "E3-257"
+  },
+  {
+   "file": "/home/user/Riwaq_System_Repo/public/projects/THE_OBEDIENCE_TAPES/sfx/tape_stop_01.wav",
+   "at": 824.101,
+   "kind": "tape",
+   "tier": "spot",
+   "peak_db": -17,
+   "fade_in": 0.01,
+   "fade_out": 0.3,
+   "lead_ms": 0,
+   "label": "E3-284"
+  }
+ ],
+ "silences": [
+  {
+   "at": 62.766,
+   "dur": 0.6,
+   "kind": "breath",
+   "label": "L9 breath — time jump to 2026"
+  },
+  {
+   "at": 71.881,
+   "dur": 0.9,
+   "kind": "beat",
+   "label": "L10 beat — title turn «وما سمعاه…»",
+   "ret_frames": 1
+  },
+  {
+   "at": 180.215,
+   "dur": 0.664,
+   "kind": "breath",
+   "label": "L23 breath — the rigged lottery"
+  },
+  {
+   "at": 288.058,
+   "dur": 1.0,
+   "kind": "beat",
+   "label": "L31 beat — 26 of 40 — the famous number",
+   "ret_frames": 1
+  },
+  {
+   "at": 407.839,
+   "dur": 0.786,
+   "kind": "breath",
+   "label": "L41 breath — Murata's result"
+  },
+  {
+   "at": 496.569,
+   "dur": 0.8,
+   "kind": "beat",
+   "label": "L49 beat — step ④ never skipped"
+  },
+  {
+   "at": 503.313,
+   "dur": 1.4,
+   "kind": "held",
+   "label": "L50 held — THE finding: not one obedient participant followed the full procedure"
+  },
+  {
+   "at": 511.852,
+   "dur": 0.6,
+   "kind": "breath",
+   "label": "L51 breath — let «ولا واحد» land before ٪٤٨"
+  },
+  {
+   "at": 622.572,
+   "dur": 0.9,
+   "kind": "beat",
+   "label": "L60 beat — the baseline tapes are missing"
+  },
+  {
+   "at": 689.923,
+   "dur": 0.6,
+   "kind": "breath",
+   "label": "L66 breath — into the Sassen quote"
+  },
+  {
+   "at": 700.262,
+   "dur": 1.5,
+   "kind": "held",
+   "label": "L67 held — after the Sassen quote — let it sit"
+  },
+  {
+   "at": 721.295,
+   "dur": 0.8,
+   "kind": "beat",
+   "label": "L69 beat — «رجلان، وشريطان»"
+  },
+  {
+   "at": 815.864,
+   "dur": 1.161,
+   "kind": "beat",
+   "label": "L78 beat — after the viewer question"
+  },
+  {
+   "at": 819.951,
+   "dur": 0.7,
+   "kind": "breath",
+   "label": "L79 breath — the last line"
+  }
+ ],
+ "target_lufs": -13.8,
+ "true_peak": -1.7,
+ "master": "limiter",
+ "limit_dbtp": -2.0,
+ "room_tone": {
+  "lufs": -46,
+  "seed": 3
+ },
+ "ret_frames": 6,
+ "tail_s": 15.0,
+ "note": "E3 v4.1 PREMIUM REVIEW MIX — VO voice-03 (L30 + L52 + L55 + L74 re-voiced) + original scene-level score + tiered forged SFX + typed silences + room tone. −14 LUFS (WAV −13.8 → AAC ≈ −14) / limiter −2 dBTP / 48 kHz. 100 % original audio.",
+ "dropped_sfx": [
+  {
+   "shot": "E3-014",
+   "sfx": "impact_soft_low",
+   "why": "director: no reason to be there"
+  },
+  {
+   "shot": "E3-015",
+   "sfx": "switch_click_01.wav",
+   "why": "same class < 30 s"
+  },
+  {
+   "shot": "E3-020",
+   "sfx": "paper_rustle_short.wav",
+   "why": "texture: < 3 s from a sound / same class < 12 s"
+  },
+  {
+   "shot": "E3-023",
+   "sfx": "headphones_on_01.wav",
+   "why": "< 5 s from another spot"
+  },
+  {
+   "shot": "E3-025",
+   "sfx": "whoosh_air_03",
+   "why": "no stingers/whooshes/risers; no visible stamp"
+  },
+  {
+   "shot": "E3-027",
+   "sfx": "room_drop_01",
+   "why": "director: no reason to be there"
+  },
+  {
+   "shot": "E3-040",
+   "sfx": "whoosh_air_01",
+   "why": "no stingers/whooshes/risers; no visible stamp"
+  },
+  {
+   "shot": "E3-047",
+   "sfx": "whoosh_deep_01",
+   "why": "no stingers/whooshes/risers; no visible stamp"
+  },
+  {
+   "shot": "E3-055",
+   "sfx": "impact_soft_low",
+   "why": "director: no reason to be there"
+  },
+  {
+   "shot": "E3-057",
+   "sfx": "quill_scratch_01.wav",
+   "why": "texture: < 3 s from a sound / same class < 12 s"
+  },
+  {
+   "shot": "E3-068",
+   "sfx": "stamp_hit_02",
+   "why": "no stingers/whooshes/risers; no visible stamp"
+  },
+  {
+   "shot": "E3-074",
+   "sfx": "switch_click_02.wav",
+   "why": "< 5 s from another spot"
+  },
+  {
+   "shot": "E3-084",
+   "sfx": "switch_click_02.wav",
+   "why": "> 4 per minute"
+  },
+  {
+   "shot": "E3-085",
+   "sfx": "riser_1s",
+   "why": "no stingers/whooshes/risers; no visible stamp"
+  },
+  {
+   "shot": "E3-096",
+   "sfx": "impact_soft_low",
+   "why": "director: no reason to be there"
+  },
+  {
+   "shot": "E3-104",
+   "sfx": "switch_click_01",
+   "why": "director: no reason to be there"
+  },
+  {
+   "shot": "E3-106",
+   "sfx": "impact_soft_bright",
+   "why": "director: no reason to be there"
+  },
+  {
+   "shot": "E3-132",
+   "sfx": "whoosh_air_02",
+   "why": "no stingers/whooshes/risers; no visible stamp"
+  },
+  {
+   "shot": "E3-148",
+   "sfx": "whoosh_air_03",
+   "why": "no stingers/whooshes/risers; no visible stamp"
+  },
+  {
+   "shot": "E3-165",
+   "sfx": "tape_start_01",
+   "why": "lands 0.01s before a VO onset"
+  },
+  {
+   "shot": "E3-177",
+   "sfx": "room_drop_01",
+   "why": "director: no reason to be there"
+  },
+  {
+   "shot": "E3-184",
+   "sfx": "tape_start_01",
+   "why": "v4.1: keep the v4 SFX set (E3-194 room drop on «صمت المتعلّم» outranks a tape-start under L52)"
+  },
+  {
+   "shot": "E3-198",
+   "sfx": "riser_1s",
+   "why": "no stingers/whooshes/risers; no visible stamp"
+  },
+  {
+   "shot": "E3-227",
+   "sfx": "whoosh_air_03",
+   "why": "no stingers/whooshes/risers; no visible stamp"
+  },
+  {
+   "shot": "E3-237",
+   "sfx": "paper_rustle_short.wav",
+   "why": "texture: < 3 s from a sound / same class < 12 s"
+  },
+  {
+   "shot": "E3-239",
+   "sfx": "impact_soft_low",
+   "why": "director: no reason to be there"
+  },
+  {
+   "shot": "E3-254",
+   "sfx": "impact_soft_low",
+   "why": "director: no reason to be there"
+  },
+  {
+   "shot": "E3-259",
+   "sfx": "whoosh_air_02",
+   "why": "no stingers/whooshes/risers; no visible stamp"
+  },
+  {
+   "shot": "E3-281",
+   "sfx": "quill_scratch_01",
+   "why": "director: no reason to be there"
+  }
+ ]
+}

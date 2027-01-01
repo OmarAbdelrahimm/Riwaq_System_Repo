@@ -1,0 +1,117 @@
+{
+ "vo_end": 826.651,
+ "silences": [
+  {
+   "line": 9,
+   "kind": "breath",
+   "why": "time jump to 2026",
+   "gap_start": 62.166,
+   "at": 62.766,
+   "dur": 0.6
+  },
+  {
+   "line": 10,
+   "kind": "beat",
+   "why": "title turn «وما سمعاه…»",
+   "gap_start": 70.981,
+   "at": 71.881,
+   "dur": 0.9
+  },
+  {
+   "line": 23,
+   "kind": "breath",
+   "why": "the rigged lottery",
+   "gap_start": 179.551,
+   "at": 180.215,
+   "dur": 0.664
+  },
+  {
+   "line": 31,
+   "kind": "beat",
+   "why": "26 of 40 — the famous number",
+   "gap_start": 287.058,
+   "at": 288.058,
+   "dur": 1.0
+  },
+  {
+   "line": 41,
+   "kind": "breath",
+   "why": "Murata's result",
+   "gap_start": 407.053,
+   "at": 407.839,
+   "dur": 0.786
+  },
+  {
+   "line": 49,
+   "kind": "beat",
+   "why": "step ④ never skipped",
+   "gap_start": 495.769,
+   "at": 496.569,
+   "dur": 0.8
+  },
+  {
+   "line": 50,
+   "kind": "held",
+   "why": "THE finding: not one obedient participant followed the full procedure",
+   "gap_start": 501.913,
+   "at": 503.313,
+   "dur": 1.4
+  },
+  {
+   "line": 51,
+   "kind": "breath",
+   "why": "let «ولا واحد» land before ٪٤٨",
+   "gap_start": 511.252,
+   "at": 511.852,
+   "dur": 0.6
+  },
+  {
+   "line": 60,
+   "kind": "beat",
+   "why": "the baseline tapes are missing",
+   "gap_start": 621.672,
+   "at": 622.572,
+   "dur": 0.9
+  },
+  {
+   "line": 66,
+   "kind": "breath",
+   "why": "into the Sassen quote",
+   "gap_start": 689.323,
+   "at": 689.923,
+   "dur": 0.6
+  },
+  {
+   "line": 67,
+   "kind": "held",
+   "why": "after the Sassen quote — let it sit",
+   "gap_start": 698.762,
+   "at": 700.262,
+   "dur": 1.5
+  },
+  {
+   "line": 69,
+   "kind": "beat",
+   "why": "«رجلان، وشريطان»",
+   "gap_start": 720.495,
+   "at": 721.295,
+   "dur": 0.8
+  },
+  {
+   "line": 78,
+   "kind": "beat",
+   "why": "after the viewer question",
+   "gap_start": 814.703,
+   "at": 815.864,
+   "dur": 1.161
+  },
+  {
+   "line": 79,
+   "kind": "breath",
+   "why": "the last line",
+   "gap_start": 819.251,
+   "at": 819.951,
+   "dur": 0.7
+  }
+ ]
+}

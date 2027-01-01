@@ -1,0 +1,4 @@
+faster-whisper==1.2.1
+# av 14+ removed the metadata_errors argument that faster-whisper 1.2.1 passes to av.open()
+av==13.1.0
+num2words==0.5.14

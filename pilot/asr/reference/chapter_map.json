@@ -1,0 +1,32 @@
+[
+ {
+  "part": "ch1",
+  "source": "الفصل الاول.wav",
+  "start": 0.0,
+  "end": 78.22
+ },
+ {
+  "part": "ch2",
+  "source": "الفصل الثاني.wav",
+  "start": 78.82,
+  "end": 138.44
+ },
+ {
+  "part": "ch3",
+  "source": "الفصل الثالث.wav",
+  "start": 139.04,
+  "end": 198.3
+ },
+ {
+  "part": "ch4",
+  "source": "ch4",
+  "start": 198.9,
+  "end": 275.0
+ },
+ {
+  "part": "ch5",
+  "source": "ch5",
+  "start": 275.0,
+  "end": 329.99
+ }
+]
