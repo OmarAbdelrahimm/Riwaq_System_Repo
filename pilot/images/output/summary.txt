@@ -1,18 +1,18 @@
 Unique Commons files found: 893
 Imageinfo missing: 0
-Accepted (licence + creator + no restrictions + topic): 644
+Accepted (licence + creator + no restrictions + topic): 642
 Downloaded: 190 of 190 selected
-Small (short side < 1080): 107
+Small (short side < 1080): 108
 Modern or undated flagged: 110
 Contact sheets: 5
 LOC hits (manual only, not downloaded): 50; LOC errors: ['hejaz railway: TimeoutError: The read operation timed out']
 Failed queries (exact error): none
 Rejection reasons (count):
-  مقبولة لكن فوق حد التنزيل الإضافي (120): 239
+  مقبولة لكن فوق حد التنزيل الإضافي (120): 237
   تكرار: 215
-  مفيش كلمة مرتبطة بالموضوع في الاسم أو الوصف: 136
-  نوع الملف غير مدعوم: 109
-  رخصة غير مقبولة: 55
+  مفيش كلمة مرتبطة بالموضوع في الاسم أو الوصف: 137
+  نوع الملف غير مدعوم: 111
+  رخصة غير مقبولة: 56
   رخصة CC ومصور غير مُسمّى: 30
   سبب PD غير موضح في صفحة الملف: 4
   فيه قيود: 4
@@ -42,4 +42,4 @@ Queries:
   search: Medina railway station: 50
   search: Hajj pilgrims train: 37
   search: Young Turks 1908 revolution: 50
-  search: Haramain high speed railway: 13
+  search: Haramain high speed railway: 14

@@ -8,7 +8,6 @@
 - S16 · #004 · File:Wadi Rum railway track, Hejaz railway, Jordan.jpg · Vyacheslav Argenberg · CC BY 4.0 · ©  Vyacheslav Argenberg · MODERN-1950+ | صورة حديثة
 - S19 · #024 · File:Medina Railway Station 2016.jpg · الدبوني · CC BY-SA 4.0 · الدبوني, CC BY-SA 4.0 · MODERN-1950+ | صورة حديثة
 - S26 · #038 · File:Declaration of the 1908 Revolution in Ottoman Empire.png · Charles Roden Buxton · Public domain · Public domain (PD-old-1923) · SMALL
-- S28,43 · #010 · File:Medina Railroad Museum - 20220720 - 02 - restored station office.jpg · Andre Carrotflower · CC BY-SA 4.0 · Andre Carrotflower, CC BY-SA 4.0 · MODERN-1950+ | صورة حديثة
 - S32,34 · #017 · File:Faisal and T E Lawrence and the Arab Revolt 1916 - 1918 Q58739 (cropped).jpg · Lawrence, Thomas Edward · Public domain · Public domain (PD-Scan) · SMALL
 - S32 · #012 · File:Sharif Husayn cropped.JPG · مصور غير معروف · Public domain · Public domain (PD-US) · SMALL
 - S35 · #039 · File:FeisalPartyAtVersaillesCopy.jpg · Lowell Thomas · Public domain · Public domain (PD-EU-no) · 
