@@ -29,6 +29,7 @@ API = "https://commons.wikimedia.org/w/api.php"
 LOC_API = "https://www.loc.gov/search/"
 SLEEP = 1.0  # serial requests, about one per second
 MAX_DOWNLOADS = 120
+MAX_TRIES = 8
 TRANSIENT_CODES = {"cirrussearch-too-busy-error", "ratelimited", "readonly"}
 PER_SHEET = 40
 
@@ -118,17 +119,18 @@ def api(params):
         headers={"User-Agent": UA, "Accept": "application/json",
                  "Content-Type": "application/x-www-form-urlencoded"},
     )
-    for attempt in range(5):
+    for attempt in range(MAX_TRIES):
         data = json.loads(_open(req).decode("utf-8"))
         time.sleep(SLEEP)
         err = data.get("error")
-        if err and err.get("code") == "maxlag" and attempt < 4:
+        if err and err.get("code") == "maxlag" and attempt < MAX_TRIES - 1:
             log("Commons maxlag; waiting")
             time.sleep(10 * (attempt + 1))
             continue
-        if err and err.get("code") in TRANSIENT_CODES and attempt < 4:
-            log(f"Commons transient error {err.get('code')}; waiting")
-            time.sleep(20 * (attempt + 1))
+        if err and err.get("code") in TRANSIENT_CODES and attempt < MAX_TRIES - 1:
+            wait = min(30 * (attempt + 1), 240)
+            log(f"Commons transient error {err.get('code')}; waiting {wait}s (try {attempt + 1}/{MAX_TRIES})")
+            time.sleep(wait)
             continue
         if err:
             raise RuntimeError(f"Commons API error: {err}")
