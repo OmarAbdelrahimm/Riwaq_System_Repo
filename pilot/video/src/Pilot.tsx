@@ -189,7 +189,7 @@ const MapLayer: React.FC<{
       {label(mx, my, "المدينة", 38, T.white)}
       {mecca > 0 && label(cx, cy, "مكة", 44, T.white, mecca)}
       {note > 0 && <div style={{position: "absolute", left: mx + 26, top: my - 120, fontFamily: FONT, fontWeight: 900, fontSize: 36, color: T.gold, opacity: note, direction: "rtl", whiteSpace: "nowrap"}}>القطر وقف هنا</div>}
-      {caravanO > 0 && <div style={{position: "absolute", left: head[0] + 20, top: head[1] + 14, fontFamily: FONT, fontWeight: 700, fontSize: 24, color: T.white, opacity: caravanO * 0.9, direction: "rtl", whiteSpace: "nowrap"}}>رسم تخيلي · قافلة</div>}
+      {caravanO > 0 && <div style={{position: "absolute", left: head[0] - 330, top: head[1] - 10, width: 300, textAlign: "right", fontFamily: FONT, fontWeight: 700, fontSize: 24, color: T.white, opacity: caravanO * 0.9, direction: "rtl", whiteSpace: "nowrap"}}>رسم تخيلي · قافلة</div>}
       {countries && (
         <>
           {[
@@ -254,7 +254,7 @@ const Scene2: React.FC<{t0: number}> = ({t0}) => {
         <div style={{width: (700 * (shown ? barVal : 40)) / 40, height: 36, background: T.gold, opacity: shown ? 1 : 0}} />
       </div>
       <PhotoCard src="SHR_Strecke_Dar_a_Bosra.jpg"
-        label="صورة حديثة · خط درعا–بصرى" credit="تصوير: Reinhard Dietrich · CC BY-SA 3.0" w={560} photoH={160} fs={30} lines={1}
+        label="صورة حديثة · خط درعا–بصرى" credit="تصوير: Reinhard Dietrich · CC BY-SA 3.0" w={520} photoH={160} fs={30} lines={1}
         style={{left: 110, top: 548, transform: "rotate(-2deg)"}} />
       <PhotoCard src="Buiding_the_Hejaz_Railway.jpg"
         label="عمال يبنون سكة الحجاز · صورة قديمة" credit="تصوير: James Nicholson · الملك العام" w={560} photoH={160} fs={30} lines={2}
