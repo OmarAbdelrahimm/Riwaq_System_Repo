@@ -218,7 +218,7 @@ const Scene1: React.FC = () => {
       <div style={{position: "absolute", left: 110, top: 200, fontFamily: FONT, fontWeight: 900, fontSize: 250, color: T.gold, lineHeight: 1}}>1908</div>
       <div style={{position: "absolute", left: 110, top: 480, opacity: titleO, fontFamily: FONT, fontWeight: 900, fontSize: 96, color: T.gold, direction: "rtl"}}>المدينة المنورة</div>
       <PhotoCard src="Medina_Railway_Station_2016.jpg"
-        label="صورة حديثة · محطة المدينة" credit="تصوير: الدبوني · CC BY-SA 4.0 · معدلة لونياً" w={768} photoH={300} fs={30}
+        label="صورة حديثة · محطة المدينة" credit="تصوير: الدبونى · CC BY-SA 4.0 · معدلة لونياً" w={768} photoH={300} fs={30}
         style={{left: 1000, top: 70, transform: "rotate(-3deg)"}} />
       <PhotoCard src="Bij_r_Na_f_Befestigte_Station_der_i_zbahn_74_km_n_rdlich_von.jpg" enterAt={F(2.9)}
         label="محطة الحجاز، 74 كم شمال المدينة (1910)" credit="تصوير: Moritz · الملك العام" w={330} photoH={200} fs={22} lines={2}
@@ -540,15 +540,15 @@ const DrawingScene: React.FC<{s: Scene}> = ({s}) => {
 };
 
 // ---------- photo specs (credits copied from pilot/images/approved/MANIFEST.csv) ----------
-const P_ABANDONED: PhotoSpec = {src: "Abandoned_Hijaz_Railway_station_north_western_Saudi_Arabia.jpg", label: "صورة حديثة · محطة مهجورة وسط الصحرا", credit: "تصوير: Richard Mortel · CC BY 2.0", x: 600, y: 170, w: 760, photoH: 430, fs: 38, lines: 1, rot: -2};
+const P_ABANDONED: PhotoSpec = {src: "Abandoned_Hijaz_Railway_station_north_western_Saudi_Arabia.jpg", label: "صورة حديثة · محطة مهجورة وسط الصحراء", credit: "تصوير: Richard Mortel · CC BY 2.0", x: 600, y: 170, w: 760, photoH: 430, fs: 38, lines: 1, rot: -2};
 const P_STAMP_1913: PhotoSpec = {src: "Hejaz_Revenue_1913.jpg", label: "طابع إيرادات سكة الحجاز (1913)", credit: "الحكومة العثمانية · الملك العام", x: 520, y: 300, w: 520, photoH: 300, fs: 30, lines: 2, rot: -3};
 const P_STAMP_1917: PhotoSpec = {src: "Turkey_1917_Sul5267.jpg", label: "طابع إيرادات (1917)", credit: "الحكومة التركية · الملك العام", x: 1000, y: 260, w: 520, photoH: 300, fs: 30, lines: 2, rot: 2};
 const P_BUILDING: PhotoSpec = {src: "Buiding_the_Hejaz_Railway.jpg", label: "عمال يبنون سكة الحجاز · صورة قديمة", credit: "تصوير: James Nicholson · الملك العام", x: 680, y: 190, w: 560, photoH: 400, fs: 34, lines: 2, rot: 1};
 const P_BIJAR: PhotoSpec = {src: "Bij_r_Na_f_Befestigte_Station_der_i_zbahn_74_km_n_rdlich_von.jpg", label: "محطة الحجاز المحصّنة، 74 كم شمال المدينة (1910)", credit: "تصوير: Moritz · الملك العام", x: 600, y: 170, w: 760, photoH: 460, fs: 34, lines: 2, rot: -2};
 const P_WADI: PhotoSpec = {src: "Wadi_Rum_railway_track_Hejaz_railway_Jordan.jpg", label: "صورة حديثة · سكة حديد الحجاز في وادي رم (الأردن)", credit: "تصوير: Vyacheslav Argenberg · CC BY 4.0", x: 600, y: 160, w: 760, photoH: 460, fs: 34, lines: 2, rot: -2};
-const P_MEDINA16: PhotoSpec = {src: "Medina_Railway_Station_2016.jpg", label: "صورة حديثة · محطة المدينة", credit: "تصوير: الدبوني · CC BY-SA 4.0 · معدلة لونياً", x: 560, y: 150, w: 860, photoH: 520, fs: 38, lines: 1, rot: -2};
+const P_MEDINA16: PhotoSpec = {src: "Medina_Railway_Station_2016.jpg", label: "صورة حديثة · محطة المدينة", credit: "تصوير: الدبونى · CC BY-SA 4.0 · معدلة لونياً", x: 560, y: 150, w: 860, photoH: 520, fs: 38, lines: 1, rot: -2};
 const P_DECLARATION: PhotoSpec = {src: "Declaration_of_the_1908_Revolution_in_Ottoman_Empire.jpg", label: "إعلان ثورة تركيا الفتاة (1908)", credit: "تصوير: Charles Roden Buxton · الملك العام", x: 620, y: 200, w: 640, photoH: 400, fs: 36, lines: 2, rot: -2};
-const P_FAISAL: PhotoSpec = {src: "Faisal_and_T_E_Lawrence_and_the_Arab_Revolt_1916_1918_Q58739.jpg", label: "فيصل ولورنس · الثورة العربية (1916–1918)", credit: "تصوير: T. E. Lawrence · الملك العام", x: 720, y: 240, w: 400, photoH: 320, fs: 34, lines: 2, rot: -2};
+const P_FAISAL: PhotoSpec = {src: "Faisal_and_T_E_Lawrence_and_the_Arab_Revolt_1916_1918_Q58739.jpg", label: "فيصل ولورنس · الثورة العربية (1916–1918)", credit: "تصوير: Lawrence, Thomas Edward · PD-Scan", x: 720, y: 240, w: 400, photoH: 320, fs: 34, lines: 2, rot: -2};
 const P_SHR: PhotoSpec = {src: "SHR_Strecke_Dar_a_Bosra.jpg", label: "صورة حديثة · خط درعا–بصرى", credit: "تصوير: Reinhard Dietrich · CC BY-SA 3.0", x: 200, y: 230, w: 640, photoH: 400, fs: 30, lines: 1, rot: -2};
 const P_AQABA: PhotoSpec = {src: "Aqaba_Railway_Corporation_BW_1.jpg", label: "صورة حديثة · هيئة سكة حديد العقبة", credit: "تصوير: Berthold Werner · CC BY 3.0", x: 860, y: 300, w: 600, photoH: 400, fs: 30, lines: 1, rot: 2};
 const P_HARAMAIN: PhotoSpec = {src: "Haramain_High_Speed_Railway_Station_Interior_2022.jpg", label: "صورة حديثة · قطار الحرمين (2022)", credit: "تصوير: amanderson2 · CC BY 2.0", x: 200, y: 190, w: 860, photoH: 500, fs: 34, lines: 1, rot: -2};
@@ -565,7 +565,7 @@ const SCENES: Scene[] = [
   {n: 2, t0: 7.68, kind: "counter40"},
   {n: 3, t0: 16.74, kind: "route3", sweep: true},
   {n: 4, t0: 23.24, kind: "timeline1864", sweep: true},
-  {n: 5, t0: 30.52, kind: "timeline", axis: [1895, 1905], markers: [{year: 1900, at: 37.1, label: "إرادة 2 مايو 1900 · السلطان عبد الحميد التاني"}]},
+  {n: 5, t0: 30.52, kind: "timeline", axis: [1895, 1905], markers: [{year: 1900, at: 37.1, label: "إرادة 2 مايو 1900 · السلطان عبد الحميد الثاني"}]},
   {n: 6, t0: 38.48, kind: "card", sweep: true, title: "الهدف المعلن: خدمة الحجاج", sub: "بس ما كانش الهدف الوحيد"},
   {n: 7, t0: 43.44, kind: "map", map: {view: "wide", route: true, points: [{lo: 32.55, la: 29.97, label: "قناة السويس", left: true}, {lo: 44.21, la: 15.35, label: "اليمن"}, {lo: 39.61, la: 24.47, label: "المدينة", gold: true}]}},
   {n: 8, t0: 55.64, kind: "counter", sweep: true, title: "مصادر التمويل", items: ["خزانة الدولة", "خصم من المرتبات", "طابع الحجاز", "تبرعات من المسلمين"]},
