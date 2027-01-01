@@ -14,7 +14,6 @@
 - `Haramain_High_Speed_Railway_Station_Interior_2022.jpg` — المشاهد 46 — amanderson2, CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Haramain_High_Speed_Railway_Station_Interior_2022.jpg
 - `Hejaz_Revenue_1913.jpg` — المشاهد 10 — Public domain (PD-Ottoman) — https://commons.wikimedia.org/wiki/File:Hejaz_Revenue_1913.jpg
 - `Karte_Bahnstrecke_Medina_Mekka.jpg` — المشاهد 46 — Peter Christener — https://commons.wikimedia.org/wiki/File:Karte_Bahnstrecke_Medina–Mekka.png
-- `Medina_Railroad_Museum_20220720_02_restored_station_office.jpg` — المشاهد 28 43 — Andre Carrotflower, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Medina_Railroad_Museum_-_20220720_-_02_-_restored_station_office.jpg
 - `Medina_Railway_Station_2016.jpg` — المشاهد 19 — الدبوني, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Medina_Railway_Station_2016.jpg
 - `SHR_Strecke_Dar_a_Bosra.jpg` — المشاهد 42 — Reinhard Dietrich, CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:SHR_Strecke_Dar'a-Bosra.jpg
 - `Turkey_1917_Sul5267.jpg` — المشاهد 10 — Public domain (PD-old) — https://commons.wikimedia.org/wiki/File:Turkey_1917_Sul5267.jpg

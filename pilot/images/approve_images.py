@@ -36,6 +36,7 @@ EXCLUDE = {
     "File:FeisalPartyAtVersaillesCopy.jpg": "PD-EU-no (#039): licence not verified",
     "File:Ömer Fahreddin Paşa.jpg": "creator not verified (#030)",
     "File:Sharif Husayn cropped.JPG": "creator unknown (#012): not verified",
+    "File:Medina Railroad Museum - 20220720 - 02 - restored station office.jpg": "Medina, New York (not Hejaz): removed",
 }
 
 

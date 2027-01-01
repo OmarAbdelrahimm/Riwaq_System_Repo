@@ -2,7 +2,7 @@ scene,id,filename,link,licence,photographer,label,small,note,status
 1,,,,,,رسم تخيلي,,رسم تخيلي للمحطة، المكان غير مؤكد. الصورة الفوتوغرافية ما اتستخدمتش (مش متأكد من المكان),رسم تخيلي
 2,,,,,,,,عداد: حوالي 40 يوم بالجمل ← 4 أو 5 أيام بالقطر. المصدر: MDPI Religions 2026 (~40 قبل، ~5 بعد),عداد
 3,,,,,,,,خريطة تخطيطية مرسومة (بدل خريطة 1918، ما قدرتش أفتح صفحتها). المسار لحد المدينة، والامتداد لمكة منقّط,خريطة متحركة
-4,,,,,,,,خط زمني بدون سنة للفكرة القديمة. سنة 1864 مش هتظهر على الشاشة لحد التوثيق,خط زمني
+4,,,,,,,,خط زمني للفكرة القديمة: 1864 (زامبل). المصدر: مجلة الرافد (الرابط لسه ناقص)؛ Erenow https://erenow.org/common/illustrated-history-of-railway/52.php,خط زمني
 5,,,,,,,,خط زمني: 1900 (إرادة 2 مايو 1900، Britannica / MDPI 2026),خط زمني
 6,,,,,,,,كارت نصي: الهدف المعلن,كارت نصي
 7,,,,,,,,خريطة متحركة: الحجاز واليمن وقناة السويس,خريطة متحركة
@@ -27,7 +27,7 @@ scene,id,filename,link,licence,photographer,label,small,note,status
 25,,,,,,,,كارت نصي,كارت نصي
 26,038,File:Declaration of the 1908 Revolution in Ottoman Empire.png,https://commons.wikimedia.org/wiki/File:Declaration_of_the_1908_Revolution_in_Ottoman_Empire.png,Public domain,Charles Roden Buxton,,SMALL,إعلان ثورة تركيا الفتاة 1908,مرشحة - تنتظر مراجعتك (Public domain (PD-old-1923))
 27,,,,,,,,كارت نصي,كارت نصي
-28,010,File:Medina Railroad Museum - 20220720 - 02 - restored station office.jpg,https://commons.wikimedia.org/wiki/File:Medina_Railroad_Museum_-_20220720_-_02_-_restored_station_office.jpg,CC BY-SA 4.0,Andre Carrotflower,صورة حديثة,,محطة المدينة اليوم,"مرشحة - تنتظر مراجعتك (Andre Carrotflower, CC BY-SA 4.0)"
+28,,,,,,,,خريطة متحركة: المدينة آخر محطة على الخط (صورة المتحف اتشالت: المصدر في نيويورك),خريطة متحركة
 29,,,,,,,,خريطة تخطيطية مرسومة (بدل خريطة 1918),خريطة متحركة
 30,,,,,,,,خط زمني: 1914. يحتاج مصدر قبل الظهور,خط زمني
 31,,,,,,,,خريطة متحركة: الخط من الشام للجنوب,خريطة متحركة
@@ -44,7 +44,6 @@ scene,id,filename,link,licence,photographer,label,small,note,status
 41,,,,,,,,خريطة تخطيطية مرسومة (بدل خريطة 1918),خريطة متحركة
 42,011,File:SHR Strecke Dar'a-Bosra.jpg,https://commons.wikimedia.org/wiki/File:SHR_Strecke_Dar%27a-Bosra.jpg,CC BY-SA 3.0,Reinhard Dietrich,صورة حديثة,,درعا–بصرى,"مرشحة - تنتظر مراجعتك (Reinhard Dietrich, CC BY-SA 3.0)"
 42,015,File:Aqaba Railway Corporation BW 1.JPG,https://commons.wikimedia.org/wiki/File:Aqaba_Railway_Corporation_BW_1.JPG,CC BY 3.0,Berthold Werner,صورة حديثة,,سكة العقبة,"مرشحة - تنتظر مراجعتك (Berthold Werner, CC BY 3.0)"
-43,010,File:Medina Railroad Museum - 20220720 - 02 - restored station office.jpg,https://commons.wikimedia.org/wiki/File:Medina_Railroad_Museum_-_20220720_-_02_-_restored_station_office.jpg,CC BY-SA 4.0,Andre Carrotflower,صورة حديثة,,متحف المحطة,"مرشحة - تنتظر مراجعتك (Andre Carrotflower, CC BY-SA 4.0)"
 43,014,"File:Abandoned Hijaz Railway station, north-western Saudi Arabia.jpg","https://commons.wikimedia.org/wiki/File:Abandoned_Hijaz_Railway_station,_north-western_Saudi_Arabia.jpg",CC BY 2.0,Richard Mortel,صورة حديثة,,محطة مهجورة,"مرشحة - تنتظر مراجعتك (Richard Mortel, CC BY 2.0)"
 44,,,,,,,,خريطة متحركة: مشروع 2026 بدون مسار معلن,خريطة متحركة
 45,,,,,,,,كارت نصي: اتفاقيات 2026,كارت نصي

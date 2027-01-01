@@ -23,7 +23,7 @@
     "4": [
       {
         "visual": "timeline",
-        "note": "خط زمني بدون سنة للفكرة القديمة. سنة 1864 مش هتظهر على الشاشة لحد التوثيق"
+        "note": "خط زمني للفكرة القديمة: 1864 (زامبل). المصدر: مجلة الرافد (الرابط لسه ناقص)؛ Erenow https://erenow.org/common/illustrated-history-of-railway/52.php"
       }
     ],
     "5": [
@@ -174,9 +174,8 @@
     ],
     "28": [
       {
-        "file": "File:Medina Railroad Museum - 20220720 - 02 - restored station office.jpg",
-        "label": "صورة حديثة",
-        "note": "محطة المدينة اليوم"
+        "visual": "map",
+        "note": "خريطة متحركة: المدينة آخر محطة على الخط (صورة المتحف اتشالت: المصدر في نيويورك)"
       }
     ],
     "29": [
@@ -277,11 +276,6 @@
     ],
     "43": [
       {
-        "file": "File:Medina Railroad Museum - 20220720 - 02 - restored station office.jpg",
-        "label": "صورة حديثة",
-        "note": "متحف المحطة"
-      },
-      {
         "file": "File:Abandoned Hijaz Railway station, north-western Saudi Arabia.jpg",
         "label": "صورة حديثة",
         "note": "محطة مهجورة"
@@ -331,7 +325,8 @@
       "scene1": "photo removed (place unverified) -> drawing labelled رسم تخيلي",
       "1918_map": "page not opened (sandbox cannot reach Commons) -> drawn schematic map for scenes 3, 29, 41",
       "labels": "'مقترح' not used on screen in scene 1; no 'تخيلي' on maps or text cards",
-      "1864": "not shown on screen until sourced"
-    }
+      "1864": "sourced: مجلة الرافد؛ Erenow (زامبل 1864). الشاشة بتعرضها من غير وسم 'غير مؤكد'"
+    },
+    "S28_S43": "Medina Railroad Museum photo (New York, not Hejaz) removed from 28 and 43; 28 -> animated map; 43 keeps Abandoned Hijaz station"
   }
 }
