@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: commons-images-${{ github.ref }}
@@ -52,6 +52,22 @@ jobs:
         run: |
           if [ -f pilot/images/output/summary.txt ]; then cat pilot/images/output/summary.txt >> "$GITHUB_STEP_SUMMARY"; fi
           if [ -f pilot/images/output/error.txt ]; then { echo '```'; head -c 4000 pilot/images/output/error.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Commit text outputs only (images and contact sheets are ignored by pilot/images/.gitignore)
+        if: always()
+        run: |
+          mkdir -p pilot/images/output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pilot/images/output
+          git status --short pilot/images/output | head -50
+          if git diff --cached --quiet; then
+            echo "No text output changes."
+          else
+            git commit -m "commons-images run ${GITHUB_RUN_ID}: text outputs (summary, logs, csv/json; no images)"
+            git pull --rebase -q origin "${GITHUB_REF_NAME}"
+            git push -q origin "HEAD:${GITHUB_REF_NAME}"
+          fi
 
       - name: Upload candidates as artifact (not committed)
         if: always()
