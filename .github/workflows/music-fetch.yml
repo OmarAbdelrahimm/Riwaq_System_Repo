@@ -1,0 +1,59 @@
+name: Fetch music tracks (Riwaq EP1, incompetech)
+
+on:
+  push:
+    branches:
+      - arena/ddd1621f-riwaq-system-repo
+    paths:
+      - ".github/workflows/music-fetch.yml"
+      - "pilot/video/music/tracks.txt"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: music-fetch-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Download from the official incompetech site
+        run: |
+          mkdir -p pilot/video/music
+          UA="RiwaqEP1-MusicFetch/1.0 (https://github.com/OmarAbdelrahimm/Riwaq_System_Repo)"
+          while IFS='|' read -r title path out; do
+            [ -z "$title" ] && continue
+            case "$title" in \#*) continue;; esac
+            echo "== $title"
+            curl -fSL -m 120 -A "$UA" "https://incompetech.com/music/royalty-free/mp3-royaltyfree/${path}" -o "pilot/video/music/${out}"
+            dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "pilot/video/music/${out}")
+            echo "duration ${dur}s"
+            awk -v d="$dur" 'BEGIN{exit !(d>60)}'
+          done < pilot/video/music/tracks.txt
+          (cd pilot/video/music && sha256sum *.mp3 > SHA256SUMS.txt)
+          cat pilot/video/music/SHA256SUMS.txt
+
+      - name: Commit the two tracks and their licence file
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pilot/video/music/*.mp3 pilot/video/music/SHA256SUMS.txt pilot/video/music/CREDITS.md
+          git status --short pilot/video/music
+          if git diff --cached --quiet; then
+            echo "No music changes."
+          else
+            git commit -m "music-fetch run ${GITHUB_RUN_ID}: Ibn Al-Noor and Desert City (Kevin MacLeod, incompetech, CC BY 4.0) + credits"
+            git pull --rebase -q origin "${GITHUB_REF_NAME}"
+            git push -q origin "HEAD:${GITHUB_REF_NAME}"
+          fi
