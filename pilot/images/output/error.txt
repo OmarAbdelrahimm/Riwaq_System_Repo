@@ -1,0 +1,14 @@
+RuntimeError: Commons API error: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}
+
+Traceback (most recent call last):
+  File "/home/runner/work/Riwaq_System_Repo/Riwaq_System_Repo/pilot/images/fetch_commons.py", line 412, in <module>
+    main()
+  File "/home/runner/work/Riwaq_System_Repo/Riwaq_System_Repo/pilot/images/fetch_commons.py", line 290, in main
+    titles = search_files(q)
+             ^^^^^^^^^^^^^^^
+  File "/home/runner/work/Riwaq_System_Repo/Riwaq_System_Repo/pilot/images/fetch_commons.py", line 149, in search_files
+    d = api(dict(action="query", list="search", srsearch=q, srnamespace="6", srlimit="50"))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Riwaq_System_Repo/Riwaq_System_Repo/pilot/images/fetch_commons.py", line 126, in api
+    raise RuntimeError(f"Commons API error: {err}")
+RuntimeError: Commons API error: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}
