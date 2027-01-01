@@ -4,7 +4,7 @@
 - النسخ هنا مصغّرة: العرض الأقصى 1920 بكسل، من غير تكبير. الأصل محفوظ على Commons.
 - الأصول الكاملة مش في المستودع. ملف MANIFEST.csv فيه المصور والرخصة والرابط لكل صورة.
 
-## مقبولة (14)
+## مقبولة (13)
 - `Abandoned_Hijaz_Railway_station_north_western_Saudi_Arabia.jpg` — المشاهد 11 43 — Richard Mortel, CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Abandoned_Hijaz_Railway_station,_north-western_Saudi_Arabia.jpg
 - `Aqaba_Railway_Corporation_BW_1.jpg` — المشاهد 42 — Berthold Werner, CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Aqaba_Railway_Corporation_BW_1.JPG
 - `Bij_r_Na_f_Befestigte_Station_der_i_zbahn_74_km_n_rdlich_von.jpg` — المشاهد 15 — Public domain (PD-old-70-1923) — https://commons.wikimedia.org/wiki/File:Bijâr_Naṣîf_Befestigte_Station_der_Ḥiǧâzbahn,_74_km_nördlich_von_Medina,_489_m_ü._M._1910._LCCN2014648770.jpg
