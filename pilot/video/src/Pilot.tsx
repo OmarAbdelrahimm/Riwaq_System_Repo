@@ -41,6 +41,8 @@ const FOCUS: Rect = {x: 560, y: 110, w: 800, h: 740}; // route maps, Damascus �
 const PF = proj(FOCUS, 34.2, 19.8, 32.5);
 const WIDE: Rect = {x: 640, y: 120, w: 1140, h: 740}; // wide maps (Hejaz, Yemen, Suez, Aqaba)
 const PW = proj(WIDE, 36.2, 12.3, 19.0);
+const WORLD: Rect = {x: 380, y: 110, w: 1160, h: 740}; // donation map: Morocco to India
+const PWORLD = proj(WORLD, 62, 8, -12);
 
 const pts = (p: Proj, list: [number, number][]) => list.map(([lo, la]) => p(lo, la));
 const polyStr = (list: [number, number][]) =>
@@ -111,8 +113,8 @@ const Sweep: React.FC<{center: number}> = ({center}) => {
 const Camera: React.FC<{len: number; s0?: number; s1?: number; children: React.ReactNode}> = ({len, s0 = 1.02, s1 = 1.06, children}) => {
   const f = useCurrentFrame();
   const s = interpolate(f, [0, len], [s0, s1], CLAMP);
-  const x = interpolate(f, [0, len], [6, -12], CLAMP);
-  const y = interpolate(f, [0, len], [4, -6], CLAMP);
+  const x = interpolate(f, [0, len], [22, -22], CLAMP);
+  const y = interpolate(f, [0, len], [10, -10], CLAMP);
   return <AbsoluteFill style={{transform: `scale(${s}) translate(${x}px, ${y}px)`, transformOrigin: "50% 50%"}}>{children}</AbsoluteFill>;
 };
 
@@ -221,7 +223,7 @@ const Scene1: React.FC = () => {
         label="صورة حديثة · محطة المدينة" credit="تصوير: الدبونى · CC BY-SA 4.0 · معدلة لونياً" w={768} photoH={300} fs={30}
         style={{left: 1000, top: 70, transform: "rotate(-3deg)"}} />
       <PhotoCard src="Bij_r_Na_f_Befestigte_Station_der_i_zbahn_74_km_n_rdlich_von.jpg" enterAt={F(2.9)}
-        label="محطة الحجاز، 74 كم شمال المدينة (1910)" credit="تصوير: Moritz · الملك العام" w={330} photoH={200} fs={22} lines={2}
+        label="محطة الحجاز، 74 كم شمال المدينة" credit="تصوير: Moritz · الملك العام" w={330} photoH={200} fs={22} lines={2}
         style={{left: 820, top: 470, transform: "rotate(2deg)"}} />
       <PhotoCard src="Buiding_the_Hejaz_Railway.jpg" enterAt={F(5.5)}
         label="عمال يبنون سكة الحجاز · صورة قديمة" credit="تصوير: James Nicholson · الملك العام" w={330} photoH={170} fs={22} lines={2}
@@ -244,7 +246,7 @@ const Scene2: React.FC<{t0: number}> = ({t0}) => {
   return (
     <>
       <MapLayer id="s2" rect={MAP2} p={P2} routeP={1} mecca={0} note={0} caravan={caravan} caravanO={caravanO} countries={false} />
-      <div style={{position: "absolute", left: 110, top: 206, fontFamily: FONT, fontWeight: 700, fontSize: 24, color: T.white, direction: "rtl"}}>المصدر: MDPI Religions 2026</div>
+      <div style={{position: "absolute", left: 110, top: 206, fontFamily: FONT, fontWeight: 700, fontSize: 24, color: T.white, direction: "rtl"}}>المصدر: Diyanet Haber</div>
       {/* number and unit sit in one row, so the unit can never cover the number */}
       <div style={{position: "absolute", left: 110, top: 236, display: "flex", flexDirection: "row", alignItems: "baseline", gap: 36, direction: "ltr", opacity: shown ? 1 : 0}}>
         <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 280, color: T.gold, lineHeight: 1, fontVariantNumeric: "tabular-nums"}}>{val}</div>
@@ -329,7 +331,8 @@ type PhotoSpec = {
   lines?: number; rot: number; fit?: "cover" | "contain";
 };
 type MapSpec = {
-  view: "focus" | "wide";
+  view: "focus" | "wide" | "world";
+  source?: string;
   route?: boolean;
   breaks?: number[];
   dashed?: boolean;
@@ -389,8 +392,9 @@ const MapScene: React.FC<{s: Scene; t0: number}> = ({s, t0}) => {
   const r = (t: number) => F(t) - F(t0);
   const m = s.map as MapSpec;
   const wide = m.view === "wide";
-  const rect = wide ? WIDE : FOCUS;
-  const p = wide ? PW : PF;
+  const world = m.view === "world";
+  const rect = world ? WORLD : wide ? WIDE : FOCUS;
+  const p = world ? PWORLD : wide ? PW : PF;
   const routePx = pts(p, ROUTE);
   const routeP = m.route ? interpolate(f, [0, 60], [0, 1], {...CLAMP, easing: Easing.out(Easing.cubic)}) : 0;
   const dashAt = m.dashAt ?? t0;
@@ -402,6 +406,7 @@ const MapScene: React.FC<{s: Scene; t0: number}> = ({s, t0}) => {
   return (
     <AbsoluteFill>
       <div style={{position: "absolute", left: rect.x, top: rect.y, width: rect.w, height: rect.h, border: `2px solid ${rgba(T.offWhite, 0.22)}`, background: rgba(T.offWhite, 0.03)}} />
+      {m.source && <div style={{position: "absolute", left: 110, top: 206, fontFamily: FONT, fontWeight: 700, fontSize: 24, color: T.white, direction: "rtl"}}>{m.source}</div>}
       <svg viewBox="0 0 1920 1080" width={1920} height={1080} style={{position: "absolute", inset: 0}}>
         <defs><clipPath id={`clip-${s.n}`}><rect x={rect.x} y={rect.y} width={rect.w} height={rect.h} /></clipPath></defs>
         <path clipPath={`url(#clip-${s.n})`} d={polyStr(pts(p, COAST))} fill="none" stroke={rgba(T.mapCoast, 0.3)} strokeWidth="3" />
@@ -544,7 +549,7 @@ const P_ABANDONED: PhotoSpec = {src: "Abandoned_Hijaz_Railway_station_north_west
 const P_STAMP_1913: PhotoSpec = {src: "Hejaz_Revenue_1913.jpg", label: "طابع إيرادات سكة الحجاز (1913)", credit: "الحكومة العثمانية · الملك العام", x: 520, y: 300, w: 520, photoH: 300, fs: 30, lines: 2, rot: -3};
 const P_STAMP_1917: PhotoSpec = {src: "Turkey_1917_Sul5267.jpg", label: "طابع إيرادات (1917)", credit: "الحكومة التركية · الملك العام", x: 1000, y: 260, w: 520, photoH: 300, fs: 30, lines: 2, rot: 2};
 const P_BUILDING: PhotoSpec = {src: "Buiding_the_Hejaz_Railway.jpg", label: "عمال يبنون سكة الحجاز · صورة قديمة", credit: "تصوير: James Nicholson · الملك العام", x: 680, y: 190, w: 560, photoH: 400, fs: 34, lines: 2, rot: 1};
-const P_BIJAR: PhotoSpec = {src: "Bij_r_Na_f_Befestigte_Station_der_i_zbahn_74_km_n_rdlich_von.jpg", label: "محطة الحجاز المحصّنة، 74 كم شمال المدينة (1910)", credit: "تصوير: Moritz · الملك العام", x: 600, y: 170, w: 760, photoH: 460, fs: 34, lines: 2, rot: -2};
+const P_BIJAR: PhotoSpec = {src: "Bij_r_Na_f_Befestigte_Station_der_i_zbahn_74_km_n_rdlich_von.jpg", label: "محطة الحجاز المحصّنة، 74 كم شمال المدينة", credit: "تصوير: Moritz · الملك العام", x: 600, y: 170, w: 760, photoH: 460, fs: 34, lines: 2, rot: -2};
 const P_WADI: PhotoSpec = {src: "Wadi_Rum_railway_track_Hejaz_railway_Jordan.jpg", label: "صورة حديثة · سكة حديد الحجاز في وادي رم (الأردن)", credit: "تصوير: Vyacheslav Argenberg · CC BY 4.0", x: 600, y: 160, w: 760, photoH: 460, fs: 34, lines: 2, rot: -2};
 const P_MEDINA16: PhotoSpec = {src: "Medina_Railway_Station_2016.jpg", label: "صورة حديثة · محطة المدينة", credit: "تصوير: الدبونى · CC BY-SA 4.0 · معدلة لونياً", x: 560, y: 150, w: 860, photoH: 520, fs: 38, lines: 1, rot: -2};
 const P_DECLARATION: PhotoSpec = {src: "Declaration_of_the_1908_Revolution_in_Ottoman_Empire.jpg", label: "إعلان ثورة تركيا الفتاة (1908)", credit: "تصوير: Charles Roden Buxton · الملك العام", x: 620, y: 200, w: 640, photoH: 400, fs: 36, lines: 2, rot: -2};
@@ -556,7 +561,7 @@ const P_KARTE: PhotoSpec = {src: "Karte_Bahnstrecke_Medina_Mekka.jpg", label: "�
 
 // Donation dots (scene 9): no country names on screen, per the picks.
 const DONATION_DOTS: [number, number][] = [
-  [32.5, 30.0], [35.9, 33.5], [28.9, 41.0], [41.0, 41.0], [30.0, 31.2], [44.4, 33.3], [46.7, 24.7], [55.3, 25.3], [51.5, 25.3], [56.0, 24.5],
+  [77.21, 28.61], [31.24, 30.04], [37.62, 55.75], [-6.84, 34.02],
 ];
 
 // ---------- scene list: one entry per storyboard scene (start times from storyboard_timing.json) ----------
@@ -569,7 +574,7 @@ const SCENES: Scene[] = [
   {n: 6, t0: 38.48, kind: "card", sweep: true, title: "الهدف المعلن: خدمة الحجاج", sub: "بس ما كانش الهدف الوحيد"},
   {n: 7, t0: 43.44, kind: "map", map: {view: "wide", route: true, points: [{lo: 32.55, la: 29.97, label: "قناة السويس", left: true}, {lo: 44.21, la: 15.35, label: "اليمن"}, {lo: 39.61, la: 24.47, label: "المدينة", gold: true}]}},
   {n: 8, t0: 55.64, kind: "counter", sweep: true, title: "مصادر التمويل", items: ["خزانة الدولة", "خصم من المرتبات", "طابع الحجاز", "تبرعات من المسلمين"]},
-  {n: 9, t0: 60.96, kind: "map", map: {view: "wide", dots: DONATION_DOTS, dotsAt: 61.5}},
+  {n: 9, t0: 60.96, kind: "map", map: {view: "world", dots: DONATION_DOTS, dotsAt: 61.5, source: "المصدر: Diyanet Haber"}},
   {n: 10, t0: 66.26, kind: "photos", photos: [P_STAMP_1913, P_STAMP_1917]},
   {n: 11, t0: 72.56, kind: "photos", photos: [P_ABANDONED]},
   {n: 12, t0: 79.54, kind: "photos", photos: [P_BUILDING]},
