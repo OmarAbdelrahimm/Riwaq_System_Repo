@@ -45,19 +45,27 @@ jobs:
           path: ~/.cache/huggingface
           key: whisper-medium-int8-ct2
 
+      - name: Versions
+        run: |
+          mkdir -p pilot/asr/output
+          python -c "import faster_whisper, ctranslate2, av; print('faster_whisper', faster_whisper.__version__, 'ctranslate2', ctranslate2.__version__, 'av', av.__version__)" 2>&1 | tee pilot/asr/output/transcribe.log
+
       - name: Transcribe (word timestamps, language=ar)
         env:
           ASR_MODEL: medium
-        run: python pilot/asr/transcribe.py
+        run: python -u pilot/asr/transcribe.py 2>&1 | tee -a pilot/asr/output/transcribe.log
 
       - name: Compare with approved script
         run: |
+          shopt -s nullglob
           for f in pilot/asr/output/*.words.json; do
             python pilot/asr/compare.py "$f"
           done
 
-      - name: Commit outputs
+      - name: Commit outputs (also on failure, so the log is kept)
+        if: always()
         run: |
+          mkdir -p pilot/asr/output
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add pilot/asr/output
