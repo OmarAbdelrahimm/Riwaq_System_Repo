@@ -43,3 +43,14 @@ pip install -r pilot/asr/requirements.txt
 python pilot/asr/transcribe.py pilot/asr/input/<file>.mp3
 python pilot/asr/compare.py pilot/asr/output/<file>.words.json
 ```
+
+## Full narration run (Riwaq EP1, four chapter files)
+
+1. `merge_narration.py <google_drive dir> <out dir>`: merges the four original WAVs in order, splits ch4+5 at the pause 75.58–76.63 s (middle = 76.10 s), inserts 0.6 s of digital silence at the three joins that had no gap (the only audio change). Output: `ruwaq-full-narration.wav` + `chapter_map.json` (copied to `reference/`).
+2. Encode to mp3 into `input/ruwaq-full-narration.mp3` (push to `pilot/asr/input/` triggers the workflow).
+3. `make_cuts.py input/ruwaq-full-narration.mp3`: pause-based cuts into `reference/cuts.json` (faster-whisper `clip_timestamps`). Segments: 22–49 s, never cut inside a pause.
+4. Workflow runs `transcribe.py` (large-v3, medium) and `compare.py` (large-v3 vs the text of record `reference/script_section3.txt`).
+5. `make_listen_list.py` → `output/review/LISTEN_ruwaq-full-narration.md` (listen-only list, spelling variants removed).
+6. `storyboard_timing.py` → `output/review/storyboard_timing.json`; `make_storyboard_md.py` → `output/review/STORYBOARD_ruwaq-ep1_timing.md`.
+
+The medium model is a cross-check only; its word stream is noisier, so it does not drive the listen list.
