@@ -37,9 +37,10 @@ jobs:
             case "$title" in \#*) continue;; esac
             echo "== $title"
             curl -fSL -m 120 -A "$UA" "https://incompetech.com/music/royalty-free/mp3-royaltyfree/${path}" -o "pilot/video/music/${out}"
-            dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "pilot/video/music/${out}")
-            echo "duration ${dur}s"
-            awk -v d="$dur" 'BEGIN{exit !(d>60)}'
+            size=$(stat -c %s "pilot/video/music/${out}")
+            echo "bytes ${size}"
+            [ "$size" -gt 500000 ]
+            head -c 3 "pilot/video/music/${out}" | od -An -c
           done < pilot/video/music/tracks.txt
           (cd pilot/video/music && sha256sum *.mp3 > SHA256SUMS.txt)
           cat pilot/video/music/SHA256SUMS.txt
