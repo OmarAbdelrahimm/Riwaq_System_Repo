@@ -1,18 +1,88 @@
-04:11:16 User-Agent: RiwaqEP1-ImageResearch/1.0 (https://github.com/OmarAbdelrahimm/Riwaq_System_Repo; editorial research for a documentary; contact via repository issues)
-04:11:17 Commons reachable: Wikimedia Commons
-04:11:18 Category:Hejaz Railway during Arab Revolt 94 files
-04:11:37 Category:Hejaz Railway 334 files
-04:11:38 Category:Hejaz railway station, Meda'in Saleh 9 files
-ERROR: RuntimeError: Commons API error: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}
+04:13:49 User-Agent: RiwaqEP1-ImageResearch/1.0 (https://github.com/OmarAbdelrahimm/Riwaq_System_Repo; editorial research for a documentary; contact via repository issues)
+04:13:50 Commons reachable: Wikimedia Commons
+04:13:51 Category:Hejaz Railway during Arab Revolt 94 files
+04:14:11 Category:Hejaz Railway 334 files
+04:14:12 Category:Hejaz railway station, Meda'in Saleh 9 files
+04:14:13 Commons transient error cirrussearch-too-busy-error; waiting
+04:14:35 search Abdul Hamid II 50
+04:14:36 search عبد الحميد الثاني 50
+04:14:38 Commons transient error cirrussearch-too-busy-error; waiting
+04:14:59 search Sharif Hussein of Mecca 50
+04:15:01 search الشريف حسين 50
+04:15:02 Commons transient error cirrussearch-too-busy-error; waiting
+04:15:23 Commons transient error cirrussearch-too-busy-error; waiting
+04:16:04 Commons transient error cirrussearch-too-busy-error; waiting
+04:17:05 Commons transient error cirrussearch-too-busy-error; waiting
+04:18:27 search Emir Faisal Arab Revolt 17
+04:18:28 Commons transient error cirrussearch-too-busy-error; waiting
+04:18:49 Commons transient error cirrussearch-too-busy-error; waiting
+04:19:30 Commons transient error cirrussearch-too-busy-error; waiting
+04:20:32 search Prince Faisal 1918 17
+04:20:33 Commons transient error cirrussearch-too-busy-error; waiting
+04:20:54 search Emir Abdullah bin Hussein 50
+04:20:56 search الأمير فيصل 50
+04:20:57 Commons transient error cirrussearch-too-busy-error; waiting
+04:21:18 search Fakhri Pasha Medina 2
+04:21:20 Commons transient error cirrussearch-too-busy-error; waiting
+04:21:41 Commons transient error cirrussearch-too-busy-error; waiting
+04:22:22 search فخري باشا 26
+04:22:24 search T. E. Lawrence 50
+04:22:25 search Lawrence of Arabia 1918 50
+04:22:26 Commons transient error cirrussearch-too-busy-error; waiting
+04:22:47 Commons transient error cirrussearch-too-busy-error; waiting
+04:23:29 search لورنس العرب 50
+04:23:30 Commons transient error cirrussearch-too-busy-error; waiting
+04:23:51 Commons transient error cirrussearch-too-busy-error; waiting
+04:24:32 Commons transient error cirrussearch-too-busy-error; waiting
+04:25:33 Commons transient error cirrussearch-too-busy-error; waiting
+04:26:55 FAILED search Hejaz railway stamp RuntimeError: Commons API error: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}
+04:26:56 search Hejaz Railway postage stamp 12
+04:26:57 Commons transient error cirrussearch-too-busy-error; waiting
+04:27:18 Commons transient error cirrussearch-too-busy-error; waiting
+04:27:59 Commons transient error cirrussearch-too-busy-error; waiting
+04:29:01 search طابع الحجاز 0
+04:29:02 Commons transient error cirrussearch-too-busy-error; waiting
+04:29:23 Commons transient error cirrussearch-too-busy-error; waiting
+04:30:05 search Hejaz railway locomotive 50
+04:30:06 Commons transient error cirrussearch-too-busy-error; waiting
+04:30:27 Commons transient error cirrussearch-too-busy-error; waiting
+04:31:08 Commons transient error cirrussearch-too-busy-error; waiting
+04:32:09 search Medina railway station 50
+04:32:11 search Hajj pilgrims train 37
+04:32:12 search Young Turks 1908 revolution 50
+04:32:14 Commons transient error cirrussearch-too-busy-error; waiting
+04:32:35 search Haramain high speed railway 13
+ERROR: HTTPError: HTTP Error 414: URI Too Long
 Traceback (most recent call last):
-  File "/home/runner/work/Riwaq_System_Repo/Riwaq_System_Repo/pilot/images/fetch_commons.py", line 412, in <module>
+  File "/home/runner/work/Riwaq_System_Repo/Riwaq_System_Repo/pilot/images/fetch_commons.py", line 429, in <module>
     main()
-  File "/home/runner/work/Riwaq_System_Repo/Riwaq_System_Repo/pilot/images/fetch_commons.py", line 290, in main
-    titles = search_files(q)
-             ^^^^^^^^^^^^^^^
-  File "/home/runner/work/Riwaq_System_Repo/Riwaq_System_Repo/pilot/images/fetch_commons.py", line 149, in search_files
-    d = api(dict(action="query", list="search", srsearch=q, srnamespace="6", srlimit="50"))
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Riwaq_System_Repo/Riwaq_System_Repo/pilot/images/fetch_commons.py", line 126, in api
-    raise RuntimeError(f"Commons API error: {err}")
-RuntimeError: Commons API error: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}
+  File "/home/runner/work/Riwaq_System_Repo/Riwaq_System_Repo/pilot/images/fetch_commons.py", line 312, in main
+    infos, missing = imageinfo(list(hits))
+                     ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Riwaq_System_Repo/Riwaq_System_Repo/pilot/images/fetch_commons.py", line 162, in imageinfo
+    d = api(dict(action="query", prop="imageinfo", titles="|".join(chunk),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Riwaq_System_Repo/Riwaq_System_Repo/pilot/images/fetch_commons.py", line 119, in api
+    data = json.loads(_open(req).decode("utf-8"))
+                      ^^^^^^^^^^
+  File "/home/runner/work/Riwaq_System_Repo/Riwaq_System_Repo/pilot/images/fetch_commons.py", line 91, in _open
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 414: URI Too Long

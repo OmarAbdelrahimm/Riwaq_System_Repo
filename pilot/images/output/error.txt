@@ -1,14 +1,35 @@
-RuntimeError: Commons API error: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}
+HTTPError: HTTP Error 414: URI Too Long
 
 Traceback (most recent call last):
-  File "/home/runner/work/Riwaq_System_Repo/Riwaq_System_Repo/pilot/images/fetch_commons.py", line 412, in <module>
+  File "/home/runner/work/Riwaq_System_Repo/Riwaq_System_Repo/pilot/images/fetch_commons.py", line 429, in <module>
     main()
-  File "/home/runner/work/Riwaq_System_Repo/Riwaq_System_Repo/pilot/images/fetch_commons.py", line 290, in main
-    titles = search_files(q)
-             ^^^^^^^^^^^^^^^
-  File "/home/runner/work/Riwaq_System_Repo/Riwaq_System_Repo/pilot/images/fetch_commons.py", line 149, in search_files
-    d = api(dict(action="query", list="search", srsearch=q, srnamespace="6", srlimit="50"))
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Riwaq_System_Repo/Riwaq_System_Repo/pilot/images/fetch_commons.py", line 126, in api
-    raise RuntimeError(f"Commons API error: {err}")
-RuntimeError: Commons API error: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}
+  File "/home/runner/work/Riwaq_System_Repo/Riwaq_System_Repo/pilot/images/fetch_commons.py", line 312, in main
+    infos, missing = imageinfo(list(hits))
+                     ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Riwaq_System_Repo/Riwaq_System_Repo/pilot/images/fetch_commons.py", line 162, in imageinfo
+    d = api(dict(action="query", prop="imageinfo", titles="|".join(chunk),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Riwaq_System_Repo/Riwaq_System_Repo/pilot/images/fetch_commons.py", line 119, in api
+    data = json.loads(_open(req).decode("utf-8"))
+                      ^^^^^^^^^^
+  File "/home/runner/work/Riwaq_System_Repo/Riwaq_System_Repo/pilot/images/fetch_commons.py", line 91, in _open
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 414: URI Too Long
