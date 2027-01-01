@@ -54,13 +54,13 @@ jobs:
         run: |
           mkdir -p pilot/asr/output
           python -u -c "import faster_whisper, ctranslate2, av; print('versions', faster_whisper.__version__, ctranslate2.__version__, av.__version__)" 2>&1 | tee pilot/asr/output/transcribe.log
-          python -u pilot/asr/transcribe.py 2>&1 | tee -a pilot/asr/output/transcribe.log
+          python -u pilot/asr/transcribe.py pilot/asr/input/ruwaq-full-narration.mp3 2>&1 | tee -a pilot/asr/output/transcribe.log
 
       - name: Compare merged narration with approved script
         run: |
           shopt -s nullglob
           mkdir -p pilot/asr/output/review
-          for f in pilot/asr/output/large-v3/ruwaq-hejaz-full*.words.json; do
+          for f in pilot/asr/output/large-v3/ruwaq-full-narration.words.json; do
             name=$(basename "$f" .words.json)
             python pilot/asr/compare.py \
               --main "$f" \

@@ -35,6 +35,21 @@ def write_srt(path, cues):
             f.write(f"{i}\n{srt_time(start)} --> {srt_time(end)}\n{text}\n\n")
 
 
+CUTS_PATH = "pilot/asr/reference/cuts.json"
+
+
+def cut_points(path):
+    """Pause-based segment boundaries from make_cuts.py (empty list if none for this file)."""
+    if not os.path.exists(CUTS_PATH):
+        return []
+    with open(CUTS_PATH, encoding="utf-8") as f:
+        cuts = json.load(f)
+    if cuts.get("input") != os.path.basename(path):
+        return []
+    print(f"using {len(cuts['segments'])} pause-based segments from {CUTS_PATH}", flush=True)
+    return cuts["clip_timestamps"]
+
+
 def run_model(model_name, files):
     out_dir = os.path.join(OUT_ROOT, model_name)
     os.makedirs(out_dir, exist_ok=True)
@@ -44,6 +59,7 @@ def run_model(model_name, files):
     for path in files:
         name = os.path.splitext(os.path.basename(path))[0]
         t1 = time.time()
+        clips = cut_points(path)
         segments_iter, info = model.transcribe(
             path,
             language="ar",
@@ -51,6 +67,7 @@ def run_model(model_name, files):
             beam_size=5,
             vad_filter=False,
             condition_on_previous_text=False,
+            clip_timestamps=clips if clips else "0",
         )
         segments, words = [], []
         for seg in segments_iter:  # generator: consume fully
