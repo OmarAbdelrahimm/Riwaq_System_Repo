@@ -266,7 +266,7 @@ const Scene2: React.FC = () => {
       </div>
       <PhotoCard src="Buiding_the_Hejaz_Railway.jpg"
         label="عمال يبنون سكة الحجاز (نحو 1905)" credit="تصوير: James Nicholson · الملك العام" w={560} photoH={160} fs={30} lines={2}
-        style={{left: 600, top: 530, transform: "rotate(2deg)"}} />
+        style={{left: 662, top: 530, transform: "rotate(2deg)"}} />
       <PhotoCard src="SHR_Strecke_Dar_a_Bosra.jpg"
         label="صورة حديثة · خط درعا–بصرى" credit="تصوير: Reinhard Dietrich · CC BY-SA 3.0" w={560} photoH={160} fs={30} lines={1}
         style={{left: 110, top: 548, transform: "rotate(-2deg)"}} />
