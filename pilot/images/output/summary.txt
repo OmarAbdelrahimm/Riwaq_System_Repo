@@ -1,20 +1,22 @@
-Unique Commons files found: 892
+Unique Commons files found: 893
 Imageinfo missing: 0
-Accepted (licence + creator + no restrictions + topic): 531
-Downloaded: 120 of 120 selected
-Small (short side < 1080): 49
-Modern or undated flagged: 90
-Contact sheets: 3
+Accepted (licence + creator + no restrictions + topic): 644
+Downloaded: 190 of 190 selected
+Small (short side < 1080): 107
+Modern or undated flagged: 110
+Contact sheets: 5
 LOC hits (manual only, not downloaded): 0; LOC errors: ['hejaz railway: TimeoutError: The read operation timed out', 'hejaz railroad: TimeoutError: The read operation timed out']
 Failed queries (exact error): none
 Rejection reasons (count):
-  مقبولة الرخصة لكن فوق حد التنزيل (120): 206
-  تكرار: 205
-  المصور غير مسمّى: 189
+  مقبولة لكن فوق حد التنزيل الإضافي (120): 239
+  تكرار: 215
   مفيش كلمة مرتبطة بالموضوع في الاسم أو الوصف: 136
   نوع الملف غير مدعوم: 109
   رخصة غير مقبولة: 55
+  رخصة CC ومصور غير مُسمّى: 30
+  سبب PD غير موضح في صفحة الملف: 4
   فيه قيود: 4
+  رخصة متناقضة: 4
 Queries:
   Category:Hejaz Railway during Arab Revolt: 94
   Category:Hejaz Railway: 334

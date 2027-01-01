@@ -1,0 +1,4 @@
+chosen files: 23 raqm: True
+wrote review_sheet_01.jpg 15
+wrote review_sheet_02.jpg 8
+pages: ['review_sheet_01.jpg', 'review_sheet_02.jpg']
