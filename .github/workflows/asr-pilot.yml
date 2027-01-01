@@ -64,7 +64,6 @@ jobs:
             name=$(basename "$f" .words.json)
             python pilot/asr/compare.py \
               --main "$f" \
-              --alt "pilot/asr/output/medium/$name.words.json" \
               --ref pilot/asr/reference/script_section3.txt \
               --out pilot/asr/output/review \
               --name "$name" 2>&1 | tee -a pilot/asr/output/transcribe.log
