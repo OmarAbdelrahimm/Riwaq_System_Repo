@@ -314,13 +314,13 @@ const Scene4: React.FC<{t0: number}> = ({t0}) => {
       <div style={{position: "absolute", left: LX - 320, top: 170, width: 640, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 130, color: T.gold, opacity: yearO, transform: `scale(${yearS})`}}>1864</div>
       <PhotoCard src="Buiding_the_Hejaz_Railway.jpg"
         label="عمال يبنون سكة الحجاز · صورة قديمة" credit="James Nicholson · الملك العام" w={476} photoH={170} fs={30} lines={2}
-        style={{left: 1140, top: 530}} />
+        style={{left: 1244, top: 530}} />
       <PhotoCard src="Turkey_1917_Sul5267.jpg"
         label="طابع إيرادات (1917)" credit="الحكومة التركية · الملك العام" w={476} photoH={170} fs={30} lines={2}
-        style={{left: 700, top: 530}} />
+        style={{left: 722, top: 530}} />
       <PhotoCard src="Hejaz_Revenue_1913.jpg"
         label="طابع إيرادات سكة الحجاز (1913)" credit="الحكومة العثمانية · الملك العام" w={476} photoH={170} fs={30} lines={2}
-        style={{left: 260, top: 530}} />
+        style={{left: 200, top: 530}} />
     </AbsoluteFill>
   );
 };
