@@ -53,10 +53,11 @@ def main():
             label = it.get("label", "")
             note = it.get("note", "")
             if "visual" in it:
-                kind = "خريطة متحركة" if it["visual"] == "map" else "كارت نصي"
-                cell["img"].append(f"{kind}" + (f" [{label}]" if label else ""))
+                kind = {"map": "خريطة متحركة", "card": "كارت نصي", "timeline": "خط زمني",
+                        "counter": "عداد", "drawing": "رسم تخيلي"}[it["visual"]]
+                cell["img"].append(f"{kind}" + (f" [{label}]" if label and label != kind else ""))
                 cell["link"].append("—")
-                cell["lic"].append("— (مُنتَج داخلي)")
+                cell["lic"].append("— (رسم أو عنصر داخلي)" if it["visual"] == "drawing" else "— (عنصر داخلي)")
                 cell["note"].append(note)
                 rows.append({"scene": sc, "id": "", "filename": "", "link": "", "licence": "",
                              "photographer": "", "label": label, "small": "", "note": note,

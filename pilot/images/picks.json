@@ -3,43 +3,39 @@
   "picks": {
     "1": [
       {
-        "file": "File:Train medina station.jpg",
-        "note": "محطة المدينة قبل 1914"
-      },
-      {
-        "file": "File:Medina Railroad Museum - 20220720 - 02 - restored station office.jpg",
-        "label": "صورة حديثة",
-        "note": "بديل لو 096 اترفض"
+        "visual": "drawing",
+        "note": "رسم تخيلي للمحطة، المكان غير مؤكد. الصورة الفوتوغرافية ما اتستخدمتش (مش متأكد من المكان)",
+        "label": "رسم تخيلي"
       }
     ],
     "2": [
       {
-        "file": "File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59646.jpg",
-        "note": "محطة الكدم في دمشق"
+        "visual": "counter",
+        "note": "عداد: حوالي 40 يوم بالجمل ← 4 أو 5 أيام بالقطر. المصدر: MDPI Religions 2026 (~40 قبل، ~5 بعد)"
       }
     ],
     "3": [
       {
-        "file": "File:Karte der Eisenbahnen von Syrien, Palästina und Hedschaz.png",
-        "note": "خريطة 1918 للسكك الحديدية"
+        "visual": "map",
+        "note": "خريطة تخطيطية مرسومة (بدل خريطة 1918، ما قدرتش أفتح صفحتها). المسار لحد المدينة، والامتداد لمكة منقّط"
       }
     ],
     "4": [
       {
-        "visual": "map",
-        "note": "خريطة متحركة: فكرة 1864 بدون تفاصيل مختلقة"
+        "visual": "timeline",
+        "note": "خط زمني بدون سنة للفكرة القديمة. سنة 1864 مش هتظهر على الشاشة لحد التوثيق"
       }
     ],
     "5": [
       {
-        "visual": "card",
-        "note": "كارت نصي: ما فيش صورة للسلطان بفترة 1900 بمصور مُسمّى"
+        "visual": "timeline",
+        "note": "خط زمني: 1900 (إرادة 2 مايو 1900، Britannica / MDPI 2026)"
       }
     ],
     "6": [
       {
-        "visual": "map",
-        "note": "خريطة متحركة: الحج على الجمال"
+        "visual": "card",
+        "note": "كارت نصي: الهدف المعلن"
       }
     ],
     "7": [
@@ -50,14 +46,14 @@
     ],
     "8": [
       {
-        "visual": "card",
-        "note": "كارت نصي: قرار التمويل"
+        "visual": "counter",
+        "note": "عداد مصادر التمويل: خزانة الدولة، خصم المرتبات، طابع الحجاز، تبرعات (Gülsoy 1994 عن MDPI 2026). من غير 'قروض أجنبية' على الشاشة"
       }
     ],
     "9": [
       {
         "visual": "map",
-        "note": "خريطة متحركة: مصادر التبرع"
+        "note": "خريطة نقط التبرع بدون أسماء دول (المصدر يقول 'عدة أقاليم')"
       }
     ],
     "10": [
@@ -111,7 +107,7 @@
     "17": [
       {
         "visual": "card",
-        "note": "كارت نصي"
+        "note": "كارت نصي: كوليرا وإسقربوط"
       }
     ],
     "18": [
@@ -141,8 +137,9 @@
     ],
     "22": [
       {
-        "visual": "card",
-        "note": "كارت نصي"
+        "visual": "drawing",
+        "note": "رسم تخيلي: قوافل وجمال وحراس",
+        "label": "رسم تخيلي"
       }
     ],
     "23": [
@@ -154,7 +151,7 @@
     "24": [
       {
         "visual": "map",
-        "note": "خريطة متحركة: الحجاز"
+        "note": "خريطة متحركة: الحجاز والقوى المحلية"
       }
     ],
     "25": [
@@ -167,10 +164,6 @@
       {
         "file": "File:Declaration of the 1908 Revolution in Ottoman Empire.png",
         "note": "إعلان ثورة تركيا الفتاة 1908"
-      },
-      {
-        "file": "File:Abdul Hamid II 1908.jpg",
-        "note": "عبد الحميد 1908"
       }
     ],
     "27": [
@@ -188,20 +181,20 @@
     ],
     "29": [
       {
-        "file": "File:Karte der Eisenbahnen von Syrien, Palästina und Hedschaz.png",
-        "note": "خريطة 1918 (نفس الخريطة)"
+        "visual": "map",
+        "note": "خريطة تخطيطية مرسومة (بدل خريطة 1918)"
       }
     ],
     "30": [
       {
-        "visual": "map",
-        "note": "خريطة متحركة: الحرب 1914"
+        "visual": "timeline",
+        "note": "خط زمني: 1914. يحتاج مصدر قبل الظهور"
       }
     ],
     "31": [
       {
-        "file": "File:Petra-Locomotive.jpg",
-        "note": "قاطرة عند معان قبل 1920"
+        "visual": "map",
+        "note": "خريطة متحركة: الخط من الشام للجنوب"
       }
     ],
     "32": [
@@ -217,7 +210,7 @@
     "33": [
       {
         "visual": "map",
-        "note": "خريطة متحركة: خطوط السكة"
+        "note": "خريطة متحركة: السكة والكباري"
       }
     ],
     "34": [
@@ -230,22 +223,20 @@
       {
         "file": "File:FeisalPartyAtVersaillesCopy.jpg",
         "note": "فيصل ولورنس فرساي 1919"
-      },
-      {
-        "file": "File:(R-L) THOMAS EDWARD LAWRENCE, JORDANIAN RULER EMIR ABDULLAH & BRITISH GEN. EDMUND ALLENBY WHO CONQUERED PALESTINE FROM THE OTTOMANS POSE TOGETHER IN J.jpg",
-        "note": "عبد الله ولورنس، القدس 1921 (التاريخ فوق الصورة)"
       }
     ],
     "36": [
       {
         "file": "File:Ömer Fahreddin Paşa.jpg",
-        "note": "فخري باشا 1918 (معلّقة لحد التأكد)"
+        "label": "ملونة رقمياً",
+        "note": "فخري باشا 1918. المصور غير معروف (Yuotka هو الرافع، مش المصور)"
       }
     ],
     "37": [
       {
-        "visual": "map",
-        "note": "خريطة متحركة: حصار المدينة"
+        "visual": "drawing",
+        "note": "رسم تخيلي: المدينة المحاصرة",
+        "label": "رسم تخيلي"
       }
     ],
     "38": [
@@ -262,14 +253,14 @@
     ],
     "40": [
       {
-        "visual": "map",
-        "note": "خريطة متحركة: التقسيم"
+        "visual": "card",
+        "note": "كارت نصي: التقسيم"
       }
     ],
     "41": [
       {
-        "file": "File:Karte der Eisenbahnen von Syrien, Palästina und Hedschaz.png",
-        "note": "خريطة 1918 قبل التقسيم"
+        "visual": "map",
+        "note": "خريطة تخطيطية مرسومة (بدل خريطة 1918)"
       }
     ],
     "42": [
@@ -299,14 +290,12 @@
     "44": [
       {
         "visual": "map",
-        "label": "مقترح",
         "note": "خريطة متحركة: مشروع 2026 بدون مسار معلن"
       }
     ],
     "45": [
       {
         "visual": "card",
-        "label": "مقترح",
         "note": "كارت نصي: اتفاقيات 2026"
       }
     ],
@@ -329,5 +318,20 @@
       }
     ]
   },
-  "pending_or_rejected": []
+  "pending_or_rejected": [],
+  "review_decisions_2026-11-25": {
+    "S2": "card: title/description conflict, thumbnail not matching description",
+    "S26": "Abdul Hamid II 1908 dropped: person not confirmed in thumbnail",
+    "S31": "Petra locomotive dropped: location Petra vs Ma'an, undated; map used",
+    "S35": "Matson PD-Israel dropped: doubtful PD reason, date unknown",
+    "S36": "Yuotka is uploader, creator unknown; coloured digitally",
+    "S1": "Medina station: location unverified, labelled proposal",
+    "revision_2": {
+      "rule": "no two card scenes in a row",
+      "scene1": "photo removed (place unverified) -> drawing labelled رسم تخيلي",
+      "1918_map": "page not opened (sandbox cannot reach Commons) -> drawn schematic map for scenes 3, 29, 41",
+      "labels": "'مقترح' not used on screen in scene 1; no 'تخيلي' on maps or text cards",
+      "1864": "not shown on screen until sourced"
+    }
+  }
 }
