@@ -111,9 +111,12 @@ def _open(req, timeout=60):
 
 def api(params):
     params = dict(params, format="json", formatversion="2", maxlag="5")
+    # POST: long title lists would exceed URI limits (HTTP 414) on GET.
     req = urllib.request.Request(
-        API + "?" + urllib.parse.urlencode(params),
-        headers={"User-Agent": UA, "Accept": "application/json"},
+        API,
+        data=urllib.parse.urlencode(params).encode("utf-8"),
+        headers={"User-Agent": UA, "Accept": "application/json",
+                 "Content-Type": "application/x-www-form-urlencoded"},
     )
     for attempt in range(5):
         data = json.loads(_open(req).decode("utf-8"))
@@ -157,8 +160,8 @@ def search_files(q):
 
 def imageinfo(titles):
     infos, missing = {}, []
-    for i in range(0, len(titles), 50):
-        chunk = titles[i:i + 50]
+    for i in range(0, len(titles), 25):
+        chunk = titles[i:i + 25]
         d = api(dict(action="query", prop="imageinfo", titles="|".join(chunk),
                      iiprop="url|size|mime|extmetadata|user", iiurlwidth="1920"))
         for p in d["query"].get("pages", []):
