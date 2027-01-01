@@ -1,24 +1,26 @@
-Unique Commons files found: 838
+Unique Commons files found: 892
 Imageinfo missing: 0
-Accepted (licence + creator + no restrictions + topic): 607
+Accepted (licence + creator + no restrictions + topic): 531
 Downloaded: 120 of 120 selected
-Small (short side < 1080): 87
-Modern or undated flagged: 60
+Small (short side < 1080): 49
+Modern or undated flagged: 90
 Contact sheets: 3
-LOC hits (manual only, not downloaded): 100; LOC errors: none
-Failed queries (exact error): [('search: Abdul Hamid II', "RuntimeError: Commons API error: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}"), ('search: فخري باشا', "RuntimeError: Commons API error: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}"), ('search: Hejaz railway stamp', "RuntimeError: Commons API error: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}")]
+LOC hits (manual only, not downloaded): 0; LOC errors: ['hejaz railway: TimeoutError: The read operation timed out', 'hejaz railroad: TimeoutError: The read operation timed out']
+Failed queries (exact error): none
 Rejection reasons (count):
-  مقبولة الرخصة لكن فوق حد التنزيل (120): 487
-  مفيش كلمة مرتبطة بالموضوع في الاسم أو الوصف: 119
-  نوع الملف غير مدعوم: 98
-  المصور غير معروف: 55
-  رخصة غير مقبولة: 53
+  مقبولة الرخصة لكن فوق حد التنزيل (120): 206
+  تكرار: 205
+  المصور غير مسمّى: 189
+  مفيش كلمة مرتبطة بالموضوع في الاسم أو الوصف: 136
+  نوع الملف غير مدعوم: 109
+  رخصة غير مقبولة: 55
   فيه قيود: 4
 Queries:
   Category:Hejaz Railway during Arab Revolt: 94
   Category:Hejaz Railway: 334
   Category:Hejaz railway station, Meda'in Saleh: 9
   File:Buiding_the_Hejaz_Railway.jpg: 1
+  search: Abdul Hamid II: 50
   search: عبد الحميد الثاني: 50
   search: Sharif Hussein of Mecca: 50
   search: الشريف حسين: 50
@@ -27,9 +29,11 @@ Queries:
   search: Emir Abdullah bin Hussein: 50
   search: الأمير فيصل: 50
   search: Fakhri Pasha Medina: 2
+  search: فخري باشا: 26
   search: T. E. Lawrence: 50
   search: Lawrence of Arabia 1918: 50
   search: لورنس العرب: 50
+  search: Hejaz railway stamp: 32
   search: Hejaz Railway postage stamp: 12
   search: طابع الحجاز: 0
   search: Hejaz railway locomotive: 50
