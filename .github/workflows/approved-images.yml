@@ -1,0 +1,70 @@
+name: Approved Riwaq EP1 photos (downsized, committed)
+
+# Manual only. Downloads the approved photos (PD, CC BY, CC BY-SA), downsizes them
+# (max width 1920, no upscaling), and commits the copies and a manifest to
+# pilot/images/approved/ on this branch. Originals stay in RUNNER_TEMP, outside the repo.
+# No audio or video is committed or uploaded here.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: approved-images-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  approve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Pillow
+        run: python -m pip install --quiet pillow
+
+      - name: Download, downsize, write manifest
+        run: |
+          python -u pilot/images/approve_images.py 2>&1 | tee approve_log.txt
+
+      - name: Guard - only images and text may be committed
+        run: |
+          git add pilot/images/approved
+          BAD=$(git diff --cached --name-only | grep -Ev '\.(jpg|csv|md)$' || true)
+          if [ -n "$BAD" ]; then echo "Unexpected files:"; echo "$BAD"; exit 1; fi
+          git diff --cached --name-only | head -50
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Riwaq EP1 approved photos: downsized (max 1920, no upscale), PD/CC BY/CC BY-SA only, manifest with credits"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Step summary
+        if: always()
+        run: |
+          {
+            echo "### Approved photos"
+            echo '```'
+            tail -40 approve_log.txt || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
