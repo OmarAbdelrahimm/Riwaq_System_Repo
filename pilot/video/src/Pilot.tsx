@@ -41,7 +41,7 @@ const FOCUS: Rect = {x: 560, y: 110, w: 800, h: 740}; // route maps, Damascus â†
 const PF = proj(FOCUS, 34.2, 19.8, 32.5);
 const WIDE: Rect = {x: 640, y: 120, w: 1140, h: 740}; // wide maps (Hejaz, Yemen, Suez, Aqaba)
 const PW = proj(WIDE, 36.2, 12.3, 19.0);
-const WORLD: Rect = {x: 380, y: 110, w: 1160, h: 740}; // donation map: Morocco to India
+const WORLD: Rect = {x: 440, y: 110, w: 1100, h: 740}; // donation map: Morocco to India
 const PWORLD = proj(WORLD, 62, 8, -12);
 
 const pts = (p: Proj, list: [number, number][]) => list.map(([lo, la]) => p(lo, la));
