@@ -1,427 +1,333 @@
 {
-  "_note": "Scene picks from candidates.json (run 53096809385). Labels: 'صورة حديثة' = modern photo, 'مقترح' = proposal, 'تخيلي' = no matching licensed image (drawn map, text card). Empty label = period image. 'pending' items are NOT used in the storyboard until verified. Descriptions are Commons page text, not checked against the original books.",
+  "_note": "Scene picks. 'file' = Commons title (downloaded by the workflow). 'visual' = animated map (map) or text card (card): no label. Labels: 'صورة حديثة' modern photo; 'مقترح' proposal. No 'تخيلي' here: that label is for drawings and re-enactments only. Unknown-creator PD items are labelled 'مصور غير معروف' automatically. Entries without 'file' are not downloaded.",
   "picks": {
     "1": [
       {
-        "id": "050",
+        "file": "File:Train medina station.jpg",
+        "note": "محطة المدينة قبل 1914"
+      },
+      {
+        "file": "File:Medina Railroad Museum - 20220720 - 02 - restored station office.jpg",
         "label": "صورة حديثة",
-        "note": "محطة المدينة اليوم (متحف)"
+        "note": "بديل لو 096 اترفض"
       }
     ],
     "2": [
       {
-        "id": "002",
-        "label": "",
-        "note": "محطة الكدم في دمشق، بداية الخط (Halladjian)"
+        "file": "File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59646.jpg",
+        "note": "محطة الكدم في دمشق"
       }
     ],
     "3": [
       {
-        "id": "080",
-        "label": "",
-        "note": "خريطة 1918: سكك سوريا وفلسطين والحجاز"
+        "file": "File:Karte der Eisenbahnen von Syrien, Palästina und Hedschaz.png",
+        "note": "خريطة 1918 للسكك الحديدية"
       }
     ],
     "4": [
       {
-        "id": null,
-        "label": "تخيلي",
-        "note": "كارت نصي: فكرة 1864 (لا توجد صورة مطابقة)"
+        "visual": "map",
+        "note": "خريطة متحركة: فكرة 1864 بدون تفاصيل مختلقة"
       }
     ],
     "5": [
       {
-        "id": "005",
-        "label": "",
-        "note": "أعمال الخط من الحجاز (Halladjian)، الوصف يذكر السلطان عبد الحميد"
+        "visual": "card",
+        "note": "كارت نصي: ما فيش صورة للسلطان بفترة 1900 بمصور مُسمّى"
       }
     ],
     "6": [
       {
-        "id": null,
-        "label": "تخيلي",
-        "note": "كارت نصي: هدف الحج المعلن"
+        "visual": "map",
+        "note": "خريطة متحركة: الحج على الجمال"
       }
     ],
     "7": [
       {
-        "id": null,
-        "label": "تخيلي",
-        "note": "خريطة متحركة مرسومة: الحجاز واليمن وقناة السويس"
+        "visual": "map",
+        "note": "خريطة متحركة: الحجاز واليمن وقناة السويس"
       }
     ],
     "8": [
       {
-        "id": null,
-        "label": "تخيلي",
+        "visual": "card",
         "note": "كارت نصي: قرار التمويل"
       }
     ],
     "9": [
       {
-        "id": null,
-        "label": "تخيلي",
-        "note": "خريطة تبرعات مرسومة"
+        "visual": "map",
+        "note": "خريطة متحركة: مصادر التبرع"
       }
     ],
     "10": [
       {
-        "id": "040",
-        "label": "",
-        "note": "طابع إيرادات سكة الحجاز 1913 (Ottoman Government)"
+        "file": "File:Hejaz Revenue 1913.jpg",
+        "note": "طابع إيرادات سكة الحجاز 1913"
       },
       {
-        "id": "097",
-        "label": "",
-        "note": "طابع إيرادات سكة الحجاز 1917 (Government of Turkey)"
+        "file": "File:Turkey 1917 Sul5267.jpg",
+        "note": "طابع إيرادات 1917"
       }
     ],
     "11": [
       {
-        "id": "063",
+        "file": "File:Abandoned Hijaz Railway station, north-western Saudi Arabia.jpg",
         "label": "صورة حديثة",
         "note": "محطة مهجورة وسط الصحرا"
       }
     ],
     "12": [
       {
-        "id": "069",
-        "label": "",
-        "note": "عمال يبنون الخط، حوالي 1905 (Nicholson)، صغيرة 500×375"
+        "file": "File:Buiding the Hejaz Railway.jpg",
+        "note": "عمال يبنون الخط حوالي 1905 (صغيرة)"
       }
     ],
     "13": [
       {
-        "id": null,
-        "label": "تخيلي",
-        "note": "كارت اسم: مايسنر (لا توجد صورة مرخصة)"
+        "visual": "card",
+        "note": "كارت اسم: مايسنر"
       }
     ],
     "14": [
       {
-        "id": "069",
-        "label": "",
+        "file": "File:Buiding the Hejaz Railway.jpg",
         "note": "عمال البناء (نفس الصورة)"
       }
     ],
     "15": [
       {
-        "id": "109",
-        "label": "",
-        "note": "محطة محصّنة 74 كم شمال المدينة، 1910 (Moritz)"
+        "file": "File:Bijâr Naṣîf Befestigte Station der Ḥiǧâzbahn, 74 km nördlich von Medina, 489 m ü. M. 1910. LCCN2014648770.jpg",
+        "note": "محطة محصّنة 1910"
       }
     ],
     "16": [
       {
-        "id": "030",
+        "file": "File:Wadi Rum railway track, Hejaz railway, Jordan.jpg",
         "label": "صورة حديثة",
-        "note": "قضبان في الصحرا، وادي رم"
+        "note": "قضبان في الصحرا"
       }
     ],
     "17": [
       {
-        "id": null,
-        "label": "تخيلي",
-        "note": "كارت نصي: كوليرا وإسقربوط"
+        "visual": "card",
+        "note": "كارت نصي"
       }
     ],
     "18": [
       {
-        "id": null,
-        "label": "تخيلي",
-        "note": "كارت نصي: قيود على غير المسلمين"
+        "visual": "map",
+        "note": "خريطة متحركة: الخط لحد المدينة"
       }
     ],
     "19": [
       {
-        "id": "091",
+        "file": "File:Medina Railway Station 2016.jpg",
         "label": "صورة حديثة",
         "note": "محطة المدينة 2016"
       }
     ],
     "20": [
       {
-        "id": null,
-        "label": "تخيلي",
-        "note": "كارت نصي: الحديد وقف قبل مكة"
+        "visual": "map",
+        "note": "خريطة متحركة: الخط بيقف قبل مكة"
       }
     ],
     "21": [
       {
-        "id": null,
-        "label": "تخيلي",
+        "visual": "card",
         "note": "كارت نصي"
       }
     ],
     "22": [
       {
-        "id": null,
-        "label": "تخيلي",
-        "note": "رسم مرسوم: جمّالة وقوافل (لا توجد صورة مرخصة بتاريخ مطابق)"
+        "visual": "card",
+        "note": "كارت نصي"
       }
     ],
     "23": [
       {
-        "id": null,
-        "label": "تخيلي",
-        "note": "كارت نصي: الهجمات"
+        "visual": "card",
+        "note": "كارت نصي"
       }
     ],
     "24": [
       {
-        "id": null,
-        "label": "تخيلي",
-        "note": "لا توجد صورة مرخصة للشريف حسين بمصوّر مُسمّى وفترة مطابقة"
+        "visual": "map",
+        "note": "خريطة متحركة: الحجاز"
       }
     ],
     "25": [
       {
-        "id": null,
-        "label": "تخيلي",
+        "visual": "card",
         "note": "كارت نصي"
       }
     ],
     "26": [
       {
-        "id": "112",
-        "label": "",
-        "note": "إعلان ثورة تركيا الفتاة 1908 (Buxton، 1909)"
+        "file": "File:Declaration of the 1908 Revolution in Ottoman Empire.png",
+        "note": "إعلان ثورة تركيا الفتاة 1908"
+      },
+      {
+        "file": "File:Abdul Hamid II 1908.jpg",
+        "note": "عبد الحميد 1908"
       }
     ],
     "27": [
       {
-        "id": null,
-        "label": "تخيلي",
+        "visual": "card",
         "note": "كارت نصي"
       }
     ],
     "28": [
       {
-        "id": "050",
+        "file": "File:Medina Railroad Museum - 20220720 - 02 - restored station office.jpg",
         "label": "صورة حديثة",
         "note": "محطة المدينة اليوم"
       }
     ],
     "29": [
       {
-        "id": "080",
-        "label": "",
+        "file": "File:Karte der Eisenbahnen von Syrien, Palästina und Hedschaz.png",
         "note": "خريطة 1918 (نفس الخريطة)"
       }
     ],
     "30": [
       {
-        "id": null,
-        "label": "تخيلي",
-        "note": "كارت نصي: 1914"
+        "visual": "map",
+        "note": "خريطة متحركة: الحرب 1914"
       }
     ],
     "31": [
       {
-        "id": "094",
-        "label": "",
-        "note": "قاطرة عند معان قبل 1920 (American Colony)"
+        "file": "File:Petra-Locomotive.jpg",
+        "note": "قاطرة عند معان قبل 1920"
       }
     ],
     "32": [
       {
-        "id": "070",
-        "label": "",
-        "note": "فيصل ولورنس، ديسمبر 1916، صغيرة 308×247 (Lawrence)"
+        "file": "File:Faisal and T E Lawrence and the Arab Revolt 1916 - 1918 Q58739 (cropped).jpg",
+        "note": "فيصل ولورنس ديسمبر 1916 (صغيرة)"
+      },
+      {
+        "file": "File:Sharif Husayn cropped.JPG",
+        "note": "الشريف حسين 1916"
       }
     ],
     "33": [
       {
-        "id": null,
-        "label": "تخيلي",
-        "note": "رسم مرسوم للتخريب: كباري وقضبان وقاطرات"
+        "visual": "map",
+        "note": "خريطة متحركة: خطوط السكة"
       }
     ],
     "34": [
       {
-        "id": "070",
-        "label": "",
-        "note": "لورنس 1916 (نفس الصورة)"
+        "file": "File:Faisal and T E Lawrence and the Arab Revolt 1916 - 1918 Q58739 (cropped).jpg",
+        "note": "لورنس 1916 (صغيرة)"
       }
     ],
     "35": [
       {
-        "id": "114",
-        "label": "",
-        "note": "فيصل ولورنس في فرساي، 1919 (Lowell Thomas)"
+        "file": "File:FeisalPartyAtVersaillesCopy.jpg",
+        "note": "فيصل ولورنس فرساي 1919"
       },
       {
-        "id": "061",
-        "label": "",
-        "note": "لورنس وعبد الله وألنبي، القدس 1921 (Matson). التاريخ مكتوب فوق الصورة"
+        "file": "File:(R-L) THOMAS EDWARD LAWRENCE, JORDANIAN RULER EMIR ABDULLAH & BRITISH GEN. EDMUND ALLENBY WHO CONQUERED PALESTINE FROM THE OTTOMANS POSE TOGETHER IN J.jpg",
+        "note": "عبد الله ولورنس، القدس 1921 (التاريخ فوق الصورة)"
       }
     ],
     "36": [
       {
-        "id": null,
-        "label": "تخيلي",
-        "note": "كارت نصي: فخري باشا. صورة 098 معلّقة لحد تأكيد المصور"
+        "file": "File:Ömer Fahreddin Paşa.jpg",
+        "note": "فخري باشا 1918 (معلّقة لحد التأكد)"
       }
     ],
     "37": [
       {
-        "id": null,
-        "label": "تخيلي",
-        "note": "كارت نصي: سنتين وسبع شهور"
+        "visual": "map",
+        "note": "خريطة متحركة: حصار المدينة"
       }
     ],
     "38": [
       {
-        "id": null,
-        "label": "تخيلي",
-        "note": "كارت نصي: الهدنة"
+        "visual": "card",
+        "note": "كارت نصي"
       }
     ],
     "39": [
       {
-        "id": null,
-        "label": "تخيلي",
-        "note": "كارت نصي: التسليم 1919"
+        "visual": "map",
+        "note": "خريطة متحركة: المدينة"
       }
     ],
     "40": [
       {
-        "id": null,
-        "label": "تخيلي",
-        "note": "خريطة متحركة مرسومة: التقسيم"
+        "visual": "map",
+        "note": "خريطة متحركة: التقسيم"
       }
     ],
     "41": [
       {
-        "id": "080",
-        "label": "",
+        "file": "File:Karte der Eisenbahnen von Syrien, Palästina und Hedschaz.png",
         "note": "خريطة 1918 قبل التقسيم"
       }
     ],
     "42": [
       {
-        "id": "054",
+        "file": "File:SHR Strecke Dar'a-Bosra.jpg",
         "label": "صورة حديثة",
-        "note": "سكة درعا–بصرى، سوريا (2007)"
+        "note": "درعا–بصرى"
       },
       {
-        "id": "065",
+        "file": "File:Aqaba Railway Corporation BW 1.JPG",
         "label": "صورة حديثة",
-        "note": "شركة سكك العقبة، الأردن (2009)"
+        "note": "سكة العقبة"
       }
     ],
     "43": [
       {
-        "id": "050",
+        "file": "File:Medina Railroad Museum - 20220720 - 02 - restored station office.jpg",
         "label": "صورة حديثة",
-        "note": "متحف محطة المدينة (2022)"
+        "note": "متحف المحطة"
       },
       {
-        "id": "063",
+        "file": "File:Abandoned Hijaz Railway station, north-western Saudi Arabia.jpg",
         "label": "صورة حديثة",
-        "note": "محطة مهجورة في السعودية"
+        "note": "محطة مهجورة"
       }
     ],
     "44": [
       {
-        "id": null,
-        "label": "تخيلي",
-        "note": "كارت نصي: مشروع 2026 (لا يوجد خط جاهز)"
+        "visual": "map",
+        "label": "مقترح",
+        "note": "خريطة متحركة: مشروع 2026 بدون مسار معلن"
       }
     ],
     "45": [
       {
-        "id": null,
-        "label": "تخيلي",
-        "note": "كارت نصي: اتفاقيات 2026 بدون مسار أو تمويل معلن"
+        "visual": "card",
+        "label": "مقترح",
+        "note": "كارت نصي: اتفاقيات 2026"
       }
     ],
     "46": [
       {
-        "id": "010",
+        "file": "File:Haramain High Speed Railway Station Interior 2022.jpg",
         "label": "صورة حديثة",
-        "note": "محطة قطار الحرمين، 2022"
+        "note": "محطة قطار الحرمين 2022"
       },
       {
-        "id": "079",
+        "file": "File:Karte Bahnstrecke Medina–Mekka.png",
         "label": "صورة حديثة",
-        "note": "خريطة مسار المدينة–مكة (الحرمين، OSM 2017)"
+        "note": "خريطة مسار الحرمين"
       }
     ],
     "47": [
       {
-        "id": null,
-        "label": "تخيلي",
-        "note": "كارت نصي: القطر وصل مكة بس مش القطر ده"
+        "visual": "card",
+        "note": "كارت نصي"
       }
     ]
   },
-  "pending_or_rejected": [
-    {
-      "id": "096",
-      "status": "مرفوض حتى نعرف المصور",
-      "file": "Train medina station.jpg",
-      "reason": "المصور: 'The original uploader was سامي الرحيلي at Arabic Wikipedia'. لا يوجد مصور مُسمّى."
-    },
-    {
-      "id": "098",
-      "status": "معلّق",
-      "file": "Ömer Fahreddin Paşa.jpg",
-      "reason": "فخري باشا 1918 PD، لكن الحقل 'Yuotka' قد يكون اسم الرافع وليس المصور."
-    },
-    {
-      "id": "116",
-      "status": "معلّق",
-      "file": "Greek lithograph celebrating the Ottoman Constitution.png",
-      "reason": "ليثوجراف 1908 PD، لكن 'Sotiris Christidis' قد يكون الرافع. لازم نتأكد من الصانع."
-    },
-    {
-      "id": "081",
-      "status": "مرفوض",
-      "file": "King Hussein bin Ali at Amman 1921.png",
-      "reason": "الرخصة متناقضة (CC BY-SA 4.0 مكتوبة، والوصف يقول Public Domain). الأصل LOC/Matson. الهوية غير مؤكدة (LOC: 'King Hussein')."
-    },
-    {
-      "id": "039",
-      "status": "مرفوض (الفترة)",
-      "file": "Abdulhamid II 1869-1.2R V01-1.1 raw Getty (only the photo).jpg",
-      "reason": "عبد الحميد كأمير سنة 1869، والنص عن السلطان سنة 1900."
-    },
-    {
-      "id": "107",
-      "status": "مرفوض (الفترة)",
-      "file": "Abdul Hamid II BNF Gallica.jpg",
-      "reason": "شاهزاده (أمير) حوالي 1867."
-    },
-    {
-      "id": "106",
-      "status": "مرفوض (المصور)",
-      "file": "Abdul Hamid II 1908.jpg",
-      "reason": "المصور 'Uncredited'."
-    },
-    {
-      "id": "104",
-      "status": "مرفوض (IWM)",
-      "file": "A sketch based on flights over the Wadi Baroda ... (IWM ART 4594)",
-      "reason": "من IWM، ممنوعة بقرار المستخدم."
-    },
-    {
-      "id": "083",
-      "status": "مرفوض (لقطة فيلم)",
-      "file": "Lawrence of Arabia train attack (from trailer) 1.jpg",
-      "reason": "لقطة من فيلم 1962 (Columbia)، الترخيص 'PD' مشكوك فيه."
-    },
-    {
-      "id": "108",
-      "status": "مرفوض (الفترة)",
-      "file": "Ali of Hejaz.jpg",
-      "reason": "1933، بعيدة عن الفترة."
-    },
-    {
-      "id": "110",
-      "status": "مرفوض (الفترة)",
-      "file": "Chief mourners at funeral of King Hussein ... LCCN2002710418.jpg",
-      "reason": "جنازة 1931."
-    }
-  ]
+  "pending_or_rejected": []
 }

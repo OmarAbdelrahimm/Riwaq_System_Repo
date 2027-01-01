@@ -68,6 +68,10 @@ SEARCHES = [
     ("Haramain high speed railway", [45, 46]),
 ]
 LOC_QUERIES = ["hejaz railway", "hejaz railroad"]
+REQUESTED = os.path.join("pilot", "images", "requested.txt")
+UNKNOWN_RE = re.compile(r"unknown|anonymous|uncredited|uploader|machine-readable|unspecified", re.I)
+PD_TPL_RE = re.compile(r"\{\{\s*(PD-[A-Za-z0-9\-]+)")
+CC_TPL_RE = re.compile(r"\{\{\s*(cc-[a-z0-9\-]+)", re.I)
 
 KW = re.compile(
     r"hejaz|hedjaz|hijaz|حجاز|medina|madina|مدينة|damascus|دمشق|ottoman|عثماني|"
@@ -175,6 +179,31 @@ def imageinfo(titles):
     return infos, missing
 
 
+def fetch_wikitext(titles):
+    """Page wikitext: the licence template names the PD reason or the CC version."""
+    out = {}
+    for i in range(0, len(titles), 25):
+        chunk = titles[i:i + 25]
+        d = api(dict(action="query", prop="revisions", rvprop="content", rvslots="main",
+                     titles="|".join(chunk)))
+        for p in d["query"].get("pages", []):
+            revs = p.get("revisions") or []
+            if revs:
+                out[p["title"].replace("_", " ")] = revs[0]["slots"]["main"]["content"]
+    return out
+
+
+def read_requested():
+    if not os.path.exists(REQUESTED):
+        return []
+    out = []
+    for line in open(REQUESTED, encoding="utf-8"):
+        line = line.strip()
+        if line and not line.startswith("#"):
+            out.append(line.replace("_", " "))
+    return out
+
+
 def ev(meta, key):
     v = (meta.get(key) or {}).get("value", "") or ""
     return html.unescape(re.sub(r"<[^>]+>", " ", v)).strip()
@@ -185,24 +214,47 @@ def year_of(date):
     return int(m.group(1)) if m else None
 
 
-def classify(ii, meta):
+def classify(ii, meta, wikitext=""):
+    """Returns (reasons, licence, photographer, attribution). Empty reasons = accepted.
+
+    PD: accepted even with an unknown creator ("مصور غير معروف"), but the page must state
+        the PD reason (a {{PD-...}} template). A CC template on a PD file = contradiction.
+    CC BY / CC BY-SA: creator must be named; the attribution text is kept for the credit line.
+    Anything contradictory, unclear or restricted is rejected.
+    """
     reasons = []
     mime = ii.get("mime", "")
     if mime not in ("image/jpeg", "image/png"):
         reasons.append(f"نوع الملف غير مدعوم: {mime}")
     lic = ev(meta, "LicenseShortName")
+    artist_raw = ev(meta, "Artist")
+    artist_known = bool(artist_raw) and not UNKNOWN_RE.search(artist_raw) and artist_raw.strip("? ") != ""
+    desc = ev(meta, "ImageDescription")
+    pd_tpl = PD_TPL_RE.search(wikitext or "")
+    cc_tpl = CC_TPL_RE.search(wikitext or "")
+    attribution, photographer = "", artist_raw
     if not lic:
         reasons.append("رخصة ناقصة")
-    elif not (PD_RE.match(lic) or CC_RE.match(lic)):
+    elif PD_RE.match(lic):
+        if cc_tpl:
+            reasons.append(f"رخصة متناقضة: PD مع قالب CC ({cc_tpl.group(1)})")
+        if not pd_tpl:
+            reasons.append("سبب PD غير موضح في صفحة الملف")
+        else:
+            attribution = f"Public domain ({pd_tpl.group(1)})"
+        photographer = artist_raw if artist_known else "مصور غير معروف"
+    elif CC_RE.match(lic):
+        if pd_tpl or re.search(r"public domain", desc, re.I):
+            reasons.append("رخصة متناقضة: CC مع وصف أو قالب Public domain")
+        if not artist_known:
+            reasons.append("رخصة CC ومصور غير مُسمّى")
+        attribution = ev(meta, "Attribution") or f"{artist_raw}, {lic}"
+    else:
         reasons.append(f"رخصة غير مقبولة: {lic}")
-    artist = ev(meta, "Artist")
-    a_low = artist.lower()
-    if not artist or "unknown" in a_low or "anonymous" in a_low or "machine-readable" in a_low or a_low.strip("? ") == "":
-        reasons.append("المصور غير مسمّى")
     restr = ev(meta, "Restrictions")
     if restr:
         reasons.append("فيه قيود: " + restr[:80])
-    return reasons, lic, artist
+    return reasons, lic, photographer, attribution
 
 
 def series_key(title):
@@ -325,7 +377,12 @@ def main():
         query_log.append(("search: " + q, len(titles)))
         log("search", q, len(titles))
 
+    requested = read_requested()
+    requested_set = set(requested)
+    for t in requested:
+        add(t, [], "requested", False)
     infos, missing = imageinfo(list(hits))
+    wikis = fetch_wikitext(list(infos))
     log("unique files:", len(hits), "imageinfo:", len(infos), "missing:", len(missing))
 
     accepted, rejected = [], []
@@ -335,12 +392,12 @@ def main():
             continue
         page, ii = infos[key]
         meta = ii.get("extmetadata") or {}
-        reasons, lic, artist = classify(ii, meta)
+        reasons, lic, artist, attribution = classify(ii, meta, wikis.get(key, ""))
         obj = ev(meta, "ObjectName")
         desc = ev(meta, "ImageDescription")[:500]
         date = ev(meta, "DateTimeOriginal")
         kw = sorted({m.lower() for m in KW.findall(" ".join([key, obj, desc]))})
-        if h["need_kw"] and not kw:
+        if h["need_kw"] and not kw and key not in requested_set:
             reasons.append("مفيش كلمة مرتبطة بالموضوع في الاسم أو الوصف")
         link = ii.get("descriptionurl", "")
         if reasons:
@@ -352,6 +409,7 @@ def main():
             "link": link,
             "licence": lic,
             "photographer": artist,
+            "attribution": attribution,
             "date": date,
             "year": year,
             "modern_flag": "MODERN-1950+" if year and year >= 1950 else ("UNDATED" if not year else ""),
@@ -368,19 +426,28 @@ def main():
         accepted.append(rec)
 
     accepted.sort(key=lambda r: (-r["score"], r["file"]))
-    selected, group_count = [], {}
+    selected = [r for r in accepted if r["file"] in requested_set]
+    group_count, extra = {}, 0
     for r in accepted:
+        if r["file"] in requested_set:
+            continue
         g = series_key(r["file"])
         if group_count.get(g, 0) >= PER_SERIES:
             rejected.append({"title": r["file"], "link": r["link"],
                              "reasons": f"تكرار: أكتر من {PER_SERIES} صور في نفس السلسلة ({g})"})
             continue
-        if len(selected) >= MAX_DOWNLOADS:
+        if extra >= MAX_DOWNLOADS:
             rejected.append({"title": r["file"], "link": r["link"],
-                             "reasons": f"مقبولة الرخصة لكن فوق حد التنزيل ({MAX_DOWNLOADS})"})
+                             "reasons": f"مقبولة لكن فوق حد التنزيل الإضافي ({MAX_DOWNLOADS})"})
             continue
         group_count[g] = group_count.get(g, 0) + 1
+        extra += 1
         selected.append(r)
+    for r in accepted:
+        r["downloaded"] = "yes" if r in selected else "pool only"
+    for t in requested:
+        if t not in {r["file"] for r in accepted}:
+            log("requested but not accepted:", t)
     for i, r in enumerate(selected, 1):
         r["id"] = f"{i:03d}"
         r["download_file"] = f"{r['id']}_{safe_name(r['file'])}"
@@ -412,7 +479,7 @@ def main():
         except Exception as e:
             loc_errors.append(f"{q}: {type(e).__name__}: {e}")
 
-    cand_fields = ["id", "download_file", "file", "link", "licence", "photographer", "date",
+    cand_fields = ["id", "download_file", "file", "link", "licence", "photographer", "attribution", "date",
                    "year", "modern_flag", "small", "dl_size", "scenes", "queries", "keywords",
                    "object", "description", "dl_error"]
     for r in selected:
@@ -421,6 +488,15 @@ def main():
         r["small"] = "SMALL" if r.get("small") else ""
     write_csv(os.path.join(OUT, "candidates.csv"), selected, cand_fields)
     write_csv(os.path.join(OUT, "rejected.csv"), rejected, ["title", "link", "reasons"])
+    pool_rows = []
+    for r in accepted:
+        row = dict(r)
+        row["scenes"] = ",".join(str(x) for x in r["scenes"]) if isinstance(r["scenes"], list) else r["scenes"]
+        row["queries"] = " | ".join(r["queries"]) if isinstance(r["queries"], list) else r["queries"]
+        pool_rows.append(row)
+    write_csv(os.path.join(OUT, "pool.csv"), pool_rows,
+              ["file", "link", "licence", "photographer", "attribution", "date", "modern_flag",
+               "downloaded", "keywords", "scenes", "queries", "object", "description"])
     with open(os.path.join(OUT, "candidates.json"), "w", encoding="utf-8") as f:
         json.dump(selected, f, ensure_ascii=False, indent=1)
     with open(os.path.join(OUT, "loc_search.json"), "w", encoding="utf-8") as f:

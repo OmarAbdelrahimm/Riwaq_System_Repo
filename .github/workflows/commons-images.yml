@@ -7,6 +7,9 @@ on:
     paths:
       - ".github/workflows/commons-images.yml"
       - "pilot/images/fetch_commons.py"
+      - "pilot/images/review_sheets.py"
+      - "pilot/images/requested.txt"
+      - "pilot/images/picks.json"
   workflow_dispatch:
 
 permissions:
@@ -47,6 +50,11 @@ jobs:
           mkdir -p pilot/images/output
           python -u pilot/images/fetch_commons.py 2>&1 | tee pilot/images/output/run_log.txt
 
+      - name: Review sheets for chosen images only (thumbnails)
+        if: success()
+        run: |
+          python -u pilot/images/review_sheets.py 2>&1 | tee pilot/images/output/review_log.txt
+
       - name: Step summary
         if: always()
         run: |
@@ -59,8 +67,12 @@ jobs:
           mkdir -p pilot/images/output
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pilot/images/output
-          git status --short pilot/images/output | head -50
+          git add pilot/images/output pilot/images/review
+          # Guard: only the review sheets may be images in this commit; originals never.
+          if git diff --cached --name-only | grep -iE '\.(jpg|jpeg|png)$' | grep -vE '^pilot/images/review/review_sheet_[0-9]+\.jpg$'; then
+            echo "REFUSING: original or unexpected images are staged"; exit 1
+          fi
+          git status --short pilot/images/output pilot/images/review | head -50
           if git diff --cached --quiet; then
             echo "No text output changes."
           else

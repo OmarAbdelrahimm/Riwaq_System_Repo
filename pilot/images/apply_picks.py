@@ -34,74 +34,67 @@ def ts(sec):
     return f"{int(m):02d}:{s:06.3f}"
 
 
-def cell(text):
+def cell_text(text):
     return (text or "—").replace("|", "/").replace("\n", " ")
 
 
 def main():
-    picks = json.load(open(PICKS, encoding="utf-8"))
-    cands = {c["id"]: c for c in json.load(open(CANDS, encoding="utf-8"))}
+    data = json.load(open(PICKS, encoding="utf-8"))
+    picks = data["picks"]
+    cands = {c["file"]: c for c in json.load(open(CANDS, encoding="utf-8"))}
     scenes = json.load(open(SCENES, encoding="utf-8"))
     assert len(scenes) == 47, f"expected 47 scenes, got {len(scenes)}"
 
     rows, md_cells = [], {}
-    for sc_key, items in picks["picks"].items():
+    for sc_key, items in picks.items():
         sc = int(sc_key)
-        parts = []
+        cell = md_cells.setdefault(sc, {"img": [], "link": [], "lic": [], "note": []})
         for it in items:
-            cid = it.get("id")
             label = it.get("label", "")
             note = it.get("note", "")
-            if cid is None:
+            if "visual" in it:
+                kind = "خريطة متحركة" if it["visual"] == "map" else "كارت نصي"
+                cell["img"].append(f"{kind}" + (f" [{label}]" if label else ""))
+                cell["link"].append("—")
+                cell["lic"].append("— (مُنتَج داخلي)")
+                cell["note"].append(note)
                 rows.append({"scene": sc, "id": "", "filename": "", "link": "", "licence": "",
                              "photographer": "", "label": label, "small": "", "note": note,
-                             "status": "بدون صورة مرخصة: " + label})
-                parts.append(f"{label}: {note}")
+                             "status": kind})
                 continue
-            if cid not in cands:
-                raise SystemExit(f"scene {sc}: id {cid} not in candidates.json")
-            c = cands[cid]
-            if c["licence"] not in ("Public domain",) and not c["licence"].startswith("CC BY"):
-                raise SystemExit(f"scene {sc}: licence not allowed: {c['licence']}")
-            if not c.get("photographer"):
-                raise SystemExit(f"scene {sc}: no photographer on {cid}")
+            f = it["file"]
+            c = cands.get(f)
+            if c is None:
+                raise SystemExit(f"scene {sc}: {f} not in candidates.json (not downloaded)")
+            attribution = c.get("attribution") or ""
+            if not attribution:
+                raise SystemExit(f"scene {sc}: no attribution for {f}")
+            short = f.replace("File:", "")[:38]
             small = c.get("small", "")
-            rows.append({"scene": sc, "id": cid, "filename": c["file"], "link": c["link"],
-                         "licence": c["licence"], "photographer": c["photographer"],
-                         "label": label, "small": small, "note": note,
-                         "status": "مرشحة - تنتظر مراجعتك"})
-            short = c["file"].replace("File:", "")[:38]
             tag = f" [{label}]" if label else ""
             sm = " [صغيرة]" if small else ""
-            parts.append(f"#{cid} {short}{tag}{sm}: {note}")
-            md_cells.setdefault(sc, {"img": [], "link": [], "lic": []})
-            md_cells[sc]["img"].append(f"#{cid} {short}{tag}{sm}")
-            md_cells[sc]["link"].append(c["link"])
-            md_cells[sc]["lic"].append(f"{c['licence']} · {c['photographer']}")
-        if sc in md_cells:
-            md_cells[sc]["note"] = " / ".join(parts)
-        else:
-            md_cells[sc] = {"img": [], "link": [], "lic": [], "note": " / ".join(parts)}
-
-    for p in picks["pending_or_rejected"]:
-        rows.append({"scene": "", "id": p["id"], "filename": p["file"], "link": cands.get(p["id"], {}).get("link", ""),
-                     "licence": cands.get(p["id"], {}).get("licence", ""),
-                     "photographer": cands.get(p["id"], {}).get("photographer", ""),
-                     "label": "", "small": "", "note": p["reason"], "status": p["status"]})
+            cell["img"].append(f"#{c['id']} {short}{tag}{sm}")
+            cell["link"].append(c["link"])
+            cell["lic"].append(f"{c['licence']} · {c['photographer']}")
+            cell["note"].append(note)
+            rows.append({"scene": sc, "id": c["id"], "filename": f, "link": c["link"],
+                         "licence": c["licence"], "photographer": c["photographer"],
+                         "label": label, "small": small, "note": note,
+                         "status": "مرشحة - تنتظر مراجعتك (" + attribution + ")"})
 
     with open(SHEET_CSV, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["scene", "id", "filename", "link", "licence", "photographer",
                                           "label", "small", "note", "status"])
         w.writeheader()
-        for r in sorted(rows, key=lambda r: (0 if r["scene"] != "" else 1, int(r["scene"] or 0), r["id"])):
+        for r in sorted(rows, key=lambda r: (int(r["scene"]), r["id"])):
             w.writerow(r)
 
     lines = [
         "# Riwaq EP1 · قطر ما وصلش مكة · ستوري بورد (توقيت حقيقي من الصوت)",
         "",
         "النص: السكربت المعتمد (القسم [3]). التوقيت: من الصوت الكامل `ruwaq-full-narration_v1_chapter-pauses.wav` (329.99 ث).",
-        "الصور: مرشحات من Wikimedia Commons (تشغيل GitHub Actions `commons-images`)، مختارة من الوصف والمصور والرخصة والفترة. الصور نفسها مش في Git. الـcontact sheet في الـartifact `riwaq-ep1-commons-candidates`.",
-        "الوسوم: بدون وسم = صورة تاريخية مطابقة لفترة الوصف. «صورة حديثة» = صورة من زمن حالي. «مقترح» = اقتراح. «تخيلي» = لا توجد صورة مرخصة ومطابقة، والبديل كارت أو رسم مكتوب عليه تخيلي. [صغيرة] = أقل من 1080 بكسل في أصغر ضلع.",
+        "الصور: من Wikimedia Commons عبر GitHub Actions (`commons-images`). قواعد الرخصة: Public Domain (مع سبب الصفحة) أو CC BY / CC BY-SA بنسبة المصور. الصور الأصلية مش في Git. الـsheets المراجعة في `pilot/images/review/`.",
+        "الوسوم: «صورة حديثة» = صورة من زمن حالي. «مقترح» = اقتراح. «مصور غير معروف» = PD بدون مصور مُسمّى. «صغيرة» = أقل من 1080 بكسل. «خريطة متحركة» و«كارت نصي» مش صور، ومش بيتعلّموا «تخيلي».",
         "",
     ]
     chapter = None
@@ -112,20 +105,17 @@ def main():
                       "| # | التوقيت | المدة | الجملة | الصورة | الرابط | الترخيص | ملاحظة |",
                       "|---|---|---|---|---|---|---|---|"]
         timing = f"{ts(s['start'])} → {ts(s['end'])}"
-        text = cell(s["text"])
-        m = md_cells.get(s["scene"], {})
-        img = "<br>".join(m.get("img", [])) or "تخيلي"
-        link = "<br>".join(m.get("link", [])) or "—"
-        lic = "<br>".join(m.get("lic", [])) or "—"
-        note = cell(m.get("note", ""))
-        lines.append(f"| {s['scene']} | {timing} | {s['duration']:.2f} | {text} | {cell(img)} | {cell(link)} | {cell(lic)} | {note} |")
-    lines += ["", f"عدد المشاهد: {len(scenes)}. آخر توقيت: {ts(scenes[-1]['end'])}.", "",
-              "## صور مستبعدة أو معلّقة (مش في الستوري بورد)", ""]
-    for p in picks["pending_or_rejected"]:
-        lines.append(f"- #{p['id']} · {p['file']} · **{p['status']}**: {p['reason']}")
+        text = cell_text(s["text"])
+        m = md_cells.get(s["scene"], {"img": [], "link": [], "lic": [], "note": []})
+        img = "<br>".join(m["img"]) or "—"
+        link = "<br>".join(m["link"]) or "—"
+        lic = "<br>".join(m["lic"]) or "—"
+        note = cell_text(" / ".join(m["note"]))
+        lines.append(f"| {s['scene']} | {timing} | {s['duration']:.2f} | {text} | {cell_text(img)} | {cell_text(link)} | {cell_text(lic)} | {note} |")
+    lines += ["", f"عدد المشاهد: {len(scenes)}. آخر توقيت: {ts(scenes[-1]['end'])}."]
     with open(MD, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
-    print("wrote", SHEET_CSV, len(rows), "rows;", "wrote", MD)
+    print("wrote", SHEET_CSV, len(rows), "rows; wrote", MD)
 
 
 if __name__ == "__main__":
