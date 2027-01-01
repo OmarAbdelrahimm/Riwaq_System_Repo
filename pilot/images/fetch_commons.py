@@ -30,6 +30,7 @@ LOC_API = "https://www.loc.gov/search/"
 SLEEP = 1.0  # serial requests, about one per second
 MAX_DOWNLOADS = 120
 MAX_TRIES = 8
+PER_SERIES = 5
 TRANSIENT_CODES = {"cirrussearch-too-busy-error", "ratelimited", "readonly"}
 PER_SHEET = 40
 
@@ -195,12 +196,20 @@ def classify(ii, meta):
     elif not (PD_RE.match(lic) or CC_RE.match(lic)):
         reasons.append(f"رخصة غير مقبولة: {lic}")
     artist = ev(meta, "Artist")
-    if not artist or artist.lower() in ("unknown", "anonymous", "?"):
-        reasons.append("المصور غير معروف")
+    a_low = artist.lower()
+    if not artist or "unknown" in a_low or "anonymous" in a_low or "machine-readable" in a_low or a_low.strip("? ") == "":
+        reasons.append("المصور غير مسمّى")
     restr = ev(meta, "Restrictions")
     if restr:
         reasons.append("فيه قيود: " + restr[:80])
     return reasons, lic, artist
+
+
+def series_key(title):
+    """Group near-duplicate series (same album/place), so one series cannot fill the pool."""
+    words = re.findall(r"[A-Za-z]{3,}", title)
+    words = [w.lower() for w in words if w.lower() not in ("file", "jpg", "jpeg", "png", "the", "and", "of")]
+    return " ".join(words[:6])
 
 
 def safe_name(title):
@@ -357,10 +366,19 @@ def main():
         accepted.append(rec)
 
     accepted.sort(key=lambda r: (-r["score"], r["file"]))
-    selected = accepted[:MAX_DOWNLOADS]
-    for r in accepted[MAX_DOWNLOADS:]:
-        rejected.append({"title": r["file"], "link": r["link"],
-                         "reasons": f"مقبولة الرخصة لكن فوق حد التنزيل ({MAX_DOWNLOADS})"})
+    selected, group_count = [], {}
+    for r in accepted:
+        g = series_key(r["file"])
+        if group_count.get(g, 0) >= PER_SERIES:
+            rejected.append({"title": r["file"], "link": r["link"],
+                             "reasons": f"تكرار: أكتر من {PER_SERIES} صور في نفس السلسلة ({g})"})
+            continue
+        if len(selected) >= MAX_DOWNLOADS:
+            rejected.append({"title": r["file"], "link": r["link"],
+                             "reasons": f"مقبولة الرخصة لكن فوق حد التنزيل ({MAX_DOWNLOADS})"})
+            continue
+        group_count[g] = group_count.get(g, 0) + 1
+        selected.append(r)
     for i, r in enumerate(selected, 1):
         r["id"] = f"{i:03d}"
         r["download_file"] = f"{r['id']}_{safe_name(r['file'])}"
