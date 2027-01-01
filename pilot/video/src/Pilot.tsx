@@ -540,7 +540,7 @@ const DrawingScene: React.FC<{s: Scene}> = ({s}) => {
 };
 
 // ---------- photo specs (credits copied from pilot/images/approved/MANIFEST.csv) ----------
-const P_ABANDONED: PhotoSpec = {src: "Abandoned_Hijaz_Railway_station_north_western_Saudi_Arabia.jpg", label: "صورة حديثة · محطة مهجورة وسط الصحراء", credit: "تصوير: Richard Mortel · CC BY 2.0", x: 600, y: 170, w: 760, photoH: 430, fs: 38, lines: 1, rot: -2};
+const P_ABANDONED: PhotoSpec = {src: "Abandoned_Hijaz_Railway_station_north_western_Saudi_Arabia.jpg", label: "صورة حديثة · محطة مهجورة وسط الصحراء", credit: "تصوير: Richard Mortel · CC BY 2.0", x: 600, y: 170, w: 760, photoH: 400, fs: 38, lines: 2, rot: -2};
 const P_STAMP_1913: PhotoSpec = {src: "Hejaz_Revenue_1913.jpg", label: "طابع إيرادات سكة الحجاز (1913)", credit: "الحكومة العثمانية · الملك العام", x: 520, y: 300, w: 520, photoH: 300, fs: 30, lines: 2, rot: -3};
 const P_STAMP_1917: PhotoSpec = {src: "Turkey_1917_Sul5267.jpg", label: "طابع إيرادات (1917)", credit: "الحكومة التركية · الملك العام", x: 1000, y: 260, w: 520, photoH: 300, fs: 30, lines: 2, rot: 2};
 const P_BUILDING: PhotoSpec = {src: "Buiding_the_Hejaz_Railway.jpg", label: "عمال يبنون سكة الحجاز · صورة قديمة", credit: "تصوير: James Nicholson · الملك العام", x: 680, y: 190, w: 560, photoH: 400, fs: 34, lines: 2, rot: 1};
