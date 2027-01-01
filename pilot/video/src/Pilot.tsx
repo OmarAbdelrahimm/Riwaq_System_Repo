@@ -49,7 +49,7 @@ const MEC: [number, number] = [39.83, 21.42];
 
 const MAP2: Rect = {x: 930, y: 110, w: 870, h: 740}; // counter scene: Damascus → Medina
 const P2 = proj(MAP2, 33.7, 24.0, 31.0);
-const MAP3: Rect = {x: 110, y: 110, w: 890, h: 740}; // Medina → Mecca
+const MAP3: Rect = {x: 200, y: 110, w: 890, h: 740}; // Medina → Mecca
 const P3 = proj(MAP3, 33.9, 21.0, 29.1);
 
 const pts = (p: Proj, list: [number, number][]) => list.map(([lo, la]) => p(lo, la));
@@ -233,10 +233,10 @@ const Scene1: React.FC = () => {
         label="صورة حديثة · محطة المدينة" credit="تصوير: الدبوني · CC BY-SA 4.0 · معدلة لونياً" w={768} photoH={300} fs={30}
         style={{left: 1000, top: 70, transform: "rotate(-3deg)"}} />
       <PhotoCard src="Bij_r_Na_f_Befestigte_Station_der_i_zbahn_74_km_n_rdlich_von.jpg" enterAt={ENTER.bijar}
-        label="محطة الحجاز، 74 كم شمال المدينة (1910)" credit="تصوير: Moritz · الملك العام" w={330} photoH={200} fs={22}
+        label="محطة الحجاز، 74 كم شمال المدينة (1910)" credit="تصوير: Moritz · الملك العام" w={330} photoH={200} fs={22} lines={2}
         style={{left: 820, top: 470, transform: "rotate(2deg)"}} />
       <PhotoCard src="Buiding_the_Hejaz_Railway.jpg" enterAt={ENTER.buiding}
-        label="عمال يبنون سكة الحجاز (نحو 1905)" credit="تصوير: James Nicholson · الملك العام" w={330} photoH={170} fs={22}
+        label="عمال يبنون سكة الحجاز (نحو 1905)" credit="تصوير: James Nicholson · الملك العام" w={330} photoH={170} fs={22} lines={2}
         style={{left: 1440, top: 560, transform: "rotate(-2deg)"}} />
     </>
   );
@@ -264,12 +264,12 @@ const Scene2: React.FC = () => {
       <div style={{position: "absolute", left: 120, top: 492, width: 700, height: 36, background: rgba(T.offWhite, 0.12)}}>
         <div style={{width: (700 * (shown ? barVal : 40)) / 40, height: 36, background: T.gold, opacity: shown ? 1 : 0}} />
       </div>
+      <PhotoCard src="Buiding_the_Hejaz_Railway.jpg"
+        label="عمال يبنون سكة الحجاز (نحو 1905)" credit="تصوير: James Nicholson · الملك العام" w={560} photoH={160} fs={30} lines={2}
+        style={{left: 600, top: 530, transform: "rotate(2deg)"}} />
       <PhotoCard src="SHR_Strecke_Dar_a_Bosra.jpg"
         label="صورة حديثة · خط درعا–بصرى" credit="تصوير: Reinhard Dietrich · CC BY-SA 3.0" w={560} photoH={160} fs={30} lines={1}
         style={{left: 110, top: 548, transform: "rotate(-2deg)"}} />
-      <PhotoCard src="Buiding_the_Hejaz_Railway.jpg"
-        label="عمال يبنون سكة الحجاز (نحو 1905)" credit="تصوير: James Nicholson · الملك العام" w={560} photoH={160} fs={30} lines={2}
-        style={{left: 520, top: 530, transform: "rotate(2deg)"}} />
     </>
   );
 };
@@ -283,12 +283,12 @@ const Scene3: React.FC = () => {
   return (
     <>
       <MapLayer rect={MAP3} p={P3} routeP={routeP} mecca={mecca} note={note} caravan={0} caravanO={0} countries />
-      <PhotoCard src="Abandoned_Hijaz_Railway_station_north_western_Saudi_Arabia.jpg"
-        label="صورة حديثة · محطة مهجورة على خط الحجاز" credit="تصوير: Richard Mortel · CC BY 2.0" w={616} photoH={280} fs={34} lines={2}
-        style={{left: 1150, top: 110, transform: "rotate(-2deg)"}} />
       <PhotoCard src="Wadi_Rum_railway_track_Hejaz_railway_Jordan.jpg"
-        label="صورة حديثة · سكة حديد الحجاز في وادي رم (الأردن)" credit="تصوير: Vyacheslav Argenberg · CC BY 4.0" w={616} photoH={280} fs={34} lines={2}
-        style={{left: 1190, top: 330, transform: "rotate(2deg)"}} />
+        label="صورة حديثة · سكة حديد الحجاز في وادي رم (الأردن)" credit="تصوير: Vyacheslav Argenberg · CC BY 4.0" w={616} photoH={260} fs={34} lines={2}
+        style={{left: 1190, top: 400, transform: "rotate(2deg)"}} />
+      <PhotoCard src="Abandoned_Hijaz_Railway_station_north_western_Saudi_Arabia.jpg"
+        label="صورة حديثة · محطة مهجورة على خط الحجاز" credit="تصوير: Richard Mortel · CC BY 2.0" w={616} photoH={260} fs={34} lines={2}
+        style={{left: 1150, top: 110, transform: "rotate(-2deg)"}} />
     </>
   );
 };
@@ -319,15 +319,15 @@ const Scene4: React.FC = () => {
       <div style={{position: "absolute", left: LX - 16, top: LINE_Y - 16, width: 32, height: 32, borderRadius: 16, background: T.white, opacity: leftO}} />
       <div style={{position: "absolute", left: LX - 320, top: 360, width: 640, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 56, color: T.white, opacity: leftO, direction: "rtl"}}>الفكرة القديمة</div>
       <div style={{position: "absolute", left: LX - 320, top: 170, width: 640, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 130, color: T.gold, opacity: yearO, transform: `scale(${yearS})`}}>1864</div>
-      <PhotoCard src="Hejaz_Revenue_1913.jpg"
-        label="طابع إيرادات سكة الحجاز (1913)" credit="الحكومة العثمانية · الملك العام" w={476} photoH={170} fs={30} lines={2}
-        style={{left: 260, top: 530}} />
-      <PhotoCard src="Turkey_1917_Sul5267.jpg"
-        label="طابع إيرادات الحجاز (1917)" credit="الحكومة التركية · الملك العام" w={476} photoH={170} fs={30} lines={2}
-        style={{left: 700, top: 530}} />
       <PhotoCard src="Buiding_the_Hejaz_Railway.jpg"
         label="عمال يبنون سكة الحجاز (نحو 1905)" credit="James Nicholson · الملك العام" w={476} photoH={170} fs={30} lines={2}
         style={{left: 1140, top: 530}} />
+      <PhotoCard src="Turkey_1917_Sul5267.jpg"
+        label="طابع إيرادات الحجاز (1917)" credit="الحكومة التركية · الملك العام" w={476} photoH={170} fs={30} lines={2}
+        style={{left: 700, top: 530}} />
+      <PhotoCard src="Hejaz_Revenue_1913.jpg"
+        label="طابع إيرادات سكة الحجاز (1913)" credit="الحكومة العثمانية · الملك العام" w={476} photoH={170} fs={30} lines={2}
+        style={{left: 260, top: 530}} />
     </AbsoluteFill>
   );
 };
