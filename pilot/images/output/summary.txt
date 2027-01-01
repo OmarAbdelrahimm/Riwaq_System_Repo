@@ -1,0 +1,39 @@
+Unique Commons files found: 838
+Imageinfo missing: 0
+Accepted (licence + creator + no restrictions + topic): 607
+Downloaded: 120 of 120 selected
+Small (short side < 1080): 87
+Modern or undated flagged: 60
+Contact sheets: 3
+LOC hits (manual only, not downloaded): 100; LOC errors: none
+Failed queries (exact error): [('search: Abdul Hamid II', "RuntimeError: Commons API error: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}"), ('search: فخري باشا', "RuntimeError: Commons API error: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}"), ('search: Hejaz railway stamp', "RuntimeError: Commons API error: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}")]
+Rejection reasons (count):
+  مقبولة الرخصة لكن فوق حد التنزيل (120): 487
+  مفيش كلمة مرتبطة بالموضوع في الاسم أو الوصف: 119
+  نوع الملف غير مدعوم: 98
+  المصور غير معروف: 55
+  رخصة غير مقبولة: 53
+  فيه قيود: 4
+Queries:
+  Category:Hejaz Railway during Arab Revolt: 94
+  Category:Hejaz Railway: 334
+  Category:Hejaz railway station, Meda'in Saleh: 9
+  File:Buiding_the_Hejaz_Railway.jpg: 1
+  search: عبد الحميد الثاني: 50
+  search: Sharif Hussein of Mecca: 50
+  search: الشريف حسين: 50
+  search: Emir Faisal Arab Revolt: 17
+  search: Prince Faisal 1918: 17
+  search: Emir Abdullah bin Hussein: 50
+  search: الأمير فيصل: 50
+  search: Fakhri Pasha Medina: 2
+  search: T. E. Lawrence: 50
+  search: Lawrence of Arabia 1918: 50
+  search: لورنس العرب: 50
+  search: Hejaz Railway postage stamp: 12
+  search: طابع الحجاز: 0
+  search: Hejaz railway locomotive: 50
+  search: Medina railway station: 50
+  search: Hajj pilgrims train: 37
+  search: Young Turks 1908 revolution: 50
+  search: Haramain high speed railway: 13

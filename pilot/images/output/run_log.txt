@@ -1,88 +1,213 @@
-04:13:49 User-Agent: RiwaqEP1-ImageResearch/1.0 (https://github.com/OmarAbdelrahimm/Riwaq_System_Repo; editorial research for a documentary; contact via repository issues)
-04:13:50 Commons reachable: Wikimedia Commons
-04:13:51 Category:Hejaz Railway during Arab Revolt 94 files
-04:14:11 Category:Hejaz Railway 334 files
-04:14:12 Category:Hejaz railway station, Meda'in Saleh 9 files
-04:14:13 Commons transient error cirrussearch-too-busy-error; waiting
-04:14:35 search Abdul Hamid II 50
-04:14:36 search عبد الحميد الثاني 50
-04:14:38 Commons transient error cirrussearch-too-busy-error; waiting
-04:14:59 search Sharif Hussein of Mecca 50
-04:15:01 search الشريف حسين 50
-04:15:02 Commons transient error cirrussearch-too-busy-error; waiting
-04:15:23 Commons transient error cirrussearch-too-busy-error; waiting
-04:16:04 Commons transient error cirrussearch-too-busy-error; waiting
-04:17:05 Commons transient error cirrussearch-too-busy-error; waiting
-04:18:27 search Emir Faisal Arab Revolt 17
-04:18:28 Commons transient error cirrussearch-too-busy-error; waiting
-04:18:49 Commons transient error cirrussearch-too-busy-error; waiting
-04:19:30 Commons transient error cirrussearch-too-busy-error; waiting
-04:20:32 search Prince Faisal 1918 17
-04:20:33 Commons transient error cirrussearch-too-busy-error; waiting
-04:20:54 search Emir Abdullah bin Hussein 50
-04:20:56 search الأمير فيصل 50
-04:20:57 Commons transient error cirrussearch-too-busy-error; waiting
-04:21:18 search Fakhri Pasha Medina 2
-04:21:20 Commons transient error cirrussearch-too-busy-error; waiting
-04:21:41 Commons transient error cirrussearch-too-busy-error; waiting
-04:22:22 search فخري باشا 26
-04:22:24 search T. E. Lawrence 50
-04:22:25 search Lawrence of Arabia 1918 50
-04:22:26 Commons transient error cirrussearch-too-busy-error; waiting
-04:22:47 Commons transient error cirrussearch-too-busy-error; waiting
-04:23:29 search لورنس العرب 50
-04:23:30 Commons transient error cirrussearch-too-busy-error; waiting
-04:23:51 Commons transient error cirrussearch-too-busy-error; waiting
-04:24:32 Commons transient error cirrussearch-too-busy-error; waiting
-04:25:33 Commons transient error cirrussearch-too-busy-error; waiting
-04:26:55 FAILED search Hejaz railway stamp RuntimeError: Commons API error: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}
-04:26:56 search Hejaz Railway postage stamp 12
-04:26:57 Commons transient error cirrussearch-too-busy-error; waiting
-04:27:18 Commons transient error cirrussearch-too-busy-error; waiting
-04:27:59 Commons transient error cirrussearch-too-busy-error; waiting
-04:29:01 search طابع الحجاز 0
-04:29:02 Commons transient error cirrussearch-too-busy-error; waiting
-04:29:23 Commons transient error cirrussearch-too-busy-error; waiting
-04:30:05 search Hejaz railway locomotive 50
-04:30:06 Commons transient error cirrussearch-too-busy-error; waiting
-04:30:27 Commons transient error cirrussearch-too-busy-error; waiting
-04:31:08 Commons transient error cirrussearch-too-busy-error; waiting
-04:32:09 search Medina railway station 50
-04:32:11 search Hajj pilgrims train 37
-04:32:12 search Young Turks 1908 revolution 50
-04:32:14 Commons transient error cirrussearch-too-busy-error; waiting
-04:32:35 search Haramain high speed railway 13
-ERROR: HTTPError: HTTP Error 414: URI Too Long
-Traceback (most recent call last):
-  File "/home/runner/work/Riwaq_System_Repo/Riwaq_System_Repo/pilot/images/fetch_commons.py", line 429, in <module>
-    main()
-  File "/home/runner/work/Riwaq_System_Repo/Riwaq_System_Repo/pilot/images/fetch_commons.py", line 312, in main
-    infos, missing = imageinfo(list(hits))
-                     ^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Riwaq_System_Repo/Riwaq_System_Repo/pilot/images/fetch_commons.py", line 162, in imageinfo
-    d = api(dict(action="query", prop="imageinfo", titles="|".join(chunk),
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Riwaq_System_Repo/Riwaq_System_Repo/pilot/images/fetch_commons.py", line 119, in api
-    data = json.loads(_open(req).decode("utf-8"))
-                      ^^^^^^^^^^
-  File "/home/runner/work/Riwaq_System_Repo/Riwaq_System_Repo/pilot/images/fetch_commons.py", line 91, in _open
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
-    response = meth(req, response)
-               ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
-    response = self.parent.error(
-               ^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
-    return self._call_chain(*args)
-           ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
-    raise HTTPError(req.full_url, code, msg, hdrs, fp)
-urllib.error.HTTPError: HTTP Error 414: URI Too Long
+04:34:37 User-Agent: RiwaqEP1-ImageResearch/1.0 (https://github.com/OmarAbdelrahimm/Riwaq_System_Repo; editorial research for a documentary; contact via repository issues)
+04:34:38 Commons reachable: Wikimedia Commons
+04:34:40 Category:Hejaz Railway during Arab Revolt 94 files
+04:34:59 Category:Hejaz Railway 334 files
+04:35:00 Category:Hejaz railway station, Meda'in Saleh 9 files
+04:35:02 Commons transient error cirrussearch-too-busy-error; waiting
+04:35:23 Commons transient error cirrussearch-too-busy-error; waiting
+04:36:04 Commons transient error cirrussearch-too-busy-error; waiting
+04:37:05 Commons transient error cirrussearch-too-busy-error; waiting
+04:38:26 FAILED search Abdul Hamid II RuntimeError: Commons API error: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}
+04:38:28 search عبد الحميد الثاني 50
+04:38:29 Commons transient error cirrussearch-too-busy-error; waiting
+04:38:50 search Sharif Hussein of Mecca 50
+04:38:51 Commons transient error cirrussearch-too-busy-error; waiting
+04:39:13 search الشريف حسين 50
+04:39:14 search Emir Faisal Arab Revolt 17
+04:39:15 search Prince Faisal 1918 17
+04:39:16 Commons transient error cirrussearch-too-busy-error; waiting
+04:39:38 search Emir Abdullah bin Hussein 50
+04:39:39 search الأمير فيصل 50
+04:39:40 search Fakhri Pasha Medina 2
+04:39:41 Commons transient error cirrussearch-too-busy-error; waiting
+04:40:03 Commons transient error cirrussearch-too-busy-error; waiting
+04:40:44 Commons transient error cirrussearch-too-busy-error; waiting
+04:41:45 Commons transient error cirrussearch-too-busy-error; waiting
+04:43:06 FAILED search فخري باشا RuntimeError: Commons API error: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}
+04:43:07 Commons transient error cirrussearch-too-busy-error; waiting
+04:43:28 Commons transient error cirrussearch-too-busy-error; waiting
+04:44:10 search T. E. Lawrence 50
+04:44:11 Commons transient error cirrussearch-too-busy-error; waiting
+04:44:32 Commons transient error cirrussearch-too-busy-error; waiting
+04:45:13 Commons transient error cirrussearch-too-busy-error; waiting
+04:46:15 search Lawrence of Arabia 1918 50
+04:46:16 search لورنس العرب 50
+04:46:17 Commons transient error cirrussearch-too-busy-error; waiting
+04:46:38 Commons transient error cirrussearch-too-busy-error; waiting
+04:47:19 Commons transient error cirrussearch-too-busy-error; waiting
+04:48:20 Commons transient error cirrussearch-too-busy-error; waiting
+04:49:41 FAILED search Hejaz railway stamp RuntimeError: Commons API error: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}
+04:49:43 search Hejaz Railway postage stamp 12
+04:49:44 Commons transient error cirrussearch-too-busy-error; waiting
+04:50:05 Commons transient error cirrussearch-too-busy-error; waiting
+04:50:46 search طابع الحجاز 0
+04:50:48 search Hejaz railway locomotive 50
+04:50:49 search Medina railway station 50
+04:50:50 Commons transient error cirrussearch-too-busy-error; waiting
+04:51:11 Commons transient error cirrussearch-too-busy-error; waiting
+04:51:52 Commons transient error cirrussearch-too-busy-error; waiting
+04:52:54 Commons transient error cirrussearch-too-busy-error; waiting
+04:54:15 search Hajj pilgrims train 37
+04:54:16 Commons transient error cirrussearch-too-busy-error; waiting
+04:54:37 search Young Turks 1908 revolution 50
+04:54:39 search Haramain high speed railway 13
+04:55:23 unique files: 838 imageinfo: 838 missing: 0
+04:55:24 downloaded 001 File:HejazRailwayMedinaStation.jpg 496x243
+04:55:25 downloaded 002 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59646.jpg 800x571
+04:55:27 downloaded 003 File:Al-Ulla Hijaz Railway.jpg 1920x1281
+04:55:28 downloaded 004 File:Damascus Hejaz railway station 7639.jpg 1920x2885
+04:55:29 downloaded 005 File:Ferrocarril del hiyaz.png 787x827
+04:55:30 downloaded 006 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59626.jpg 800x629
+04:55:31 downloaded 007 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59655.jpg 800x631
+04:55:32 downloaded 008 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59680.jpg 800x609
+04:55:34 downloaded 009 File:391-B6 03 Damascus 20000915.jpg 1920x1210
+04:55:35 downloaded 010 File:Hadiyah, Hejaz railway station - overturned locomotive.jpg 1024x683
+04:55:36 downloaded 011 File:Haramain High Speed Railway Station Interior 2022.jpg 1920x1440
+04:55:37 downloaded 012 File:Khalili Collection Hajj and Arts of Pilgrimage arc.pt 0626.jpg 1920x2855
+04:55:38 downloaded 013 File:Ottoman Delegation on their way to Damascus.jpg 1080x799
+04:55:39 downloaded 014 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q58764.jpg 800x409
+04:55:41 downloaded 015 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59644.jpg 800x609
+04:55:42 downloaded 016 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59645.jpg 800x632
+04:55:43 downloaded 017 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59647.jpg 800x615
+04:55:44 downloaded 018 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59648.jpg 800x638
+04:55:45 downloaded 019 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59649.jpg 800x597
+04:55:46 downloaded 020 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59651.jpg 800x619
+04:55:47 downloaded 021 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59653.jpg 800x613
+04:55:49 downloaded 022 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59658.jpg 800x622
+04:55:50 downloaded 023 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59662.jpg 800x552
+04:55:51 downloaded 024 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59667.jpg 800x604
+04:55:52 downloaded 025 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59681.jpg 800x608
+04:55:53 downloaded 026 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59685.jpg 800x530
+04:55:54 downloaded 027 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59692.jpg 800x591
+04:55:55 downloaded 028 File:141-A4 05 Amman 20000911.jpg 1920x1007
+04:55:57 downloaded 029 File:267-A5 08 Deraa 20000913.jpg 1920x1192
+04:55:58 downloaded 030 File:317-A5 23 Deraa 20000913.jpg 1920x1263
+04:55:59 downloaded 031 File:321-B4 36 Deraa 20000913.jpg 1920x1254
+04:56:00 downloaded 032 File:326-A5 25 Deraa 20000913.jpg 1920x1033
+04:56:01 downloaded 033 File:328-A5 26 Deraa 20000913.jpg 1920x1009
+04:56:03 downloaded 034 File:523-A8 00 Jordan 20000916.jpg 1920x1076
+04:56:04 downloaded 035 File:Hedschasbahn Uebersichtskarte-he.png 734x1000
+04:56:05 downloaded 036 File:Hedschasbahn Uebersichtskarte.png 735x1077
+04:56:06 downloaded 037 File:Hedschasbahn Uebersichtskarte2.png 735x1077
+04:56:07 downloaded 038 File:Hejaz Railway (35642962795).jpg 1024x768
+04:56:09 downloaded 039 File:Princess Jalila of Hejaz.PNG 373x521
+04:56:10 downloaded 040 File:Ruins of of Hijaz Railroad 1 by Tom And Linda Anderson 3820937930.jpg 326x500
+04:56:11 downloaded 041 File:Ruins of of Hijaz Railroad 10 by Tom And Linda Anderson 3820938554.jpg 500x326
+04:56:12 downloaded 042 File:Ruins of of Hijaz Railroad 11 by Tom And Linda Anderson 3820938678.jpg 500x338
+04:56:13 downloaded 043 File:Ruins of of Hijaz Railroad 13 by Tom And Linda Anderson 3820133991.jpg 500x338
+04:56:14 downloaded 044 File:Ruins of of Hijaz Railroad 15 by Tom And Linda Anderson 3820938948.jpg 500x338
+04:56:15 downloaded 045 File:Ruins of of Hijaz Railroad 17 by Tom And Linda Anderson 3820939066.jpg 500x338
+04:56:16 downloaded 046 File:Ruins of of Hijaz Railroad 2 by Tom And Linda Anderson 3820133165.jpg 338x500
+04:56:18 downloaded 047 File:Ruins of of Hijaz Railroad 3 by Tom And Linda Anderson 3820938032.jpg 500x326
+04:56:19 downloaded 048 File:Ruins of of Hijaz Railroad 4 by Tom And Linda Anderson 3820938084.jpg 334x500
+04:56:20 downloaded 049 File:Ruins of of Hijaz Railroad 5 by Tom And Linda Anderson 3820133321.jpg 500x326
+04:56:21 downloaded 050 File:Ruins of of Hijaz Railroad 9 by Tom And Linda Anderson 3820938446.jpg 500x338
+04:56:22 downloaded 051 File:Ruins of of Hijaz Railroad by Tom And Linda Anderson 3820937886.jpg 500x326
+04:56:23 downloaded 052 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q58761.jpg 800x593
+04:56:24 downloaded 053 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59612.jpg 800x613
+04:56:26 downloaded 054 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59622.jpg 800x636
+04:56:27 downloaded 055 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59623.jpg 800x652
+04:56:28 downloaded 056 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59627.jpg 800x637
+04:56:29 downloaded 057 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59634.jpg 800x623
+04:56:30 downloaded 058 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59637.jpg 800x635
+04:56:31 downloaded 059 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59652.jpg 800x586
+04:56:33 downloaded 060 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59654.jpg 800x597
+04:56:34 downloaded 061 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59663.jpg 800x455
+04:56:35 downloaded 062 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59673.jpg 800x544
+04:56:36 downloaded 063 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59676.jpg 800x639
+04:56:37 downloaded 064 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59678.jpg 800x567
+04:56:38 downloaded 065 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59679.jpg 800x531
+04:56:39 downloaded 066 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59683.jpg 637x800
+04:56:41 downloaded 067 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59686.jpg 800x551
+04:56:42 downloaded 068 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59687.jpg 800x549
+04:56:43 downloaded 069 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59688.jpg 800x575
+04:56:44 downloaded 070 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59690.jpg 800x592
+04:56:45 downloaded 071 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59691.jpg 800x575
+04:56:46 downloaded 072 File:Wadi Rum railway track, Hejaz railway, Jordan.jpg 1920x1280
+04:56:54 downloaded 073 File:144-B1 27 Amman 20000911.jpg 1920x1155
+04:56:55 downloaded 074 File:149-B1 32 Amman 20000911.jpg 1920x1287
+04:56:57 downloaded 075 File:155-B2 01 Amman 20000911.jpg 1920x1299
+04:56:58 downloaded 076 File:159-A4 09 Amman 20000911.jpg 1920x956
+04:56:59 downloaded 077 File:166-A4 12 Amman 20000911.jpg 1920x1210
+04:57:00 downloaded 078 File:185-B2 19 Amman 20000911.jpg 1920x1077
+04:57:01 downloaded 079 File:269-B3 37 Deraa 20000913.jpg 1920x1310
+04:57:03 downloaded 080 File:292-A5 20 Deraa 20000913.jpg 1920x1186
+04:57:04 downloaded 081 File:427-A6 33 Damascus 20000915.jpg 1920x1285
+04:57:05 downloaded 082 File:517-B7 32 Deraa 20000916.jpg 1920x1267
+04:57:06 downloaded 083 File:532-B8 00 Jordan 20000916.jpg 1920x1248
+04:57:08 downloaded 084 File:542-A8 13 Jordan 20000916.jpg 1920x872
+04:57:09 downloaded 085 File:544-B8 07 Jordan 20000916.jpg 1920x1288
+04:57:10 downloaded 086 File:Abdulhamid II 1869-1.2R V01-1.1 raw Getty (only the photo).jpg 1920x2989
+04:57:11 downloaded 087 File:Hejaz Revenue 1913.jpg 388x543
+04:57:12 downloaded 088 File:Hejaz railway station, Damascus in 1995 01.jpg 1920x1525
+04:57:13 downloaded 089 File:Hejaz-Revenue-1905.jpg 1017x1386
+04:57:15 downloaded 090 File:Hejaz-Revenue-1914.png 626x890
+04:57:16 downloaded 091 File:Hejaz-Revenues-1918.jpg 1380x935
+04:57:17 downloaded 092 File:Hejaz-revenue-1917.JPG 495x225
+04:57:18 downloaded 093 File:Hijaz Railway Station 2020.jpg 1920x1080
+04:57:19 downloaded 094 File:Khalili Collection Hajj and Arts of Pilgrimage arc.al 0006.04.jpg 1920x1557
+04:57:20 downloaded 095 File:Khalili Collection Hajj and Arts of Pilgrimage arc.al 0006.13.jpg 1920x1573
+04:57:22 downloaded 096 File:Khalili Collection Hajj and Arts of Pilgrimage arc.al 0006.19.jpg 1920x1588
+04:57:23 downloaded 097 File:Khalili Collection Hajj and Arts of Pilgrimage arc.al 0006.45.jpg 1920x1547
+04:57:24 downloaded 098 File:Madina trip 94.jpg 1920x1440
+04:57:25 downloaded 099 File:Madina trip 95.jpg 1920x1440
+04:57:26 downloaded 100 File:Madinah-station.JPG 669x374
+04:57:27 downloaded 101 File:Medina Railroad Museum - 20220720 - 02 - restored station office.jpg 1920x1440
+04:57:29 downloaded 102 File:NIAX 407 at Medina station, July 2002.jpg 712x361
+04:57:30 downloaded 103 File:Old Train to Ankara... (6126043739).jpg 1920x1440
+04:57:31 downloaded 104 File:Othmani Train Station.jpg 1920x1280
+04:57:33 downloaded 105 File:SHR Strecke Dar'a-Bosra.jpg 1920x1440
+04:57:34 downloaded 106 File:Sharif Husayn cropped.JPG 245x310
+04:57:35 downloaded 107 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q58767.jpg 800x576
+04:57:36 downloaded 108 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59614.jpg 800x599
+04:57:37 downloaded 109 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59615.jpg 1920x1495
+04:57:38 downloaded 110 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59616.jpg 800x636
+04:57:40 downloaded 111 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59617.jpg 800x638
+04:57:41 downloaded 112 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59618.jpg 800x623
+04:57:42 downloaded 113 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59619.jpg 800x635
+04:57:43 downloaded 114 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59620.jpg 800x629
+04:57:45 downloaded 115 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59621.jpg 800x631
+04:57:46 downloaded 116 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59624.jpg 800x641
+04:57:47 downloaded 117 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59625.jpg 800x613
+04:57:48 downloaded 118 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59628.jpg 800x638
+04:57:49 downloaded 119 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59630.jpg 800x635
+04:57:50 downloaded 120 File:T E Lawrence and the Arab Revolt 1916 - 1918 Q59631.jpg 800x639
+Unique Commons files found: 838
+Imageinfo missing: 0
+Accepted (licence + creator + no restrictions + topic): 607
+Downloaded: 120 of 120 selected
+Small (short side < 1080): 87
+Modern or undated flagged: 60
+Contact sheets: 3
+LOC hits (manual only, not downloaded): 100; LOC errors: none
+Failed queries (exact error): [('search: Abdul Hamid II', "RuntimeError: Commons API error: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}"), ('search: فخري باشا', "RuntimeError: Commons API error: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}"), ('search: Hejaz railway stamp', "RuntimeError: Commons API error: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}")]
+Rejection reasons (count):
+  مقبولة الرخصة لكن فوق حد التنزيل (120): 487
+  مفيش كلمة مرتبطة بالموضوع في الاسم أو الوصف: 119
+  نوع الملف غير مدعوم: 98
+  المصور غير معروف: 55
+  رخصة غير مقبولة: 53
+  فيه قيود: 4
+Queries:
+  Category:Hejaz Railway during Arab Revolt: 94
+  Category:Hejaz Railway: 334
+  Category:Hejaz railway station, Meda'in Saleh: 9
+  File:Buiding_the_Hejaz_Railway.jpg: 1
+  search: عبد الحميد الثاني: 50
+  search: Sharif Hussein of Mecca: 50
+  search: الشريف حسين: 50
+  search: Emir Faisal Arab Revolt: 17
+  search: Prince Faisal 1918: 17
+  search: Emir Abdullah bin Hussein: 50
+  search: الأمير فيصل: 50
+  search: Fakhri Pasha Medina: 2
+  search: T. E. Lawrence: 50
+  search: Lawrence of Arabia 1918: 50
+  search: لورنس العرب: 50
+  search: Hejaz Railway postage stamp: 12
+  search: طابع الحجاز: 0
+  search: Hejaz railway locomotive: 50
+  search: Medina railway station: 50
+  search: Hajj pilgrims train: 37
+  search: Young Turks 1908 revolution: 50
+  search: Haramain high speed railway: 13
