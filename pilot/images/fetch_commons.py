@@ -29,6 +29,7 @@ API = "https://commons.wikimedia.org/w/api.php"
 LOC_API = "https://www.loc.gov/search/"
 SLEEP = 1.0  # serial requests, about one per second
 MAX_DOWNLOADS = 120
+TRANSIENT_CODES = {"cirrussearch-too-busy-error", "ratelimited", "readonly"}
 PER_SHEET = 40
 
 # Scenes are the storyboard scene numbers each query may serve (suggestions only;
@@ -121,6 +122,10 @@ def api(params):
         if err and err.get("code") == "maxlag" and attempt < 4:
             log("Commons maxlag; waiting")
             time.sleep(10 * (attempt + 1))
+            continue
+        if err and err.get("code") in TRANSIENT_CODES and attempt < 4:
+            log(f"Commons transient error {err.get('code')}; waiting")
+            time.sleep(20 * (attempt + 1))
             continue
         if err:
             raise RuntimeError(f"Commons API error: {err}")
@@ -277,8 +282,14 @@ def main():
         if not need_kw:
             h["need_kw"] = False
 
+    failed_queries = []
     for cat, scenes in CATEGORIES:
-        titles = category_files(cat)
+        try:
+            titles = category_files(cat)
+        except Exception as e:
+            failed_queries.append((cat, f"{type(e).__name__}: {e}"))
+            log("FAILED", cat, failed_queries[-1][1])
+            continue
         for t in titles:
             add(t, scenes, cat, False)
         query_log.append((cat, len(titles)))
@@ -287,7 +298,12 @@ def main():
         add(title, scenes, title, False)
         query_log.append((title, 1))
     for q, scenes in SEARCHES:
-        titles = search_files(q)
+        try:
+            titles = search_files(q)
+        except Exception as e:
+            failed_queries.append(("search: " + q, f"{type(e).__name__}: {e}"))
+            log("FAILED search", q, failed_queries[-1][1])
+            continue
         for t in titles:
             add(t, scenes, "search: " + q, True)
         query_log.append(("search: " + q, len(titles)))
@@ -399,6 +415,7 @@ def main():
         f"Modern or undated flagged: {sum(1 for r in selected if r.get('modern_flag'))}",
         f"Contact sheets: {len(sheets)}",
         f"LOC hits (manual only, not downloaded): {len(loc_hits)}; LOC errors: {loc_errors or 'none'}",
+        f"Failed queries (exact error): {failed_queries or 'none'}",
         "Rejection reasons (count):",
     ] + [f"  {k}: {v}" for k, v in sorted(reason_counts.items(), key=lambda x: -x[1])]
     lines += ["Queries:"] + [f"  {q}: {n}" for q, n in query_log]
