@@ -334,7 +334,7 @@ type MapSpec = {
   breaks?: number[];
   dashed?: boolean;
   dashAt?: number;
-  points?: {lo: number; la: number; label: string; gold?: boolean}[];
+  points?: {lo: number; la: number; label: string; gold?: boolean; left?: boolean}[];
   regions?: {lo: number; la: number; t: string}[];
   dots?: [number, number][];
   dotsAt?: number;
@@ -429,7 +429,7 @@ const MapScene: React.FC<{s: Scene; t0: number}> = ({s, t0}) => {
       {m.points && m.points.map((pt) => {
         const [qx, qy] = p(pt.lo, pt.la);
         return (
-          <div key={pt.label} style={{position: "absolute", left: qx + 22, top: qy - 26, fontFamily: FONT, fontWeight: 900, fontSize: 38, color: pt.gold ? T.gold : T.white, direction: "rtl", whiteSpace: "nowrap"}}>{pt.label}</div>
+          <div key={pt.label} style={{position: "absolute", left: pt.left ? qx - 22 - 400 : qx + 22, width: pt.left ? 400 : undefined, textAlign: pt.left ? "left" : undefined, top: qy - 26, fontFamily: FONT, fontWeight: 900, fontSize: 38, color: pt.gold ? T.gold : T.white, direction: "rtl", whiteSpace: "nowrap"}}>{pt.label}</div>
         );
       })}
       {m.regions && m.regions.map((rg) => {
@@ -567,7 +567,7 @@ const SCENES: Scene[] = [
   {n: 4, t0: 23.24, kind: "timeline1864", sweep: true},
   {n: 5, t0: 30.52, kind: "timeline", axis: [1895, 1905], markers: [{year: 1900, at: 37.1, label: "إرادة 2 مايو 1900 · السلطان عبد الحميد التاني"}]},
   {n: 6, t0: 38.48, kind: "card", sweep: true, title: "الهدف المعلن: خدمة الحجاج", sub: "بس ما كانش الهدف الوحيد"},
-  {n: 7, t0: 43.44, kind: "map", map: {view: "wide", route: true, points: [{lo: 32.55, la: 29.97, label: "قناة السويس"}, {lo: 44.21, la: 15.35, label: "اليمن"}, {lo: 39.61, la: 24.47, label: "المدينة", gold: true}]}},
+  {n: 7, t0: 43.44, kind: "map", map: {view: "wide", route: true, points: [{lo: 32.55, la: 29.97, label: "قناة السويس", left: true}, {lo: 44.21, la: 15.35, label: "اليمن"}, {lo: 39.61, la: 24.47, label: "المدينة", gold: true}]}},
   {n: 8, t0: 55.64, kind: "counter", sweep: true, title: "مصادر التمويل", items: ["خزانة الدولة", "خصم من المرتبات", "طابع الحجاز", "تبرعات من المسلمين"]},
   {n: 9, t0: 60.96, kind: "map", map: {view: "wide", dots: DONATION_DOTS, dotsAt: 61.5}},
   {n: 10, t0: 66.26, kind: "photos", photos: [P_STAMP_1913, P_STAMP_1917]},
