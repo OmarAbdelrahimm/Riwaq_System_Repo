@@ -29,7 +29,7 @@ API = "https://commons.wikimedia.org/w/api.php"
 LOC_API = "https://www.loc.gov/search/"
 SLEEP = 1.0  # serial requests, about one per second
 MAX_DOWNLOADS = 120
-MAX_TRIES = 8
+MAX_TRIES = 6
 PER_SERIES = 5
 TRANSIENT_CODES = {"cirrussearch-too-busy-error", "ratelimited", "readonly"}
 PER_SHEET = 40
@@ -129,7 +129,7 @@ def api(params):
             time.sleep(10 * (attempt + 1))
             continue
         if err and err.get("code") in TRANSIENT_CODES and attempt < MAX_TRIES - 1:
-            wait = min(30 * (attempt + 1), 240)
+            wait = min(20 * (attempt + 1), 120)
             log(f"Commons transient error {err.get('code')}; waiting {wait}s (try {attempt + 1}/{MAX_TRIES})")
             time.sleep(wait)
             continue
@@ -268,8 +268,10 @@ def write_csv(path, rows, fields):
 
 
 def loc_search(q):
+    """One attempt only: LOC is a secondary manual-review source, never blocks the run."""
     url = LOC_API + "?" + urllib.parse.urlencode({"q": q, "fo": "json", "c": "50"})
-    data = json.loads(_open(urllib.request.Request(url, headers={"User-Agent": UA})).decode("utf-8"))
+    raw = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=30).read()
+    data = json.loads(raw.decode("utf-8"))
     time.sleep(SLEEP)
     out = []
     for r in data.get("results", []):
