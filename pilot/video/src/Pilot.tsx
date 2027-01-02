@@ -2,6 +2,7 @@ import React from "react";
 import {AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, staticFile, useCurrentFrame} from "remotion";
 import {FONT} from "./fonts";
 import data from "./data.json";
+import landRings from "./worldLand.json";
 import {T, DUO, rgba} from "./theme";
 
 // Riwaq EP1, full episode: 330 s, 1920x1080, 30 fps. Visual style: v7 (approved for the first 30 s).
@@ -145,13 +146,16 @@ const PhotoCard: React.FC<{
   const op = enterAt === undefined ? 1 : interpolate(frame, [enterAt, enterAt + 6], [0, 1], CLAMP);
   const {transform, ...rest} = style as {transform?: string} & React.CSSProperties;
   const creditFs = Math.max(16, Math.round(fs * 0.72));
-  const textH = Math.round(lines * fs * 1.25 + 4 + creditFs * 1.25 + 6);
+  // Estimate wrapped lines so the frame always covers the text: no clipped or overflowing credit.
+  const labelLines = Math.max(lines, Math.ceil((label.length * fs * 0.6) / (w - 28)));
+  const creditLines = Math.max(1, Math.ceil((credit.length * creditFs * 0.6) / (w - 28)));
+  const textH = Math.round(labelLines * fs * 1.25 + 4 + creditLines * creditFs * 1.25 + 6);
   return (
     <Card style={{width: w, height: photoH + 28 + textH, ...rest, transform: `translateX(${slide}px) ${transform ?? ""}`, opacity: op}}>
       <PhotoSlot src={staticFile(`photos/${src}`)} w={w - 28} h={photoH} fit={fit} />
       <div style={{marginTop: 12, fontFamily: FONT, direction: "rtl", color: T.ink, lineHeight: 1.25}}>
         <div style={{fontWeight: 900, fontSize: fs}}>{label}</div>
-        <div style={{fontWeight: 700, fontSize: creditFs, marginTop: 4, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis"}}>{credit}</div>
+        <div style={{fontWeight: 700, fontSize: creditFs, marginTop: 4}}>{credit}</div>
       </div>
     </Card>
   );
@@ -340,6 +344,7 @@ type MapSpec = {
   points?: {lo: number; la: number; label: string; gold?: boolean; left?: boolean}[];
   regions?: {lo: number; la: number; t: string}[];
   dots?: [number, number][];
+  dotNames?: {t: string; left?: boolean}[];
   dotsAt?: number;
   note?: {lo: number; la: number; t: string};
   tag?: string;
@@ -377,14 +382,27 @@ const CardScene: React.FC<{s: Scene}> = ({s}) => {
 };
 
 // Photo cards: one to three, each with its real description, photographer and licence.
-const PhotosScene: React.FC<{s: Scene}> = ({s}) => (
-  <AbsoluteFill>
-    {(s.photos ?? []).map((p, i) => (
-      <PhotoCard key={p.src + i} src={p.src} label={p.label} credit={p.credit} w={p.w} photoH={p.photoH} fs={p.fs}
-        lines={p.lines} fit={p.fit} style={{left: p.x, top: p.y, transform: `rotate(${p.rot}deg)`}} />
-    ))}
-  </AbsoluteFill>
-);
+// A single photo is enlarged to about 55% of the frame width (1056 px) and centred, so it is never a small lone card.
+const soloSpec = (p: PhotoSpec): PhotoSpec => ({...p, x: 432, y: 110, w: 1056, photoH: 560, fs: Math.max(p.fs, 36), lines: 1});
+const PhotosScene: React.FC<{s: Scene}> = ({s}) => {
+  const list = s.photos ?? [];
+  const items = list.length === 1 ? [soloSpec(list[0])] : list;
+  return (
+    <AbsoluteFill>
+      {items.map((p, i) => (
+        <PhotoCard key={p.src + i} src={p.src} label={p.label} credit={p.credit} w={p.w} photoH={p.photoH} fs={p.fs}
+          lines={p.lines} fit={p.fit} style={{left: p.x, top: p.y, transform: `rotate(${p.rot}deg)`}} />
+      ))}
+    </AbsoluteFill>
+  );
+};
+
+// Country outlines (world-atlas 50m, Natural Earth, public domain) in the map's own projection.
+const ringPath = (ring: number[][], p: Proj): string =>
+  ring.map(([lo, la], i) => {
+    const [x, y] = p(lo, la);
+    return `${i === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`;
+  }).join(" ") + " Z";
 
 // Map scene: route draws in over 2 s; optional breaks, dashed continuation, dots, regions and a note.
 const MapScene: React.FC<{s: Scene; t0: number}> = ({s, t0}) => {
@@ -409,6 +427,7 @@ const MapScene: React.FC<{s: Scene; t0: number}> = ({s, t0}) => {
       {m.source && <div style={{position: "absolute", left: 110, top: 206, fontFamily: FONT, fontWeight: 700, fontSize: 24, color: T.white, direction: "rtl"}}>{m.source}</div>}
       <svg viewBox="0 0 1920 1080" width={1920} height={1080} style={{position: "absolute", inset: 0}}>
         <defs><clipPath id={`clip-${s.n}`}><rect x={rect.x} y={rect.y} width={rect.w} height={rect.h} /></clipPath></defs>
+        {world && <path clipPath={`url(#clip-${s.n})`} d={(landRings as number[][][]).map((r) => ringPath(r, p)).join(" ")} fill={rgba(T.offWhite, 0.07)} stroke={rgba(T.mapCoast, 0.5)} strokeWidth="2" strokeLinejoin="round" />}
         <path clipPath={`url(#clip-${s.n})`} d={polyStr(pts(p, COAST))} fill="none" stroke={rgba(T.mapCoast, 0.3)} strokeWidth="3" />
         {m.route && <path d={polyStr(routePx)} fill="none" stroke={T.mapRoute} strokeWidth="9" strokeLinejoin="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - routeP} />}
         {m.dashed && <path d={`M${mx} ${my} L${cx} ${cy}`} fill="none" stroke={T.white} strokeWidth="6" strokeDasharray="14 12" opacity={dashO} />}
@@ -431,6 +450,11 @@ const MapScene: React.FC<{s: Scene; t0: number}> = ({s, t0}) => {
           return <circle key={i} cx={qx} cy={qy} r={pt.gold ? 15 : 13} fill={pt.gold ? T.gold : T.white} />;
         })}
       </svg>
+      {m.dotNames && m.dotNames.map((d, i) => {
+        const [qx, qy] = p(DONATION_DOTS[i][0], DONATION_DOTS[i][1]);
+        const pos = d.left ? {right: 1920 - qx + 22} : {left: qx + 22};
+        return <div key={d.t} style={{position: "absolute", ...pos, top: qy - 26, fontFamily: FONT, fontWeight: 900, fontSize: 40, color: T.white, direction: "rtl", whiteSpace: "nowrap", opacity: dotO(i)}}>{d.t}</div>;
+      })}
       {m.points && m.points.map((pt) => {
         const [qx, qy] = p(pt.lo, pt.la);
         return (
@@ -502,6 +526,26 @@ const TimelineScene: React.FC<{s: Scene; t0: number}> = ({s, t0}) => {
   );
 };
 
+// Scene 5: two approved photos from frame 0 (money and building difficulties), then the 1900 timeline marker.
+const Scene5: React.FC<{s: Scene; t0: number}> = ({s, t0}) => {
+  const f = useCurrentFrame();
+  const r = (t: number) => F(t) - F(t0);
+  const photoO = interpolate(f, [r(36.6), r(37.0)], [1, 0], CLAMP);
+  return (
+    <>
+      {photoO > 0 && (
+        <AbsoluteFill style={{opacity: photoO}}>
+          <PhotoCard src="Buiding_the_Hejaz_Railway.jpg" label="عمال يبنون سكة الحجاز · صورة قديمة" credit="تصوير: James Nicholson · الملك العام"
+            w={620} photoH={380} fs={34} lines={2} style={{left: 140, top: 230, transform: "rotate(-2deg)"}} />
+          <PhotoCard src="Bij_r_Na_f_Befestigte_Station_der_i_zbahn_74_km_n_rdlich_von.jpg" label="محطة الحجاز المحصّنة، 74 كم شمال المدينة" credit="تصوير: Moritz · الملك العام"
+            w={620} photoH={380} fs={34} lines={2} style={{left: 1160, top: 260, transform: "rotate(2deg)"}} />
+        </AbsoluteFill>
+      )}
+      {f >= r(37.0) && <TimelineScene s={s} t0={t0} />}
+    </>
+  );
+};
+
 // Drawings are labelled "رسم تخيلي". Simple animated shapes, no photos.
 const DrawingScene: React.FC<{s: Scene}> = ({s}) => {
   const f = useCurrentFrame();
@@ -546,8 +590,8 @@ const DrawingScene: React.FC<{s: Scene}> = ({s}) => {
 
 // ---------- photo specs (credits copied from pilot/images/approved/MANIFEST.csv) ----------
 const P_ABANDONED: PhotoSpec = {src: "Abandoned_Hijaz_Railway_station_north_western_Saudi_Arabia.jpg", label: "صورة حديثة · محطة مهجورة وسط الصحراء", credit: "تصوير: Richard Mortel · CC BY 2.0", x: 600, y: 170, w: 760, photoH: 400, fs: 38, lines: 2, rot: -2};
-const P_STAMP_1913: PhotoSpec = {src: "Hejaz_Revenue_1913.jpg", label: "طابع إيرادات سكة الحجاز (1913)", credit: "الحكومة العثمانية · الملك العام", x: 520, y: 300, w: 520, photoH: 300, fs: 30, lines: 2, rot: -3};
-const P_STAMP_1917: PhotoSpec = {src: "Turkey_1917_Sul5267.jpg", label: "طابع إيرادات (1917)", credit: "الحكومة التركية · الملك العام", x: 1000, y: 260, w: 520, photoH: 300, fs: 30, lines: 2, rot: 2};
+const P_STAMP_1913: PhotoSpec = {src: "Hejaz_Revenue_1913.jpg", label: "طابع إيرادات سكة الحجاز (1913)", credit: "الحكومة العثمانية · الملك العام", x: 140, y: 260, w: 720, photoH: 400, fs: 30, lines: 2, rot: -2};
+const P_STAMP_1917: PhotoSpec = {src: "Turkey_1917_Sul5267.jpg", label: "طابع إيرادات (1917)", credit: "الحكومة التركية · الملك العام", x: 1060, y: 260, w: 720, photoH: 400, fs: 30, lines: 2, rot: 2};
 const P_BUILDING: PhotoSpec = {src: "Buiding_the_Hejaz_Railway.jpg", label: "عمال يبنون سكة الحجاز · صورة قديمة", credit: "تصوير: James Nicholson · الملك العام", x: 680, y: 190, w: 560, photoH: 400, fs: 34, lines: 2, rot: 1};
 const P_BIJAR: PhotoSpec = {src: "Bij_r_Na_f_Befestigte_Station_der_i_zbahn_74_km_n_rdlich_von.jpg", label: "محطة الحجاز المحصّنة، 74 كم شمال المدينة", credit: "تصوير: Moritz · الملك العام", x: 600, y: 170, w: 760, photoH: 460, fs: 34, lines: 2, rot: -2};
 const P_WADI: PhotoSpec = {src: "Wadi_Rum_railway_track_Hejaz_railway_Jordan.jpg", label: "صورة حديثة · سكة حديد الحجاز في وادي رم (الأردن)", credit: "تصوير: Vyacheslav Argenberg · CC BY 4.0", x: 600, y: 160, w: 760, photoH: 460, fs: 34, lines: 2, rot: -2};
@@ -563,6 +607,7 @@ const P_KARTE: PhotoSpec = {src: "Karte_Bahnstrecke_Medina_Mekka.jpg", label: "�
 const DONATION_DOTS: [number, number][] = [
   [77.21, 28.61], [31.24, 30.04], [37.62, 55.75], [-6.84, 34.02],
 ];
+const DONATION_NAMES: {t: string; left?: boolean}[] = [{t: "الهند", left: true}, {t: "مصر"}, {t: "روسيا"}, {t: "المغرب"}];
 
 // ---------- scene list: one entry per storyboard scene (start times from storyboard_timing.json) ----------
 const SCENES: Scene[] = [
@@ -570,11 +615,11 @@ const SCENES: Scene[] = [
   {n: 2, t0: 7.68, kind: "counter40"},
   {n: 3, t0: 16.74, kind: "route3", sweep: true},
   {n: 4, t0: 23.24, kind: "timeline1864", sweep: true},
-  {n: 5, t0: 30.52, kind: "timeline", axis: [1895, 1905], markers: [{year: 1900, at: 37.1, label: "إرادة 2 مايو 1900 · السلطان عبد الحميد الثاني"}]},
+  {n: 5, t0: 30.52, kind: "timeline", axis: [1895, 1905], markers: [{year: 1900, at: 37.1, label: "1900 · السلطان عبد الحميد الثاني"}]},
   {n: 6, t0: 38.48, kind: "card", sweep: true, title: "الهدف المعلن: خدمة الحجاج", sub: "بس ما كانش الهدف الوحيد"},
   {n: 7, t0: 43.44, kind: "map", map: {view: "wide", route: true, points: [{lo: 32.55, la: 29.97, label: "قناة السويس", left: true}, {lo: 44.21, la: 15.35, label: "اليمن"}, {lo: 39.61, la: 24.47, label: "المدينة", gold: true}]}},
-  {n: 8, t0: 55.64, kind: "counter", sweep: true, title: "مصادر التمويل", items: ["خزانة الدولة", "خصم من المرتبات", "طابع الحجاز", "تبرعات من المسلمين"]},
-  {n: 9, t0: 60.96, kind: "map", map: {view: "world", dots: DONATION_DOTS, dotsAt: 61.5, source: "المصدر: Diyanet Haber"}},
+  {n: 8, t0: 55.64, kind: "card", sweep: true, title: "من غير قروض أجنبية", sub: "القرار الأهم في تمويل الخط"},
+  {n: 9, t0: 60.96, kind: "map", map: {view: "world", dots: DONATION_DOTS, dotNames: DONATION_NAMES, dotsAt: 61.5, source: "المصدر: Diyanet Haber"}},
   {n: 10, t0: 66.26, kind: "photos", photos: [P_STAMP_1913, P_STAMP_1917]},
   {n: 11, t0: 72.56, kind: "photos", photos: [P_ABANDONED]},
   {n: 12, t0: 79.54, kind: "photos", photos: [P_BUILDING]},
@@ -621,7 +666,7 @@ const renderScene = (s: Scene): React.ReactNode => {
     case "counter40": return <Scene2 t0={s.t0} />;
     case "route3": return <Scene3 t0={s.t0} />;
     case "timeline1864": return <Scene4 t0={s.t0} />;
-    case "timeline": return <TimelineScene s={s} t0={s.t0} />;
+    case "timeline": return s.n === 5 ? <Scene5 s={s} t0={s.t0} /> : <TimelineScene s={s} t0={s.t0} />;
     case "card": return <CardScene s={s} />;
     case "photos": return <PhotosScene s={s} />;
     case "map": return <MapScene s={s} t0={s.t0} />;
