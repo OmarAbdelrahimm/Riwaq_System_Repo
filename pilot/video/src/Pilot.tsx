@@ -195,7 +195,7 @@ const MapLayer: React.FC<{
       {label(mx, my, "المدينة", 38, T.white)}
       {mecca > 0 && label(cx, cy, "مكة", 44, T.white, mecca)}
       {note > 0 && <div style={{position: "absolute", left: mx + 26, top: my - 120, fontFamily: FONT, fontWeight: 900, fontSize: 36, color: T.gold, opacity: note, direction: "rtl", whiteSpace: "nowrap"}}>القطر وقف هنا</div>}
-      {caravanO > 0 && <div style={{position: "absolute", left: head[0] - 330, top: head[1] - 10, width: 300, textAlign: "right", fontFamily: FONT, fontWeight: 700, fontSize: 24, color: T.white, opacity: caravanO * 0.9, direction: "rtl", whiteSpace: "nowrap"}}>رسم تخيلي · قافلة</div>}
+      {caravanO > 0 && <div style={{position: "absolute", left: rect.x + rect.w - 460, top: rect.y + 280, width: 420, textAlign: "right", fontFamily: FONT, fontWeight: 700, fontSize: 24, color: T.white, opacity: caravanO * 0.9, direction: "rtl", whiteSpace: "nowrap"}}>رسم تخيلي · قافلة</div>}
       {countries && (
         <>
           {[
